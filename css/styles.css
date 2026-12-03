@@ -1139,3 +1139,25 @@ main { margin-left: 92px; }
       linear-gradient(135deg, color-mix(in srgb, var(--poster-accent) 58%, #252525), color-mix(in srgb, var(--poster-accent) 22%, #171717) 78%);
   }
 }
+
+
+/* Alinear los bordes de Nosotros, Juegos recomendados y Catálogo */
+@media (min-width: 651px) {
+  .game-showcase,
+  .catalog-section {
+    width: calc(100vw - 92px);
+    max-width: none;
+    margin-left: -7.1%;
+    margin-right: 0;
+  }
+}
+@media (max-width: 650px) {
+  .catalog-section {
+    width: 100vw;
+    max-width: none;
+    margin-left: -18px;
+    margin-right: -18px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+}
