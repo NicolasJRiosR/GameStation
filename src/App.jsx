@@ -224,7 +224,6 @@ function App() {
   const [activeNav, setActiveNav] = useState("nosotros");
   const [posterPalette, setPosterPalette] = useState(DEFAULT_POSTER_PALETTE);
   const dialogRef = useRef(null);
-  const railRef = useRef(null);
 
   const filteredGames = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase("es");
@@ -302,10 +301,6 @@ function App() {
     if (openDetails) setDetailsGame(game);
   }
 
-  function scrollRail(direction) {
-    railRef.current?.scrollBy({ left: direction * 280, behavior: "smooth" });
-  }
-
   const featuredImage = safeImage(activeGame?.backdrop || activeGame?.coverImage);
 
   return <>
@@ -375,7 +370,7 @@ function App() {
           {activeGame && <span className="game-poster-index">{String(games.indexOf(activeGame) + 1).padStart(2, "0")} / {String(games.length).padStart(2, "0")}</span>}
         </div>
         {games.length > 0 && <div className="game-poster-selector">
-          <div className="game-poster-thumbnails" ref={railRef} aria-label="Seleccionar juego recomendado">
+          <div className="game-poster-thumbnails" aria-label="Seleccionar juego recomendado">
             {games.slice(0, 10).map((game) => <GamePosterThumbnail
               key={game.id}
               game={game}
