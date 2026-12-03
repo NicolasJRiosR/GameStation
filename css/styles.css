@@ -319,3 +319,213 @@ main { margin-left: 92px; }
   .sidebar-icon { font-size: 18px; }
   main { margin-left: 0; padding-bottom: 82px; }
 }
+
+
+/* Identidad visual por secciones: blanco/negro, negro/dorado y cafe */
+:root {
+  --bg: #0b0b0b;
+  --surface: #171717;
+  --surface-2: #202020;
+  --text: #f7f5f1;
+  --muted: #b7b2aa;
+  --line: #ffffff20;
+  --purple: #c5a15a;
+  --violet: #d7b66f;
+  --blue: #c5a15a;
+  --glow: #b18a45;
+}
+body::before {
+  background: #0b0b0b;
+}
+.ambient { display: none; }
+
+/* Nosotros: negro, blanco y contraste limpio */
+.intro {
+  isolation: isolate;
+  border-bottom-color: #ffffff2b;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vmax;
+  background: #0b0b0b;
+}
+.intro .eyebrow,
+.intro .eyebrow-line,
+.intro .intro-bottom,
+.intro .scroll-cue i { color: #f5f5f5; }
+.intro .eyebrow-line,
+.intro .scroll-cue i { background: #f5f5f5; box-shadow: none; }
+.intro h1 span {
+  background: none;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}
+.intro-copy > p { color: #c7c7c7; }
+.intro .button-primary {
+  background: #f5f5f5;
+  color: #111111;
+  box-shadow: none;
+}
+.intro .button-primary:hover:not(:disabled) {
+  background: #d9d9d9;
+  box-shadow: 0 9px 28px #ffffff20;
+}
+.intro .text-link,
+.intro .text-link span { color: #ffffff; }
+.intro-visual::before { background: #ffffff0b; }
+.orbit, .orbit-b { border-color: #ffffff25; box-shadow: none; }
+.visual-core {
+  border-color: #ffffff70;
+  background: linear-gradient(145deg, #292929, #101010 75%);
+  box-shadow: 0 0 55px #ffffff12, inset 0 0 25px #ffffff0a;
+}
+.core-g { text-shadow: 0 0 28px #ffffff50; }
+.core-ring { border-color: #ffffff35; }
+.float-chip { border-color: #ffffff35; background: #111111d9; color: #ffffff; }
+.visual-cross { color: #ffffff; }
+
+/* Juegos recomendados: negro, dorado y blanco */
+.featured-section {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 12px;
+}
+.featured-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vmax;
+  background: #11100d;
+}
+.featured-section .eyebrow,
+.featured-section .featured-kicker,
+.featured-section .featured-empty,
+.featured-section .featured-empty .empty-symbol { color: #d6b66f; }
+.featured-section .section-note,
+.featured-section .rail-label { color: #c5bda9; }
+.featured-panel {
+  border-color: #b8954a70;
+  background: linear-gradient(120deg, #242016, #15130f 72%, #201b10);
+  box-shadow: 0 20px 65px #0008, 0 0 35px #b8954a12;
+}
+.featured-art {
+  background: radial-gradient(ellipse at 42% 42%, #b8954a38, transparent 48%), linear-gradient(135deg, #292316, #11100d 70%);
+}
+.art-orb {
+  border-color: #d6b66f88;
+  box-shadow: 0 0 0 22px #d6b66f0d, 0 0 0 50px #d6b66f08, 0 0 55px #d6b66f25;
+}
+.art-shade {
+  background: linear-gradient(90deg, #11100d 0%, #11100d33 35%, #11100d00 100%), linear-gradient(0deg, #11100d9c, transparent 60%);
+}
+.featured-kicker { color: #e0c47f; }
+.live-indicator { background: #d6b66f; box-shadow: 0 0 10px #d6b66f; }
+.featured-platform { color: #c4b99f; }
+.featured-description { color: #d0c9bb; }
+.featured-section .button-primary {
+  background: linear-gradient(110deg, #d6b66f, #a9823d);
+  color: #17130b;
+  box-shadow: 0 5px 20px #b8954a30;
+}
+.featured-section .button-primary:hover:not(:disabled) { box-shadow: 0 9px 28px #b8954a45; }
+.featured-section .meta-pill { border-color: #d6b66f35; background: #d6b66f12; color: #eee4ce; }
+.featured-section .icon-button { border-color: #d6b66f45; background: #211c12; color: #f5ead1; }
+.featured-section .icon-button:hover { border-color: #d6b66f; background: #d6b66f20; }
+.featured-rail { scrollbar-color: #a9823d transparent; }
+.rail-card { border-color: #ffffff20; background: #1a1812; color: #fff; }
+.rail-card:hover, .rail-card.selected { border-color: #d6b66f; background: #302719; }
+.rail-thumb { background: linear-gradient(145deg, #725a2d, #211b11); }
+.featured-section .rail-empty { color: #c4b99f; }
+
+/* Catalogo: cafe, crema y tonos tierra */
+.catalog-section {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 32px;
+}
+.catalog-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vmax;
+  background: #21180f;
+}
+.catalog-section .eyebrow,
+.catalog-section .search-icon { color: #d2a878; }
+.catalog-section .section-description,
+.catalog-section .section-note { color: #c7b6a3; }
+.catalog-total { border-left-color: #c49a7555; }
+.catalog-total strong { color: #e0bd91; }
+.catalog-total span,
+.catalog-status { color: #c4ad95; }
+.catalog-status > span:last-child { color: #a78d73; }
+.status-line { background: #c49a75; }
+.filter-panel {
+  border-color: #c49a7540;
+  background: #302318eF;
+  box-shadow: 0 10px 35px #0003;
+}
+.search-field,
+.select-wrap select { border-color: #c49a7540; background: #1a130d; color: #f5eee6; }
+.search { color: #f5eee6; }
+.search::placeholder { color: #b7a18a; }
+.platform { color: #d0c0ad; }
+.platform:hover { color: #fff; background: #ffffff10; }
+.platform.active {
+  border-color: #d0a57990;
+  background: #c49a7528;
+  color: #f1d4b4;
+}
+.select-wrap select:focus { border-color: #d0a579; }
+.category-rows { gap: 30px; }
+.category-row-head h3 { color: #f4e8d9; }
+.category-row-head span { color: #c0a88e; }
+.category-track { scrollbar-color: #9b704d transparent; }
+.game-card {
+  border-color: #c49a7538;
+  background: linear-gradient(180deg, #38291d, #24190f);
+  color: #f7f0e8;
+}
+.game-card:hover, .game-card:focus-visible {
+  border-color: #d6ad7e;
+  box-shadow: 0 12px 34px #0005, 0 0 18px #c49a7520;
+}
+.game-card.is-selected {
+  border-color: #d6ad7e;
+  box-shadow: 0 0 0 1px #d6ad7e55, 0 12px 30px #0004;
+}
+.game-cover { background: linear-gradient(135deg, #6d4b32, #2a1b11); }
+.cover-placeholder {
+  background: radial-gradient(circle at 50% 40%, #c49a7540, transparent 48%), linear-gradient(135deg, #5b402b, #24180f);
+  color: #f0d6b9;
+}
+.game-cover .tag { border-color: #e6c9a255; background: #21170fd9; color: #f1d4b4; }
+.game-card p,
+.game-card-meta span { color: #c5b29e; }
+.game-card-meta { border-top-color: #ffffff20; }
+.game-card-meta .game-genre { color: #e0b98f; }
+.catalog-section .empty {
+  border-color: #c49a7555;
+  background: #30231899;
+  color: #d0bdab;
+}
+.catalog-section .empty strong { color: #fff5e9; }
+
+/* Dialogo y enlaces sociales conservan la misma identidad */
+.game-dialog {
+  border-color: #c49a7566;
+  background: #21180f;
+  box-shadow: 0 25px 100px #000c, 0 0 45px #c49a7520;
+}
+.game-dialog::backdrop { background: #080604df; }
+.dialog-art { background: linear-gradient(135deg, #5b402b, #21180f); }
+.dialog-content .eyebrow { color: #d6ad7e; }
+.dialog-description { color: #d0bdab; }
+.dialog-facts .meta-pill { border-color: #c49a7540; background: #c49a7514; color: #f0dfcd; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline-color: #d6ad7e;
+}
+.sidebar { background: #0b0b0bf2; }
+.sidebar-link.active .sidebar-icon { color: #d6b66f; }
