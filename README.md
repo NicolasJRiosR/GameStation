@@ -7,21 +7,21 @@ Biblioteca gamer construida con React y Vite. Conserva la identidad visual oscur
 - npm
 
 ## Desarrollo local
-\`\`\`bash
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
 ## Compilar para producción
-\`\`\`bash
+```bash
 npm run build
 npm run preview
-\`\`\`
+```
 
-El resultado de producción se genera en \`dist/\`.
+El resultado de producción se genera en `dist/`.
 
 ## Estructura
-\`\`\`text
+```text
 gamestation/
 ├── index.html
 ├── package.json
@@ -32,12 +32,12 @@ gamestation/
     ├── main.jsx
     └── data/
         └── games.js
-\`\`\`
+```
 
 ## Agregar videojuegos
-Edita \`src/data/games.js\`. Cada juego debe seguir este esquema:
+Edita `src/data/games.js`. Cada juego debe seguir este esquema:
 
-\`\`\`js
+```js
 {
   id: "elden-ring",
   title: "Elden Ring",
@@ -51,12 +51,12 @@ Edita \`src/data/games.js\`. Cada juego debe seguir este esquema:
   backdrop: "/assets/juegos/elden-ring-backdrop.jpg",
   gallery: ["/assets/juegos/elden-ring-01.jpg"]
 }
-\`\`\`
+```
 
-Plataformas admitidas por los filtros: \`PlayStation 5\`, \`Xbox Series X|S\` y \`Nintendo Switch\`. Las imágenes pueden guardarse en \`public/assets/juegos/\` o servirse desde una URL pública autorizada.
+Plataformas admitidas por los filtros: `PlayStation 5`, `Xbox Series X|S` y `Nintendo Switch`. Las imágenes pueden guardarse en `public/assets/juegos/` o servirse desde una URL pública autorizada.
 
 ## Supabase
-La interfaz consume un módulo de datos independiente (\`src/data/games.js\`). La futura integración puede reemplazar esa fuente por un servicio asíncrono de Supabase y URLs de Storage sin rehacer los componentes. No se han añadido credenciales ni una conexión ficticia.
+La interfaz consume un módulo de datos independiente (`src/data/games.js`). La futura integración puede reemplazar esa fuente por un servicio asíncrono de Supabase y URLs de Storage sin rehacer los componentes. No se han añadido credenciales ni una conexión ficticia.
 
 ## Logos y redes
-Los iconos de plataformas y redes usan Simple Icons CDN. Cambia los enlaces provisionales de redes en \`src/App.jsx\` por las cuentas oficiales de GameStation.
+Los iconos de plataformas y redes usan Simple Icons CDN. Cambia los enlaces provisionales de redes en `src/App.jsx` por las cuentas oficiales de GameStation.
