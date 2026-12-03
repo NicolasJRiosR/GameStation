@@ -192,6 +192,8 @@ function GamePosterThumbnail({ game, selected, onSelect }) {
     className={"game-poster-thumb" + (selected ? " selected" : "")}
     type="button"
     onClick={() => onSelect(game)}
+    onMouseEnter={() => onSelect(game)}
+    onFocus={() => onSelect(game)}
     aria-label={"Mostrar " + game.title}
     aria-pressed={selected}
     style={{ "--thumb-accent": accent }}
@@ -381,10 +383,6 @@ function App() {
               onSelect={selectGame}
             />)}
           </div>
-          {games.length > 5 && <div className="game-poster-arrows">
-            <button type="button" onClick={() => scrollRail(-1)} aria-label="Juegos anteriores">←</button>
-            <button type="button" onClick={() => scrollRail(1)} aria-label="Juegos siguientes">→</button>
-          </div>}
         </div>}
       </section>
 
