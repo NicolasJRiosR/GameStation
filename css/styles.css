@@ -1846,3 +1846,75 @@ body.catalog-mode .ambient { opacity: .035; }
     justify-content: center;
   }
 }
+
+
+/* Catálogo ancho y adaptable: aprovechar el espacio real de la pantalla. */
+@media (min-width: 641px) {
+  main {
+    width: calc(100% - 92px);
+    max-width: none;
+    margin-left: 92px;
+    margin-right: 0;
+    padding-right: clamp(24px, 3.2vw, 64px);
+    padding-left: clamp(24px, 3.2vw, 64px);
+  }
+
+  .catalog-section {
+    width: 100%;
+    max-width: none;
+  }
+
+  .catalog-section .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(12px, 1.15vw, 20px);
+  }
+
+  .catalog-section .game-card {
+    min-width: 0;
+  }
+
+  .catalog-section .game-card-body {
+    padding: clamp(9px, .85vw, 14px);
+  }
+
+  .catalog-section .game-card h4 {
+    font-size: clamp(11px, .82vw, 14px);
+  }
+
+  .catalog-section .game-card p {
+    font-size: clamp(8px, .65vw, 10px);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1599px) {
+  .catalog-section .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1199px) {
+  .catalog-section .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) and (min-width: 641px) {
+  .catalog-section .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .catalog-section .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+}
