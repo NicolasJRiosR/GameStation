@@ -1817,3 +1817,32 @@ body.catalog-mode .ambient { opacity: .035; }
     padding-left: 0;
   }
 }
+
+
+/* Mantener el catálogo como sección activa aunque los filtros no encuentren juegos. */
+@media (min-width: 641px) {
+  .catalog-section {
+    min-height: max(680px, calc(100vh - 40px));
+    min-height: max(680px, calc(100svh - 40px));
+  }
+
+  .catalog-section .empty {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-section {
+    min-height: max(620px, calc(100svh - 100px));
+  }
+
+  .catalog-section .empty {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
