@@ -746,7 +746,7 @@ main { margin-left: 92px; }
 
 /* Juegos recomendados: cada título construye su propio póster y paleta */
 .game-showcase {
-  --poster-accent: #d94345;
+  --poster-accent: #888888;
   --poster-ink: #fff;
   position: relative;
   isolation: isolate;
