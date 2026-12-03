@@ -678,3 +678,48 @@ main { margin-left: 92px; }
     margin-right: -18px;
   }
 }
+
+
+/* Ajuste definitivo: hero de Nosotros a ancho completo y foto sin velo excesivo */
+@media (min-width: 651px) {
+  .about-experience {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+}
+.about-experience .intro::before {
+  background-image: url("/images/nosotros-gamestation.webp");
+  background-size: cover;
+  background-position: center 54%;
+  filter: contrast(1.08) saturate(1.08) brightness(1);
+}
+.about-experience .intro::after {
+  background:
+    linear-gradient(90deg,
+      #fffffff5 0%,
+      #ffffffe8 24%,
+      #ffffffb8 39%,
+      #ffffff62 52%,
+      #ffffff18 66%,
+      #ffffff00 78%),
+    linear-gradient(0deg, #fff 0%, #ffffff00 13%);
+}
+@media (max-width: 900px) and (min-width: 651px) {
+  .about-experience .intro::after {
+    background:
+      linear-gradient(90deg, #fffffff0 0%, #ffffffd9 35%, #ffffff78 58%, #ffffff12 82%, transparent 100%),
+      linear-gradient(0deg, #fff 0%, transparent 12%);
+  }
+}
+@media (max-width: 650px) {
+  .about-experience .intro::before {
+    background-position: 61% center;
+  }
+  .about-experience .intro::after {
+    background:
+      linear-gradient(90deg, #fffffff0 0%, #ffffffd8 40%, #ffffffa0 72%, #ffffff70 100%),
+      linear-gradient(0deg, #fff 0%, transparent 18%);
+  }
+}
