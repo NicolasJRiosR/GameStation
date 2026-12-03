@@ -118,7 +118,15 @@ function extractImagePalette(source) {
         reject(error);
       }
     };
-    image.onerror = () => reject(new Error("La imagen no pudo cargarse para analizar sus colores"));
+    let retriedWithProxy = false;
+    image.onerror = () => {
+      if (!retriedWithProxy && /^https?:\\/\\//i.test(source)) {
+        retriedWithProxy = true;
+        image.src = "https://proxy.cors.dev/?url=" + encodeURIComponent(source) + "&responseType=blob";
+        return;
+      }
+      reject(new Error("La imagen no pudo cargarse para analizar sus colores"));
+    };
     image.src = source;
   });
 }
