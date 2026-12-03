@@ -1498,3 +1498,57 @@ main { margin-left: 92px; }
 @media (max-width:640px) {
   body:has(.sidebar-catalog-filters) main { margin-left:0; }
 }
+
+
+/* Fondo cálido de sección: el cambio se percibe al llegar al Catálogo */
+.catalog-section {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(36px, 6vw, 76px);
+  padding: clamp(34px, 4vw, 58px) clamp(20px, 3vw, 42px) clamp(42px, 5vw, 64px);
+  border: 1px solid #9a765b38;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 8% 0%, #76543a55 0%, transparent 42%),
+    radial-gradient(ellipse at 100% 100%, #5b3c2b55 0%, transparent 45%),
+    linear-gradient(145deg, #3b2b21 0%, #302219 48%, #261b15 100%);
+  box-shadow: 0 24px 70px #100a0640, inset 0 1px 0 #f3dfca12;
+  transition: background .35s ease, box-shadow .35s ease;
+}
+.catalog-section .section-description { color: #d0b9a5; }
+.catalog-section .catalog-total span { color: #c3a58c; }
+.catalog-section .catalog-status { color: #c2a58c; }
+.catalog-section .catalog-status > span:last-child { color: #b18e72; }
+.catalog-section .empty {
+  border-color: #b18b6c55;
+  background: #261b15aa;
+  color: #f2e5d9;
+}
+.catalog-section .empty p { color: #c2a58c; }
+.catalog-section .game-card {
+  border-color: #a47b5d55;
+  background: linear-gradient(180deg, #493426, #302219);
+}
+.catalog-section .game-card h4 { color: #fff1e4; }
+.catalog-section .game-card p { color: #d0b9a5; }
+.catalog-section .game-card-meta span { color: #d8bea6; }
+.catalog-section .catalog-pagination { padding-top: 8px; }
+.catalog-section .page-numbers button,
+.catalog-section .page-arrow {
+  border-color: #b18a6c77;
+  background: #261b15;
+  color: #ead8c7;
+}
+.catalog-section .page-numbers button.current {
+  border-color: #d0aa87;
+  background: #9a6e4c;
+  color: #fff8f1;
+}
+.catalog-section .catalog-page-caption { color: #c0a187; }
+@media (max-width:640px) {
+  .catalog-section {
+    margin-top: 34px;
+    padding: 28px 14px 38px;
+    border-radius: 13px;
+  }
+}
