@@ -741,3 +741,37 @@ main { margin-left: 92px; }
     margin-right: -18px;
   }
 }
+
+
+/* Último ajuste visual de Nosotros: extender la fotografía hasta el borde y proteger el texto del sidebar */
+@media (min-width: 651px) {
+  .about-experience {
+    overflow: visible;
+  }
+  .about-experience .intro {
+    overflow: visible;
+    padding-left: 22px;
+  }
+  .about-experience .intro::before,
+  .about-experience .intro::after {
+    right: -160px;
+  }
+  .about-experience .intro-bottom {
+    left: 22px;
+    right: -160px;
+  }
+}
+@media (max-width: 650px) {
+  .about-experience {
+    overflow: hidden;
+  }
+  .about-experience .intro {
+    overflow: hidden;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .about-experience .intro-bottom {
+    left: 18px;
+    right: 18px;
+  }
+}
