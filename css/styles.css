@@ -1270,3 +1270,40 @@ main { margin-left: 92px; }
     flex-basis: 60px;
   }
 }
+
+
+/* Portadas adaptables: conservar la imagen completa en cualquier proporción */
+.game-poster-art {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(20px, 3.5vh, 42px);
+}
+
+.game-poster-art img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 650px) {
+  .game-poster-art {
+    width: 100%;
+    height: clamp(250px, 72vw, 390px);
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .game-poster-art img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
