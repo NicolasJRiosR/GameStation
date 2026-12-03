@@ -755,7 +755,7 @@ main { margin-left: 92px; }
   margin-left: -6.2%;
   padding: clamp(38px, 5vw, 76px) clamp(22px, 5.4vw, 88px) 42px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--poster-accent) 20%, #161616);
+  background: color-mix(in srgb, var(--poster-accent) 38%, #242424);
 }
 .game-showcase::before {
   content: "";
@@ -764,8 +764,8 @@ main { margin-left: 92px; }
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 12% 18%, color-mix(in srgb, var(--poster-accent) 55%, transparent), transparent 43%),
-    linear-gradient(135deg, color-mix(in srgb, var(--poster-accent) 38%, #171717), #111 78%);
+    radial-gradient(ellipse at 12% 18%, color-mix(in srgb, var(--poster-accent) 72%, transparent), transparent 53%),
+    linear-gradient(135deg, color-mix(in srgb, var(--poster-accent) 58%, #252525), color-mix(in srgb, var(--poster-accent) 22%, #171717) 78%);
 }
 .game-poster {
   min-height: clamp(510px, 58vw, 720px);
@@ -775,7 +775,7 @@ main { margin-left: 92px; }
   overflow: hidden;
   isolation: isolate;
   color: var(--poster-ink);
-  background: #151515;
+  background: color-mix(in srgb, var(--poster-accent) 28%, #262626);
   box-shadow: 0 24px 70px #0005;
   animation: poster-enter .55s ease both;
 }
@@ -784,15 +784,15 @@ main { margin-left: 92px; }
   inset: 0;
   z-index: -3;
   overflow: hidden;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--poster-accent) 42%, #181818), #121212);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--poster-accent) 58%, #262626), color-mix(in srgb, var(--poster-accent) 24%, #191919));
 }
 .game-poster-background img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: .48;
-  filter: blur(7px) saturate(1.18) contrast(1.06);
+  opacity: .72;
+  filter: blur(4px) saturate(1.24) contrast(1.08);
   transform: scale(1.055);
 }
 .game-poster-wash {
@@ -801,11 +801,11 @@ main { margin-left: 92px; }
   z-index: -2;
   background:
     linear-gradient(90deg,
-      color-mix(in srgb, var(--poster-accent) 52%, transparent) 0%,
-      color-mix(in srgb, var(--poster-accent) 22%, #10101055) 38%,
-      #101010a8 72%,
-      #090909bd 100%),
-    linear-gradient(0deg, #08080855, transparent 48%);
+      color-mix(in srgb, var(--poster-accent) 24%, transparent) 0%,
+      color-mix(in srgb, var(--poster-accent) 12%, #11111130) 38%,
+      #11111168 72%,
+      #0909098a 100%),
+    linear-gradient(0deg, #08080828, transparent 48%);
 }
 .game-poster-halo {
   width: min(48vw, 590px);
