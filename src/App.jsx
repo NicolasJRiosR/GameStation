@@ -160,11 +160,7 @@ function App() {
         <div className="intro-bottom"><span>DESCUBRE TU SIGUIENTE NIVEL</span><span className="scroll-cue">SCROLL <i /></span></div>
       </section>
 
-      <section className="community-section" id="comunidad" aria-labelledby="community-title">
-        <div className="community-mark"><Brand large /></div>
-        <div className="community-copy"><span className="eyebrow">MÁS QUE VIDEOJUEGOS</span><h2 id="community-title">Esto es <span>GameStation.</span></h2><p>Un espacio creado para quienes disfrutan descubrir mundos, compartir partidas y vivir nuevas experiencias a través de los videojuegos.</p></div>
-        <div className="social-block" id="redes"><span className="social-title">SÍGUENOS EN NUESTRAS REDES</span><div className="social-links">{SOCIALS.map(([name, slug, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}><img src={`https://cdn.simpleicons.org/${slug}/ffffff`} alt="" /></a>)}</div></div>
-      </section>
+
       </div>
 
       <section className="featured-section" id="populares" aria-labelledby="featured-title">
