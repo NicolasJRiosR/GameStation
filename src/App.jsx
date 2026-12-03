@@ -23,6 +23,8 @@ const DEFAULT_POSTER_PALETTE = {
   ink: "#ffffff",
 };
 
+const imagePaletteCache = new Map();
+
 function rgbToHsl(r, g, b) {
   r /= 255; g /= 255; b /= 255;
   const max = Math.max(r, g, b);
@@ -135,8 +137,14 @@ async function extractGamePalette(game) {
   const sources = [...new Set([safeImage(game?.coverImage), safeImage(game?.backdrop)].filter(Boolean))];
   for (const source of sources) {
     try {
-      return await extractImagePalette(source);
+      let request = imagePaletteCache.get(source);
+      if (!request) {
+        request = extractImagePalette(source);
+        imagePaletteCache.set(source, request);
+      }
+      return await request;
     } catch (error) {
+      imagePaletteCache.delete(source);
       // Si la portada no permite lectura CORS, prueba el fondo.
     }
   }
