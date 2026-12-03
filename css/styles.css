@@ -1161,3 +1161,76 @@ main { margin-left: 92px; }
     padding-left: 18px;
   }
 }
+
+
+/* Paleta automática extraída de la imagen del juego seleccionado */
+.game-showcase {
+  background: var(--poster-base, #242424);
+  transition: background .45s ease;
+}
+.game-showcase::before {
+  background:
+    radial-gradient(
+      ellipse at 14% 16%,
+      color-mix(in srgb, var(--poster-accent, #777) 58%, transparent),
+      transparent 56%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--poster-accent, #777) 30%, var(--poster-base, #242424)),
+      var(--poster-base, #242424) 78%
+    );
+  transition: background .45s ease;
+}
+.game-poster {
+  color: var(--poster-ink, #fff);
+  background: var(--poster-base, #242424);
+  transition: background .45s ease, color .3s ease;
+}
+.game-poster-background {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--poster-secondary, #555) 45%, var(--poster-base, #242424)),
+      var(--poster-base, #242424)
+    );
+}
+.game-poster-wash {
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--poster-base, #242424) 8%, transparent) 0%,
+      color-mix(in srgb, var(--poster-base, #242424) 46%, transparent) 48%,
+      color-mix(in srgb, var(--poster-base, #242424) 86%, transparent) 100%
+    ),
+    linear-gradient(0deg, color-mix(in srgb, var(--poster-base, #242424) 30%, transparent), transparent 48%);
+}
+.game-poster-watermark {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--poster-ink, #fff) 23%, transparent);
+}
+.game-poster-content h2,
+.game-poster-content p,
+.game-poster-kicker,
+.game-poster-facts span {
+  color: var(--poster-ink, #fff);
+}
+.game-poster-content p {
+  text-shadow: 0 2px 15px color-mix(in srgb, var(--poster-base, #242424) 50%, transparent);
+}
+.game-poster-button {
+  background: var(--poster-ink, #fff);
+  color: var(--poster-base, #111);
+  border-color: var(--poster-ink, #fff);
+}
+.game-poster-button:hover {
+  background: var(--poster-accent, #777);
+  border-color: var(--poster-accent, #777);
+  color: #fff;
+}
+.game-poster-index {
+  color: var(--poster-ink, #fff);
+  opacity: .78;
+}
+.game-poster-thumb.selected {
+  border-color: var(--poster-accent, #888);
+}
