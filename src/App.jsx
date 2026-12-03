@@ -169,8 +169,8 @@ function App() {
 
       </div>
 
-      <section className="featured-section game-showcase" id="populares" aria-label="Juegos recomendados">
-        <div
+      <section className={`featured-section game-showcase ${games.length ? "" : "game-showcase-empty"}`} id="populares" aria-label="Juegos recomendados">
+        {games.length > 0 && <div
           className={`game-poster ${activeGame?.titleStyle === "serif" ? "title-serif" : ""}`}
           style={{ "--poster-accent": gameAccent(activeGame), "--poster-ink": activeGame?.textColor || "#fff" }}
           key={activeGame?.id || "empty-game-poster"}
@@ -198,7 +198,7 @@ function App() {
             </button>
           </div>}
           {activeGame && <span className="game-poster-index">{String(games.indexOf(activeGame) + 1).padStart(2, "0")} / {String(games.length).padStart(2, "0")}</span>}
-        </div>
+        </div>}
         {games.length > 0 && <div className="game-poster-selector">
           <div className="game-poster-thumbnails" ref={railRef} aria-label="Seleccionar juego recomendado">
             {games.slice(0, 10).map((game) => <button
