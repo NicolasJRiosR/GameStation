@@ -300,6 +300,11 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle("catalog-mode", activeNav === "catalogo");
+    return () => document.body.classList.remove("catalog-mode");
+  }, [activeNav]);
+
   function selectGame(game, openDetails = false) {
     setActiveGame(game);
     if (openDetails) setDetailsGame(game);
