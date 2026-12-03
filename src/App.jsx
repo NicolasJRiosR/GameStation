@@ -136,11 +136,13 @@ function App() {
         <a className={`sidebar-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros">
           <span className="sidebar-icon" aria-hidden="true">⌂</span><span>Nosotros</span>
         </a>
+        <a className={`sidebar-link ${activeNav === "populares" ? "active" : ""}`} href="#populares">
+          <span className="sidebar-icon" aria-hidden="true">★</span><span>Juegos populares</span>
+        </a>
         <a className={`sidebar-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo">
           <span className="sidebar-icon" aria-hidden="true">▦</span><span>Catálogo</span>
         </a>
       </nav>
-      <a className="sidebar-explore" href="#catalogo" aria-label="Explorar juegos">＋</a>
     </aside>
 
     <main id="inicio">
@@ -163,7 +165,7 @@ function App() {
         <div className="intro-bottom"><span>DESCUBRE TU SIGUIENTE NIVEL</span><span className="scroll-cue">SCROLL <i /></span></div>
       </section>
 
-      <section className="featured-section" aria-labelledby="featured-title">
+      <section className="featured-section" id="populares" aria-labelledby="featured-title">
         <div className="section-heading"><div><span className="eyebrow">SELECCIÓN GAMESTATION</span><h2 id="featured-title">En primer plano</h2></div><span className="section-note">{activeGame ? `JUEGO ${String(games.indexOf(activeGame) + 1).padStart(2, "0")} / ${String(games.length).padStart(2, "0")}` : "BIBLIOTECA DESTACADA"}</span></div>
         <div className="featured-panel">
           <div className="featured-art">
