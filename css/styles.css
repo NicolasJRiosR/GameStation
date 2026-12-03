@@ -662,10 +662,10 @@ main { margin-left: 92px; }
   }
 }
 
-/* Fondo de Nosotros a sangre: ocupa todo el ancho disponible tras el menú lateral */
+/* Fondo de Nosotros: cubrir también el padding derecho del contenedor principal */
 @media (min-width: 651px) {
   .about-experience {
-    width: calc(100vw - 92px);
+    width: calc(100vw - 92px + 6.2%);
     max-width: none;
     margin-right: 0;
   }
