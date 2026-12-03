@@ -529,3 +529,44 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .sidebar { background: #0b0b0bf2; }
 .sidebar-link.active .sidebar-icon { color: #d6b66f; }
+
+
+/* Ajuste de alcance: Nosotros incluye comunidad, redes y pie de pagina */
+.community-section,
+.footer {
+  position: relative;
+  isolation: isolate;
+  border-color: #ffffff28;
+}
+.community-section::before,
+.footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vmax;
+  background: #0b0b0b;
+}
+.community-copy h2 span { color: #ffffff; }
+.community-copy p,
+.social-title,
+.footer,
+.footer > span { color: #c7c7c7; }
+.social-links a {
+  border-color: #ffffff35;
+  background: #171717;
+}
+.social-links a:hover {
+  border-color: #ffffff;
+  background: #ffffff12;
+}
+.back-top,
+.back-top:hover { color: #ffffff; }
+.footer .brandmark {
+  border-color: #ffffff55;
+  background: #202020;
+}
+.sidebar-link.active .sidebar-icon { color: #ffffff; }
+.sidebar:has(.sidebar-link[href="#populares"].active) .sidebar-link.active .sidebar-icon { color: #d6b66f; }
+.sidebar:has(.sidebar-link[href="#catalogo"].active) .sidebar-link.active .sidebar-icon { color: #d2a878; }
+
+/* El dialogo de juego mantiene el acabado cafe del catalogo */
