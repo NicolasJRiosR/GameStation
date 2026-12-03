@@ -129,16 +129,21 @@ function App() {
   return <>
     <div className="ambient ambient-one" aria-hidden="true" />
     <div className="ambient ambient-two" aria-hidden="true" />
-    <header className="topbar" id="inicio">
-      <a className="brand" href="#inicio" aria-label="GameStation, inicio"><Brand /><span className="brand-name">GAME<span>STATION</span></span></a>
-      <nav className="main-nav" aria-label="Navegación principal">
-        <a className={`nav-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros">Nosotros</a>
-        <a className={`nav-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo">Catálogo</a>
+    <aside className="sidebar" aria-label="Navegación principal">
+      <a className="sidebar-brand" href="#inicio" aria-label="GameStation, inicio"><Brand /></a>
+      <span className="sidebar-caption">MENÚ</span>
+      <nav className="sidebar-nav">
+        <a className={`sidebar-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros">
+          <span className="sidebar-icon" aria-hidden="true">⌂</span><span>Nosotros</span>
+        </a>
+        <a className={`sidebar-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo">
+          <span className="sidebar-icon" aria-hidden="true">▦</span><span>Catálogo</span>
+        </a>
       </nav>
-      <a className="nav-cta" href="#catalogo"><span className="cta-dot" /> Explorar juegos</a>
-    </header>
+      <a className="sidebar-explore" href="#catalogo" aria-label="Explorar juegos">＋</a>
+    </aside>
 
-    <main>
+    <main id="inicio">
       <section className="intro" id="nosotros" aria-labelledby="intro-title">
         <div className="intro-copy">
           <div className="eyebrow"><span className="eyebrow-line" /> TU UNIVERSO GAMER</div>
@@ -187,7 +192,7 @@ function App() {
       </section>
 
       <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title">
-        <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{games.length}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
+        <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Juegos más populares</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{games.length}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
         <div className="filter-panel">
           <label className="search-field"><span className="search-icon" aria-hidden="true">⌕</span><span className="sr-only">Buscar videojuegos</span><input className="search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar juego, estudio o género…" /></label>
           <div className="platform-filters" role="group" aria-label="Filtrar por plataforma">
