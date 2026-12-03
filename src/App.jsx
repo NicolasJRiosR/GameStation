@@ -363,14 +363,6 @@ function App() {
               selected={activeGame?.id === game.id}
               onSelect={selectGame}
             />)}
-              aria-label={`Mostrar ${game.title}`}
-              aria-pressed={activeGame?.id === game.id}
-              style={{ "--thumb-accent": gameAccent(game) }}
-            >
-              {safeImage(game.coverImage || game.backdrop)
-                ? <img src={game.coverImage || game.backdrop} alt="" loading="lazy" />
-                : <span aria-hidden="true" />}
-            </button>)}
           </div>
           {games.length > 5 && <div className="game-poster-arrows">
             <button type="button" onClick={() => scrollRail(-1)} aria-label="Juegos anteriores">←</button>
