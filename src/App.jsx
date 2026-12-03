@@ -136,7 +136,7 @@ function App() {
         <a className={`sidebar-link ${activeNav === "populares" ? "active" : ""}`} href="#populares"><span className="sidebar-icon" aria-hidden="true">★</span><span>Juegos recomendados</span></a>
         <a className={`sidebar-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo"><span className="sidebar-icon" aria-hidden="true">▦</span><span>Catálogo</span></a>
       </nav>
-      <a className="sidebar-bottom" href="#comunidad" aria-label="Comunidad">◎</a>
+      <a className="sidebar-bottom" href="#nosotros" aria-label="Ir a Nosotros">◎</a>
     </aside>
 
     <main id="inicio">
