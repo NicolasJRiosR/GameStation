@@ -39,8 +39,8 @@ function GameCover({ game, className = "" }) {
 }
 
 function GameCard({ game, onSelect, selected = false }) {
-  return <button className={\`game-card \${selected ? "is-selected" : ""}\`} type="button"
-    onClick={() => onSelect(game)} aria-label={\`Seleccionar \${game.title}\`}>
+  return <button className={`game-card ${selected ? "is-selected" : ""}`} type="button"
+    onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
     <GameCover game={game} />
     <div className="game-card-body">
       <h4>{game.title}</h4>
@@ -132,8 +132,8 @@ function App() {
     <header className="topbar" id="inicio">
       <a className="brand" href="#inicio" aria-label="GameStation, inicio"><Brand /><span className="brand-name">GAME<span>STATION</span></span></a>
       <nav className="main-nav" aria-label="Navegación principal">
-        <a className={\`nav-link \${activeNav === "nosotros" ? "active" : ""}\`} href="#nosotros">Nosotros</a>
-        <a className={\`nav-link \${activeNav === "catalogo" ? "active" : ""}\`} href="#catalogo">Catálogo</a>
+        <a className={`nav-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros">Nosotros</a>
+        <a className={`nav-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo">Catálogo</a>
       </nav>
       <a className="nav-cta" href="#catalogo"><span className="cta-dot" /> Explorar juegos</a>
     </header>
@@ -159,7 +159,7 @@ function App() {
       </section>
 
       <section className="featured-section" aria-labelledby="featured-title">
-        <div className="section-heading"><div><span className="eyebrow">SELECCIÓN GAMESTATION</span><h2 id="featured-title">En primer plano</h2></div><span className="section-note">{activeGame ? \`JUEGO \${String(games.indexOf(activeGame) + 1).padStart(2, "0")} / \${String(games.length).padStart(2, "0")}\` : "BIBLIOTECA DESTACADA"}</span></div>
+        <div className="section-heading"><div><span className="eyebrow">SELECCIÓN GAMESTATION</span><h2 id="featured-title">En primer plano</h2></div><span className="section-note">{activeGame ? `JUEGO ${String(games.indexOf(activeGame) + 1).padStart(2, "0")} / ${String(games.length).padStart(2, "0")}` : "BIBLIOTECA DESTACADA"}</span></div>
         <div className="featured-panel">
           <div className="featured-art">
             {featuredImage && <img key={featuredImage} src={featuredImage} alt={activeGame?.title || ""} />}
@@ -168,7 +168,7 @@ function App() {
           </div>
           <div className="featured-content">
             <div className="featured-kicker"><span className="live-indicator" /> JUEGO DESTACADO</div>
-            <p className="featured-platform">{activeGame ? \`\${platformLabel(activeGame.platform)} / \${activeGame.studio || "GAMESTATION"}\` : "GAMESTATION LIBRARY"}</p>
+            <p className="featured-platform">{activeGame ? `${platformLabel(activeGame.platform)} / ${activeGame.studio || "GAMESTATION"}` : "GAMESTATION LIBRARY"}</p>
             <h3>{activeGame?.title || "Tu próxima aventura"}</h3>
             <p className="featured-description">{activeGame?.description || "Estamos preparando nuestra selección de videojuegos. Muy pronto podrás descubrir aquí los títulos destacados de GameStation."}</p>
             <div className="featured-meta">{activeGame && [activeGame.platform, activeGame.genre, activeGame.status].filter(Boolean).map((item) => <span className="meta-pill" key={item}>{item}</span>)}</div>
@@ -178,7 +178,7 @@ function App() {
         <div className="featured-rail-wrap">
           <div className="rail-label"><span>SELECCIÓN</span><span className="rail-controls"><button className="icon-button" type="button" onClick={() => scrollRail(-1)} aria-label="Anterior">←</button><button className="icon-button" type="button" onClick={() => scrollRail(1)} aria-label="Siguiente">→</button></span></div>
           <div className="featured-rail" ref={railRef} aria-label="Juegos destacados">
-            {games.length ? games.slice(0, 10).map((game) => <button className={\`rail-card \${activeGame?.id === game.id ? "selected" : ""}\`} key={game.id} type="button" onClick={() => selectGame(game)} aria-pressed={activeGame?.id === game.id}>
+            {games.length ? games.slice(0, 10).map((game) => <button className={`rail-card ${activeGame?.id === game.id ? "selected" : ""}`} key={game.id} type="button" onClick={() => selectGame(game)} aria-pressed={activeGame?.id === game.id}>
               <span className="rail-thumb">{safeImage(game.coverImage) ? <img src={game.coverImage} alt="" loading="lazy" /> : <span className="cover-placeholder">GS</span>}</span>
               <span><strong>{game.title}</strong><small>{platformLabel(game.platform)}</small></span>
             </button>) : <span className="rail-empty">Los juegos destacados aparecerán aquí.</span>}
@@ -191,7 +191,7 @@ function App() {
         <div className="filter-panel">
           <label className="search-field"><span className="search-icon" aria-hidden="true">⌕</span><span className="sr-only">Buscar videojuegos</span><input className="search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar juego, estudio o género…" /></label>
           <div className="platform-filters" role="group" aria-label="Filtrar por plataforma">
-            {PLATFORMS.map((platform) => <button className={\`platform \${activePlatform === platform ? "active" : ""}\`} type="button" key={platform} onClick={() => setActivePlatform(platform)} aria-pressed={activePlatform === platform}>
+            {PLATFORMS.map((platform) => <button className={`platform ${activePlatform === platform ? "active" : ""}`} type="button" key={platform} onClick={() => setActivePlatform(platform)} aria-pressed={activePlatform === platform}>
               {platform === "PlayStation 5" && <img src="https://cdn.simpleicons.org/playstation/ffffff" alt="" loading="lazy" />}
               {platform === "Xbox Series X|S" && <img src="https://cdn.simpleicons.org/xbox/ffffff" alt="" loading="lazy" />}
               {platform === "Nintendo Switch" && <img src="https://cdn.simpleicons.org/nintendo/ffffff" alt="" loading="lazy" />}
@@ -214,7 +214,7 @@ function App() {
       <section className="community-section" id="comunidad" aria-labelledby="community-title">
         <div className="community-mark"><Brand large /></div>
         <div className="community-copy"><span className="eyebrow">MÁS QUE VIDEOJUEGOS</span><h2 id="community-title">Esto es <span>GameStation.</span></h2><p>Un espacio creado para quienes disfrutan descubrir mundos, compartir partidas y vivir nuevas experiencias a través de los videojuegos.</p></div>
-        <div className="social-block" id="redes"><span className="social-title">SÍGUENOS EN NUESTRAS REDES</span><div className="social-links">{SOCIALS.map(([name, slug, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}><img src={\`https://cdn.simpleicons.org/\${slug}/ffffff\`} alt="" /></a>)}</div></div>
+        <div className="social-block" id="redes"><span className="social-title">SÍGUENOS EN NUESTRAS REDES</span><div className="social-links">{SOCIALS.map(([name, slug, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}><img src={`https://cdn.simpleicons.org/${slug}/ffffff`} alt="" /></a>)}</div></div>
       </section>
       <footer className="footer"><a className="brand footer-brand" href="#inicio"><Brand /><span className="brand-name">GAME<span>STATION</span></span></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
     </main>
@@ -223,7 +223,7 @@ function App() {
       <button className="dialog-close" type="button" aria-label="Cerrar detalles" onClick={() => setDetailsGame(null)}>×</button>
       {detailsGame && <>
         <div className="dialog-art">{safeImage(detailsGame.backdrop || detailsGame.coverImage) && <img src={detailsGame.backdrop || detailsGame.coverImage} alt={detailsGame.title} />}<div className="dialog-art-shade" /></div>
-        <div className="dialog-content"><span className="eyebrow">DETALLES DEL JUEGO</span><h2>{detailsGame.title}</h2><p className="dialog-description">{detailsGame.description || "No hay una descripción disponible para este videojuego todavía."}</p><div className="dialog-facts">{[detailsGame.studio, detailsGame.platform, detailsGame.genre, detailsGame.status].filter(Boolean).map((fact) => <span className="meta-pill" key={fact}>{fact}</span>)}</div><div className="dialog-gallery">{[detailsGame.backdrop, ...(Array.isArray(detailsGame.gallery) ? detailsGame.gallery : [])].filter(safeImage).slice(0, 3).map((src) => <img key={src} src={src} alt={\`Imagen de \${detailsGame.title}\`} loading="lazy" />)}</div></div>
+        <div className="dialog-content"><span className="eyebrow">DETALLES DEL JUEGO</span><h2>{detailsGame.title}</h2><p className="dialog-description">{detailsGame.description || "No hay una descripción disponible para este videojuego todavía."}</p><div className="dialog-facts">{[detailsGame.studio, detailsGame.platform, detailsGame.genre, detailsGame.status].filter(Boolean).map((fact) => <span className="meta-pill" key={fact}>{fact}</span>)}</div><div className="dialog-gallery">{[detailsGame.backdrop, ...(Array.isArray(detailsGame.gallery) ? detailsGame.gallery : [])].filter(safeImage).slice(0, 3).map((src) => <img key={src} src={src} alt={`Imagen de ${detailsGame.title}`} loading="lazy" />)}</div></div>
       </>}
     </dialog>
   </>;
