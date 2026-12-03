@@ -176,17 +176,6 @@ function GameCover({ game, className = "" }) {
 }
 
 function GamePosterThumbnail({ game, selected, onSelect }) {
-  const [accent, setAccent] = useState(DEFAULT_POSTER_PALETTE.accent);
-  useEffect(() => {
-    let current = true;
-    extractGamePalette(game).then((palette) => {
-      if (current) setAccent(palette.accent);
-    }).catch(() => {
-      if (current) setAccent(DEFAULT_POSTER_PALETTE.accent);
-    });
-    return () => { current = false; };
-  }, [game.coverImage, game.backdrop]);
-
   const source = safeImage(game.coverImage || game.backdrop);
   return <button
     className={"game-poster-thumb" + (selected ? " selected" : "")}
@@ -196,9 +185,8 @@ function GamePosterThumbnail({ game, selected, onSelect }) {
     onFocus={() => onSelect(game)}
     aria-label={"Mostrar " + game.title}
     aria-pressed={selected}
-    style={{ "--thumb-accent": accent }}
   >
-    {source ? <img src={source} alt="" loading="lazy" /> : <span aria-hidden="true" />}
+    {source ? <img src={source} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true" />}
   </button>;
 }
 
@@ -223,6 +211,7 @@ function App() {
   const [detailsGame, setDetailsGame] = useState(null);
   const [activeNav, setActiveNav] = useState("nosotros");
   const [posterPalette, setPosterPalette] = useState(DEFAULT_POSTER_PALETTE);
+  const [showcaseVisible, setShowcaseVisible] = useState(false);
   const dialogRef = useRef(null);
 
   const filteredGames = useMemo(() => {
@@ -268,9 +257,25 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const section = document.getElementById("populares");
+    if (!section || !("IntersectionObserver" in window)) {
+      setShowcaseVisible(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setShowcaseVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "350px 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!showcaseVisible || !activeGame) return undefined;
     let current = true;
     setPosterPalette(DEFAULT_POSTER_PALETTE);
-    if (!activeGame) return undefined;
 
     extractGamePalette(activeGame).then((palette) => {
       if (current) setPosterPalette(palette);
@@ -282,7 +287,7 @@ function App() {
     });
 
     return () => { current = false; };
-  }, [activeGame?.id, activeGame?.coverImage, activeGame?.backdrop]);
+  }, [showcaseVisible, activeGame?.id, activeGame?.coverImage, activeGame?.backdrop]);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -346,13 +351,13 @@ function App() {
           key={activeGame?.id || "empty-game-poster"}
         >
           <div className="game-poster-background" aria-hidden="true">
-            {featuredImage && <img src={featuredImage} alt="" />}
+            {featuredImage && <img src={featuredImage} alt="" loading="lazy" decoding="async" />}
           </div>
           <div className="game-poster-wash" aria-hidden="true" />
           <div className="game-poster-halo" aria-hidden="true" />
           <div className="game-poster-art">
             {safeImage(activeGame?.coverImage || activeGame?.backdrop)
-              ? <img src={activeGame.coverImage || activeGame.backdrop} alt={activeGame?.title || ""} />
+              ? <img src={activeGame.coverImage || activeGame.backdrop} alt={activeGame?.title || ""} loading="lazy" decoding="async" />
               : <span className="game-poster-art-placeholder" aria-hidden="true" />}
           </div>
           {activeGame && <div className="game-poster-content">
