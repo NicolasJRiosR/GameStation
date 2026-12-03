@@ -108,7 +108,7 @@ function App() {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) setActiveNav(visible.target.id);
     }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.2, 0.5] });
-    ["nosotros", "catalogo"].forEach((id) => {
+    ["nosotros", "populares", "catalogo"].forEach((id) => {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     });
@@ -129,16 +129,17 @@ function App() {
   return <>
     <div className="ambient ambient-one" aria-hidden="true" />
     <div className="ambient ambient-two" aria-hidden="true" />
-    <header className="topbar" id="inicio">
-      <a className="brand" href="#inicio" aria-label="GameStation, inicio"><Brand /><span className="brand-name">GAME<span>STATION</span></span></a>
-      <nav className="main-nav" aria-label="Navegación principal">
-        <a className={`nav-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros">Nosotros</a>
-        <a className={`nav-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo">Catálogo</a>
+    <aside className="sidebar" aria-label="Navegación principal">
+      <a className="sidebar-brand" href="#inicio" aria-label="GameStation, inicio"><Brand /></a>
+      <nav className="sidebar-nav">
+        <a className={`sidebar-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros"><span className="sidebar-icon" aria-hidden="true">⌂</span><span>Nosotros</span></a>
+        <a className={`sidebar-link ${activeNav === "populares" ? "active" : ""}`} href="#populares"><span className="sidebar-icon" aria-hidden="true">★</span><span>Juegos recomendados</span></a>
+        <a className={`sidebar-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo"><span className="sidebar-icon" aria-hidden="true">▦</span><span>Catálogo</span></a>
       </nav>
-      <a className="nav-cta" href="#catalogo"><span className="cta-dot" /> Explorar juegos</a>
-    </header>
+      <a className="sidebar-bottom" href="#comunidad" aria-label="Comunidad">◎</a>
+    </aside>
 
-    <main>
+    <main id="inicio">
       <section className="intro" id="nosotros" aria-labelledby="intro-title">
         <div className="intro-copy">
           <div className="eyebrow"><span className="eyebrow-line" /> TU UNIVERSO GAMER</div>
@@ -158,7 +159,7 @@ function App() {
         <div className="intro-bottom"><span>DESCUBRE TU SIGUIENTE NIVEL</span><span className="scroll-cue">SCROLL <i /></span></div>
       </section>
 
-      <section className="featured-section" aria-labelledby="featured-title">
+      <section className="featured-section" id="populares" aria-labelledby="featured-title">
         <div className="section-heading"><div><span className="eyebrow">SELECCIÓN GAMESTATION</span><h2 id="featured-title">En primer plano</h2></div><span className="section-note">{activeGame ? `JUEGO ${String(games.indexOf(activeGame) + 1).padStart(2, "0")} / ${String(games.length).padStart(2, "0")}` : "BIBLIOTECA DESTACADA"}</span></div>
         <div className="featured-panel">
           <div className="featured-art">
