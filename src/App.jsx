@@ -207,6 +207,7 @@ function App() {
   const [activeGenre, setActiveGenre] = useState("Todas");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
+  const [currentPage, setCurrentPage] = useState(1);
   const [activeGame, setActiveGame] = useState(games[0] || null);
   const [detailsGame, setDetailsGame] = useState(null);
   const [activeNav, setActiveNav] = useState("nosotros");
@@ -227,16 +228,14 @@ function App() {
     return result;
   }, [activePlatform, activeGenre, query, sort]);
 
-  const groupedGames = useMemo(() => {
-    if (query.trim() || activeGenre !== "Todas" || activePlatform !== "Todas") return [];
-    const groups = new Map();
-    filteredGames.forEach((game) => {
-      const genre = game.genre || "Otros";
-      if (!groups.has(genre)) groups.set(genre, []);
-      groups.get(genre).push(game);
-    });
-    return [...groups.entries()];
-  }, [filteredGames, query, activeGenre, activePlatform]);
+  useEffect(() => { setCurrentPage(1); }, [activePlatform, activeGenre, query, sort]);
+
+  const pageSize = 18;
+  const totalPages = Math.max(1, Math.ceil(filteredGames.length / pageSize));
+  const paginatedGames = useMemo(() => {
+    const start = (currentPage - 1) * pageSize;
+    return filteredGames.slice(start, start + pageSize);
+  }, [filteredGames, currentPage]);
 
   useEffect(() => {
     document.title = "GameStation — Tu universo gamer";
@@ -318,6 +317,14 @@ function App() {
         <a className={`sidebar-link ${activeNav === "populares" ? "active" : ""}`} href="#populares"><span className="sidebar-icon" aria-hidden="true">★</span><span>Juegos recomendados</span></a>
         <a className={`sidebar-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo"><span className="sidebar-icon" aria-hidden="true">▦</span><span>Catálogo</span></a>
       </nav>
+      {activeNav === "catalogo" && <div className="sidebar-catalog-filters" aria-label="Filtros del catálogo">
+        <div className="sidebar-filter-heading"><span>EXPLORAR</span><strong>Filtros</strong></div>
+        <label className="sidebar-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
+        <label className="sidebar-filter-label">PLATAFORMA<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{PLATFORMS.map((platform) => <option key={platform} value={platform}>{platform}</option>)}</select></label>
+        <label className="sidebar-filter-label">GÉNERO<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
+        <label className="sidebar-filter-label">ORDENAR<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
+        <button className="sidebar-clear-filters" type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
+      </div>}
       <a className="sidebar-bottom" href="#nosotros" aria-label="Ir a Nosotros">◎</a>
     </aside>
 
@@ -388,28 +395,20 @@ function App() {
 
       <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title">
         <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{games.length}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
-        <div className="filter-panel">
-          <label className="search-field"><span className="search-icon" aria-hidden="true">⌕</span><span className="sr-only">Buscar videojuegos</span><input className="search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar juego, estudio o género…" /></label>
-          <div className="platform-filters" role="group" aria-label="Filtrar por plataforma">
-            {PLATFORMS.map((platform) => <button className={`platform ${activePlatform === platform ? "active" : ""}`} type="button" key={platform} onClick={() => setActivePlatform(platform)} aria-pressed={activePlatform === platform}>
-              {platform === "PlayStation 5" && <img src="https://cdn.simpleicons.org/playstation/ffffff" alt="" loading="lazy" />}
-              {platform === "Xbox Series X|S" && <img src="https://cdn.simpleicons.org/xbox/ffffff" alt="" loading="lazy" />}
-              {platform === "Nintendo Switch" && <img src="https://cdn.simpleicons.org/nintendo/ffffff" alt="" loading="lazy" />}
-              {platform === "Todas" ? "Todas" : platform === "PlayStation 5" ? "PS5" : platform === "Xbox Series X|S" ? "Xbox" : "Switch"}
-            </button>)}
-          </div>
-          <label className="select-wrap"><span className="sr-only">Filtrar por género</span><select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
-          <label className="select-wrap sort-wrap"><span className="sr-only">Ordenar videojuegos</span><select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
-        </div>
         <div className="catalog-status"><span>{filteredGames.length} {filteredGames.length === 1 ? "JUEGO ENCONTRADO" : "JUEGOS ENCONTRADOS"}</span><span className="status-line" /><span>GAMESTATION LIBRARY</span></div>
         {games.length === 0
-          ? <div className="grid"><div className="empty"><strong>La biblioteca se está preparando</strong><p>Cuando agregues videojuegos en src/data/games.js, aparecerán aquí organizados por género, con sus carátulas y detalles.</p></div></div>
+          ? <div className="grid"><div className="empty"><strong>La biblioteca se está preparando</strong><p>Cuando agregues videojuegos en src/data/games.js, aparecerán aquí organizados con sus carátulas y detalles.</p></div></div>
           : filteredGames.length === 0
             ? <div className="grid"><div className="empty"><strong>No encontramos videojuegos</strong><p>Prueba con otra búsqueda o cambia los filtros seleccionados.</p></div></div>
-            : groupedGames.length
-              ? <div className="category-rows">{groupedGames.map(([genre, items]) => <section className="category-row" key={genre}><div className="category-row-head"><h3>{genre}</h3><span>{items.length} {items.length === 1 ? "JUEGO" : "JUEGOS"}</span></div><div className="category-track">{items.map((game) => <GameCard key={game.id} game={game} onSelect={(item) => selectGame(item, true)} selected={activeGame?.id === game.id} />)}</div></section>)}</div>
-              : <div className="grid">{filteredGames.map((game) => <GameCard key={game.id} game={game} onSelect={(item) => selectGame(item, true)} selected={activeGame?.id === game.id} />)}</div>}
-      </section>
+            : <>
+              <div className="grid">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={(item) => selectGame(item, true)} selected={activeGame?.id === game.id} />)}</div>
+              {totalPages > 1 && <nav className="catalog-pagination" aria-label="Paginación del catálogo">
+                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1}>← <span>Anterior</span></button>
+                <div className="page-numbers">{Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => <button type="button" key={page} className={currentPage === page ? "current" : ""} onClick={() => setCurrentPage(page)} aria-current={currentPage === page ? "page" : undefined}>{page}</button>)}</div>
+                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages}><span>Siguiente</span> →</button>
+              </nav>}
+              <div className="catalog-page-caption">Mostrando {Math.min((currentPage - 1) * pageSize + 1, filteredGames.length)}–{Math.min(currentPage * pageSize, filteredGames.length)} de {filteredGames.length} juegos</div>
+            </>}      </section>
 
 
       <footer className="footer"><a className="brand footer-brand" href="#inicio"><Brand /><span className="brand-name">GAME<span>STATION</span></span></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
