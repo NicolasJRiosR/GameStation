@@ -267,3 +267,34 @@ main { max-width: 1440px; margin: auto; padding: 0 6.2%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* React component refinements */
+.game-card {
+  width: 100%;
+  padding: 0;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+.game-card.is-selected {
+  border-color: #a17cff;
+  box-shadow: 0 0 0 1px #a17cff55, 0 12px 34px #8055ff25;
+}
+.featured-art img {
+  animation: featured-reveal .55s ease both;
+}
+.featured-content {
+  animation: rise-in .45s ease both;
+}
+.rail-empty {
+  padding: 12px 0;
+  color: #85899e;
+  font-size: 11px;
+}
+@keyframes featured-reveal {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: .88; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-art img, .featured-content { animation: none; }
+}
