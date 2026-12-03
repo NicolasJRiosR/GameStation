@@ -488,3 +488,81 @@ main { margin-left: 92px; }
   .about-experience .brandmark.large > span { font-size: 36px; }
   .about-experience .social-block { grid-column: 1; }
 }
+
+
+/* Nosotros: paleta invertida + fotografía del espacio GameStation */
+.about-experience {
+  color: #080808;
+  background: #fff;
+}
+.about-experience::before {
+  background: linear-gradient(180deg, #ffffff00 0%, #fff 100%);
+}
+.about-experience .intro {
+  background:
+    linear-gradient(90deg, #fffffff2 0%, #ffffffe0 31%, #ffffff91 58%, #ffffff12 100%),
+    linear-gradient(0deg, #fff 0%, #ffffff00 27%, #ffffff18 100%),
+    url("/images/nosotros-gamestation.webp") center / cover no-repeat;
+  border: 0;
+}
+.about-experience .eyebrow,
+.about-experience .intro h1,
+.about-experience .intro-copy > p,
+.about-experience .text-link,
+.about-experience .intro-bottom {
+  color: #090909;
+}
+.about-experience .eyebrow-line,
+.about-experience .scroll-cue i {
+  background: #090909;
+  box-shadow: none;
+}
+.about-experience .intro h1 span {
+  color: #555;
+  -webkit-text-fill-color: currentColor;
+}
+.about-experience .button-primary {
+  background: #080808;
+  color: #fff;
+  border: 1px solid #080808;
+}
+.about-experience .button-primary:hover:not(:disabled) {
+  background: #333;
+  color: #fff;
+}
+.about-experience .text-link span { color: #090909; }
+.about-experience .community-section {
+  color: #080808;
+  border-top-color: #111;
+  border-bottom-color: #111;
+  background: #fff;
+}
+.about-experience .brandmark.large {
+  border: 1px solid #080808;
+  background: #080808;
+  color: #fff;
+}
+.about-experience .brandmark.large > span { color: #fff; }
+.about-experience .community-copy .eyebrow,
+.about-experience .community-copy h2,
+.about-experience .community-copy p,
+.about-experience .social-title { color: #111; }
+.about-experience .community-copy h2 span { color: #555; }
+.about-experience .social-links a {
+  border-color: #111;
+  background: #080808;
+}
+.about-experience .social-links img { filter: none; }
+.about-experience .social-links a:hover {
+  background: #fff;
+  border-color: #080808;
+}
+.about-experience .social-links a:hover img { filter: invert(1); }
+@media (max-width: 650px) {
+  .about-experience .intro {
+    background:
+      linear-gradient(90deg, #fffffff0 0%, #ffffffd9 58%, #ffffff70 100%),
+      linear-gradient(0deg, #fff 0%, transparent 35%),
+      url("/images/nosotros-gamestation.webp") 58% center / cover no-repeat;
+  }
+}
