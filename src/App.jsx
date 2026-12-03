@@ -301,6 +301,26 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const targets = document.querySelectorAll(".intro, .game-showcase, .catalog-section");
+    targets.forEach((target) => target.classList.add("scroll-reveal"));
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((target) => target.classList.add("is-visible"));
+      return undefined;
+    }
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+    targets.forEach((target) => revealObserver.observe(target));
+    return () => revealObserver.disconnect();
+  }, []);
+
+
+  useEffect(() => {
     document.body.classList.toggle("catalog-mode", activeNav === "catalogo");
     return () => document.body.classList.remove("catalog-mode");
   }, [activeNav]);
