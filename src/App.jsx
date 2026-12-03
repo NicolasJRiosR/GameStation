@@ -16,10 +16,123 @@ function safeImage(value) {
   return /^(https?:\/\/|\/|\.\/)/i.test(url) ? url : "";
 }
 
-function gameAccent(game) {
-  const custom = game?.accentColor || game?.themeColor;
-  if (typeof custom === "string" && /^#[0-9a-f]{3,8}$/i.test(custom)) return custom;
-  return "#888888";
+const DEFAULT_POSTER_PALETTE = {
+  accent: "#777777",
+  secondary: "#454545",
+  base: "#242424",
+  ink: "#ffffff",
+};
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  let h = 0;
+  let saturation = 0;
+  const lightness = (max + min) / 2;
+  if (delta !== 0) {
+    saturation = delta / (1 - Math.abs(2 * lightness - 1));
+    if (max === r) h = 60 * (((g - b) / delta) % 6);
+    else if (max === g) h = 60 * ((b - r) / delta + 2);
+    else h = 60 * ((r - g) / delta + 4);
+  }
+  return [(h + 360) % 360, saturation, lightness];
+}
+
+function toHex(color) {
+  return "#" + [color.r, color.g, color.b].map((value) =>
+    Math.round(Math.max(0, Math.min(255, value))).toString(16).padStart(2, "0")
+  ).join("");
+}
+
+function mixRgb(a, b, amount) {
+  return {
+    r: a.r * (1 - amount) + b.r * amount,
+    g: a.g * (1 - amount) + b.g * amount,
+    b: a.b * (1 - amount) + b.b * amount,
+  };
+}
+
+function extractImagePalette(source) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.decoding = "async";
+    image.onload = () => {
+      try {
+        const size = 56;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        if (!context) throw new Error("Canvas no disponible");
+        context.drawImage(image, 0, 0, size, size);
+        const pixels = context.getImageData(0, 0, size, size).data;
+        const buckets = new Map();
+        let rightR = 0, rightG = 0, rightB = 0, rightCount = 0;
+
+        for (let y = 0; y < size; y += 2) {
+          for (let x = 0; x < size; x += 2) {
+            const index = (y * size + x) * 4;
+            if (pixels[index + 3] < 180) continue;
+            const r = pixels[index], g = pixels[index + 1], b = pixels[index + 2];
+            if (x >= size * 0.52) {
+              rightR += r; rightG += g; rightB += b; rightCount += 1;
+            }
+            const [h, saturation, lightness] = rgbToHsl(r, g, b);
+            if (saturation < 0.16 || lightness < 0.12 || lightness > 0.9) continue;
+            const id = Math.floor(h / 18);
+            const weight = 0.35 + saturation * 1.4;
+            const bucket = buckets.get(id) || { r: 0, g: 0, b: 0, weight: 0, score: 0 };
+            bucket.r += r * weight;
+            bucket.g += g * weight;
+            bucket.b += b * weight;
+            bucket.weight += weight;
+            bucket.score += weight * (0.6 + saturation);
+            buckets.set(id, bucket);
+          }
+        }
+
+        const ranked = [...buckets.values()].sort((a, b) => b.score - a.score);
+        const rightAverage = rightCount
+          ? { r: rightR / rightCount, g: rightG / rightCount, b: rightB / rightCount }
+          : { r: 36, g: 36, b: 36 };
+        const dominant = ranked[0];
+        const second = ranked[1];
+        const accent = dominant
+          ? { r: dominant.r / dominant.weight, g: dominant.g / dominant.weight, b: dominant.b / dominant.weight }
+          : rightAverage;
+        const secondary = second
+          ? { r: second.r / second.weight, g: second.g / second.weight, b: second.b / second.weight }
+          : mixRgb(accent, { r: 255, g: 255, b: 255 }, 0.24);
+        const luminance = (0.2126 * rightAverage.r + 0.7152 * rightAverage.g + 0.0722 * rightAverage.b) / 255;
+        const base = mixRgb(rightAverage, accent, 0.16);
+        resolve({
+          accent: toHex(accent),
+          secondary: toHex(secondary),
+          base: toHex(base),
+          ink: luminance > 0.58 ? "#111111" : "#ffffff",
+        });
+      } catch (error) {
+        reject(error);
+      }
+    };
+    image.onerror = () => reject(new Error("La imagen no pudo cargarse para analizar sus colores"));
+    image.src = source;
+  });
+}
+
+async function extractGamePalette(game) {
+  const sources = [...new Set([safeImage(game?.coverImage), safeImage(game?.backdrop)].filter(Boolean))];
+  for (const source of sources) {
+    try {
+      return await extractImagePalette(source);
+    } catch (error) {
+      // Si la portada no permite lectura CORS, prueba el fondo.
+    }
+  }
+  throw new Error("La imagen bloqueó el análisis CORS. Usa una imagen local o una fuente con CORS habilitado.");
 }
 
 function platformLabel(platform) {
@@ -44,6 +157,31 @@ function GameCover({ game, className = "" }) {
   </div>;
 }
 
+function GamePosterThumbnail({ game, selected, onSelect }) {
+  const [accent, setAccent] = useState(DEFAULT_POSTER_PALETTE.accent);
+  useEffect(() => {
+    let current = true;
+    extractGamePalette(game).then((palette) => {
+      if (current) setAccent(palette.accent);
+    }).catch(() => {
+      if (current) setAccent(DEFAULT_POSTER_PALETTE.accent);
+    });
+    return () => { current = false; };
+  }, [game.coverImage, game.backdrop]);
+
+  const source = safeImage(game.coverImage || game.backdrop);
+  return <button
+    className={"game-poster-thumb" + (selected ? " selected" : "")}
+    type="button"
+    onClick={() => onSelect(game)}
+    aria-label={"Mostrar " + game.title}
+    aria-pressed={selected}
+    style={{ "--thumb-accent": accent }}
+  >
+    {source ? <img src={source} alt="" loading="lazy" /> : <span aria-hidden="true" />}
+  </button>;
+}
+
 function GameCard({ game, onSelect, selected = false }) {
   return <button className={`game-card ${selected ? "is-selected" : ""}`} type="button"
     onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
@@ -64,6 +202,7 @@ function App() {
   const [activeGame, setActiveGame] = useState(games[0] || null);
   const [detailsGame, setDetailsGame] = useState(null);
   const [activeNav, setActiveNav] = useState("nosotros");
+  const [posterPalette, setPosterPalette] = useState(DEFAULT_POSTER_PALETTE);
   const dialogRef = useRef(null);
   const railRef = useRef(null);
 
@@ -108,6 +247,23 @@ function App() {
     dialog.addEventListener("close", handleClose);
     return () => dialog.removeEventListener("close", handleClose);
   }, []);
+
+  useEffect(() => {
+    let current = true;
+    setPosterPalette(DEFAULT_POSTER_PALETTE);
+    if (!activeGame) return undefined;
+
+    extractGamePalette(activeGame).then((palette) => {
+      if (current) setPosterPalette(palette);
+    }).catch((error) => {
+      if (current) {
+        setPosterPalette(DEFAULT_POSTER_PALETTE);
+        console.warn("GameStation: no se pudo extraer la paleta automáticamente. Usa una imagen local en public/ o una fuente con CORS habilitado.", error);
+      }
+    });
+
+    return () => { current = false; };
+  }, [activeGame?.id, activeGame?.coverImage, activeGame?.backdrop]);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -172,7 +328,7 @@ function App() {
       <section className="featured-section game-showcase" id="populares" aria-label="Juegos recomendados">
         <div
           className={`game-poster ${activeGame?.titleStyle === "serif" ? "title-serif" : ""}`}
-          style={{ "--poster-accent": gameAccent(activeGame), "--poster-ink": activeGame?.textColor || "#fff" }}
+          style={{ "--poster-accent": posterPalette.accent, "--poster-secondary": posterPalette.secondary, "--poster-base": posterPalette.base, "--poster-ink": posterPalette.ink }}
           key={activeGame?.id || "empty-game-poster"}
         >
           <div className="game-poster-background" aria-hidden="true">
@@ -201,11 +357,12 @@ function App() {
         </div>
         {games.length > 0 && <div className="game-poster-selector">
           <div className="game-poster-thumbnails" ref={railRef} aria-label="Seleccionar juego recomendado">
-            {games.slice(0, 10).map((game) => <button
-              className={`game-poster-thumb ${activeGame?.id === game.id ? "selected" : ""}`}
+            {games.slice(0, 10).map((game) => <GamePosterThumbnail
               key={game.id}
-              type="button"
-              onClick={() => selectGame(game)}
+              game={game}
+              selected={activeGame?.id === game.id}
+              onSelect={selectGame}
+            />)}
               aria-label={`Mostrar ${game.title}`}
               aria-pressed={activeGame?.id === game.id}
               style={{ "--thumb-accent": gameAccent(game) }}
