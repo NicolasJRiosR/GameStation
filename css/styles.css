@@ -1749,12 +1749,14 @@ body.catalog-mode .ambient { opacity: .035; }
     display: none;
   }
 
+  /* La barra se superpone; el main conserva siempre su margen base. */
   main {
-    transition: margin-left .28s ease;
+    margin-left: 92px;
+    transition: none;
   }
 
-  body:has(.sidebar-catalog-filters) main {
-    margin-left: 306px;
+  body:has(.sidebar-catalog-filters) .catalog-section {
+    padding-left: 214px;
   }
 }
 
@@ -1786,5 +1788,32 @@ body.catalog-mode .ambient { opacity: .035; }
   .sidebar,
   main {
     transition: none !important;
+  }
+}
+
+/* La barra expandida ocupa su espacio visual sin recalcular el ancho de la página. */
+@media (min-width: 641px) {
+  .sidebar:has(.sidebar-catalog-filters) {
+    position: fixed;
+    left: 0;
+    width: 306px;
+    z-index: 60;
+    flex: 0 0 306px;
+  }
+
+  body:has(.sidebar-catalog-filters) main {
+    margin-left: 92px !important;
+    transition: none !important;
+  }
+
+  body:has(.sidebar-catalog-filters) .catalog-section {
+    box-sizing: border-box;
+    padding-left: 214px;
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(.sidebar-catalog-filters) .catalog-section {
+    padding-left: 0;
   }
 }
