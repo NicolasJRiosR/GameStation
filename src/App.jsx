@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import games from "./data/games.js";
 
-const PLATFORMS = ["Todas", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch"];
-const GENRES = ["Todas", "Acción", "Aventura", "Deportes", "RPG", "Familia", "Carreras", "Disparos", "Estrategia"];
+const PLATFORMS = ["Todas", "PlayStation 3", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch", "Multiplataforma"];
+const GENRES = ["Todas", "Acción", "Aventura", "Deportes", "RPG", "Familia", "Carreras", "Disparos", "Lucha", "Estrategia"];
 const SOCIALS = [
   ["Instagram", "instagram", "https://www.instagram.com/"],
   ["TikTok", "tiktok", "https://www.tiktok.com/"],
@@ -136,6 +136,8 @@ async function extractGamePalette(game) {
 }
 
 function platformLabel(platform) {
+  if (platform === "PlayStation 3") return "PS3";
+  if (platform === "Multiplataforma") return "MULTI";
   if (platform === "PlayStation 5") return "PS5";
   if (platform === "Xbox Series X|S") return "XBOX";
   if (platform === "Nintendo Switch") return "SWITCH";
@@ -325,10 +327,9 @@ function App() {
 
       </div>
 
-      <section className="featured-section game-showcase" id="populares" aria-label="Juegos recomendados">
+      <section className="featured-section game-showcase" id="populares" aria-label="Juegos recomendados" style={{ "--poster-accent": posterPalette.accent, "--poster-secondary": posterPalette.secondary, "--poster-base": posterPalette.base, "--poster-ink": posterPalette.ink }}>
         <div
           className={`game-poster ${activeGame?.titleStyle === "serif" ? "title-serif" : ""}`}
-          style={{ "--poster-accent": posterPalette.accent, "--poster-secondary": posterPalette.secondary, "--poster-base": posterPalette.base, "--poster-ink": posterPalette.ink }}
           key={activeGame?.id || "empty-game-poster"}
         >
           <div className="game-poster-background" aria-hidden="true">
