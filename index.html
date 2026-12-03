@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="Explora el catálogo de videojuegos de GameStation por consola y categoría.">
+  <title>GameStation | Catálogo de juegos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/juegos.js" defer></script>
+  <script src="js/catalogo.js" defer></script>
+</head>
+<body>
+  <header class="topbar" id="inicio">
+    <a class="brand" href="#inicio" aria-label="GameStation, inicio">
+      <span class="brandmark" aria-hidden="true">G</span>
+      <span>GAMESTATION</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Encuentra tu próximo <span>juego favorito.</span></h1>
+        <p>Explora nuestro catálogo por consola, género y disponibilidad. Tenemos opciones para cada tipo de jugador.</p>
+      </div>
+      <aside class="hero-stat" aria-label="Cantidad de juegos disponibles">
+        <div class="stat-row">
+          <div>
+            <div class="stat-num" id="totalCount">0</div>
+            <div class="stat-label">juegos en el catálogo</div>
+          </div>
+          <div class="live">Catálogo activo</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-title">
+        <div>
+          <div class="eyebrow">Explora y elige</div>
+          <h2 id="catalog-title">Catálogo de juegos</h2>
+        </div>
+        <div class="result-count" id="resultCount" aria-live="polite"></div>
+      </div>
+
+      <div class="filters">
+        <label class="search-wrap">
+          <span class="sr-only">Buscar por título, estudio o categoría</span>
+          <input class="search" id="search" type="search" placeholder="Busca por título o estudio…">
+        </label>
+        <div class="platforms" role="group" aria-label="Filtrar por consola">
+          <button class="platform active" type="button" data-platform="Todas" aria-pressed="true">Todas</button>
+          <button class="platform" type="button" data-platform="PlayStation 5" aria-pressed="false">PS5</button>
+          <button class="platform" type="button" data-platform="Xbox Series X|S" aria-pressed="false">Xbox</button>
+          <button class="platform" type="button" data-platform="Nintendo Switch" aria-pressed="false">Switch</button>
+        </div>
+        <label>
+          <span class="sr-only">Filtrar por categoría</span>
+          <select id="genre">
+            <option value="Todas">Todas las categorías</option>
+            <option>Acción</option>
+            <option>Aventura</option>
+            <option>Deportes</option>
+            <option>RPG</option>
+            <option>Familia</option>
+            <option>Carreras</option>
+          </select>
+        </label>
+        <label>
+          <span class="sr-only">Ordenar juegos</span>
+          <select id="sort">
+            <option value="featured">Destacados</option>
+            <option value="az">Nombre: A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <footer class="footer">
+      <span><b>GAMESTATION</b> · Tu tienda de videojuegos</span>
+      <span>© GameStation</span>
+    </footer>
+  </main>
+</body>
+</html>
