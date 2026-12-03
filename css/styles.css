@@ -723,3 +723,21 @@ main { margin-left: 92px; }
       linear-gradient(0deg, #fff 0%, transparent 18%);
   }
 }
+
+
+/* Corrección de alineación: Nosotros empieza justo después del sidebar */
+@media (min-width: 651px) {
+  .about-experience {
+    width: calc(100vw - 92px);
+    max-width: none;
+    margin-left: -7.1%;
+    margin-right: 0;
+  }
+}
+@media (max-width: 650px) {
+  .about-experience {
+    width: 100vw;
+    margin-left: -18px;
+    margin-right: -18px;
+  }
+}
