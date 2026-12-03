@@ -1234,3 +1234,39 @@ main { margin-left: 92px; }
 .game-poster-thumb.selected {
   border-color: var(--poster-accent, #888);
 }
+
+
+/* Ajuste de encuadre para que Juegos recomendados aproveche la altura visible */
+@media (min-width: 901px) {
+  .game-showcase {
+    padding: clamp(18px, 2.5vh, 28px) clamp(18px, 2.2vw, 36px) 14px;
+  }
+
+  .game-poster {
+    height: clamp(420px, calc(100vh - 245px), 680px);
+    height: clamp(420px, calc(100svh - 245px), 680px);
+    min-height: 0;
+  }
+
+  .game-poster-art {
+    padding: 22px 0 22px 2%;
+  }
+
+  .game-poster-art img {
+    max-height: min(100%, 620px);
+  }
+
+  .game-poster-content {
+    padding: clamp(24px, 4vh, 48px) clamp(18px, 2.6vw, 42px) clamp(24px, 4vh, 48px) 8px;
+  }
+
+  .game-poster-selector {
+    margin-top: 12px;
+  }
+
+  .game-poster-thumb {
+    width: 60px;
+    height: 68px;
+    flex-basis: 60px;
+  }
+}
