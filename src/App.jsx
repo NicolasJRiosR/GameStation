@@ -16,6 +16,22 @@ function safeImage(value) {
   return /^(https?:\/\/|\/|\.\/)/i.test(url) ? url : "";
 }
 
+const GAME_ACCENTS = {
+  Acción: "#d94345",
+  Aventura: "#d69b42",
+  Deportes: "#78a94a",
+  RPG: "#9374d7",
+  Familia: "#4e9ec3",
+  Carreras: "#e2763f",
+  Disparos: "#b93e3e",
+  Estrategia: "#a99a60",
+};
+function gameAccent(game) {
+  const custom = game?.accentColor || game?.themeColor;
+  if (typeof custom === "string" && /^#[0-9a-f]{3,8}$/i.test(custom)) return custom;
+  return GAME_ACCENTS[game?.genre] || "#d94345";
+}
+
 function platformLabel(platform) {
   if (platform === "PlayStation 5") return "PS5";
   if (platform === "Xbox Series X|S") return "XBOX";
@@ -163,37 +179,55 @@ function App() {
 
       </div>
 
-      <section className="featured-section featured-cinema" id="populares" aria-label="Juegos recomendados">
-        <div className="featured-stage">
-          <div className="cinema-art" aria-hidden="true">
-            <div className="cinema-red-disc" />
-            {featuredImage && <img key={featuredImage} src={featuredImage} alt="" />}
-            <div className="cinema-art-shade" />
-            <span className="cinema-art-ring" />
+      <section className="featured-section game-showcase" id="populares" aria-label="Juegos recomendados">
+        <div
+          className={`game-poster ${activeGame?.titleStyle === "serif" ? "title-serif" : ""}`}
+          style={{ "--poster-accent": gameAccent(activeGame) }}
+          key={activeGame?.id || "empty-game-poster"}
+        >
+          <div className="game-poster-background" aria-hidden="true">
+            {featuredImage && <img src={featuredImage} alt="" />}
           </div>
-          <div className="cinema-negative-space" aria-hidden="true">
-            <span className="cinema-ghost-mark">G</span>
-            <span className="cinema-ghost-ring" />
+          <div className="game-poster-wash" aria-hidden="true" />
+          <div className="game-poster-halo" aria-hidden="true" />
+          <div className="game-poster-art">
+            {safeImage(activeGame?.coverImage || activeGame?.backdrop)
+              ? <img src={activeGame.coverImage || activeGame.backdrop} alt={activeGame?.title || ""} />
+              : <span className="game-poster-art-placeholder" aria-hidden="true" />}
           </div>
+          {activeGame && <div className="game-poster-content">
+            <span className="game-poster-kicker">{activeGame.tag || activeGame.genre || "GAMESTATION SELECT"}</span>
+            <span className="game-poster-watermark" aria-hidden="true">{activeGame.displayTitle || activeGame.title}</span>
+            <h2>{activeGame.displayTitle || activeGame.title}</h2>
+            {activeGame.description && <p>{activeGame.description}</p>}
+            <div className="game-poster-facts">
+              {[platformLabel(activeGame.platform), activeGame.genre].filter(Boolean).map((fact) => <span key={fact}>{fact}</span>)}
+            </div>
+            <button className="game-poster-button" type="button" onClick={() => setDetailsGame(activeGame)}>
+              Ver juego <span aria-hidden="true">↗</span>
+            </button>
+          </div>}
+          {activeGame && <span className="game-poster-index">{String(games.indexOf(activeGame) + 1).padStart(2, "0")} / {String(games.length).padStart(2, "0")}</span>}
         </div>
-        {games.length > 0 && <div className="cinema-rail-wrap">
-          <div className="cinema-rail" ref={railRef} aria-label="Seleccionar juego recomendado">
+        {games.length > 0 && <div className="game-poster-selector">
+          <div className="game-poster-thumbnails" ref={railRef} aria-label="Seleccionar juego recomendado">
             {games.slice(0, 10).map((game) => <button
-              className={`cinema-thumb ${activeGame?.id === game.id ? "selected" : ""}`}
+              className={`game-poster-thumb ${activeGame?.id === game.id ? "selected" : ""}`}
               key={game.id}
               type="button"
               onClick={() => selectGame(game)}
               aria-label={`Mostrar ${game.title}`}
               aria-pressed={activeGame?.id === game.id}
+              style={{ "--thumb-accent": gameAccent(game) }}
             >
-              {safeImage(game.coverImage)
-                ? <img src={game.coverImage} alt="" loading="lazy" />
-                : <span className="cinema-thumb-placeholder" aria-hidden="true" />}
+              {safeImage(game.coverImage || game.backdrop)
+                ? <img src={game.coverImage || game.backdrop} alt="" loading="lazy" />
+                : <span aria-hidden="true" />}
             </button>)}
           </div>
-          {games.length > 5 && <div className="cinema-rail-controls">
-            <button className="cinema-arrow" type="button" onClick={() => scrollRail(-1)} aria-label="Juegos anteriores">←</button>
-            <button className="cinema-arrow" type="button" onClick={() => scrollRail(1)} aria-label="Juegos siguientes">→</button>
+          {games.length > 5 && <div className="game-poster-arrows">
+            <button type="button" onClick={() => scrollRail(-1)} aria-label="Juegos anteriores">←</button>
+            <button type="button" onClick={() => scrollRail(1)} aria-label="Juegos siguientes">→</button>
           </div>}
         </div>}
       </section>
