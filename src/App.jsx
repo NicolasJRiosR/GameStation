@@ -16,20 +16,10 @@ function safeImage(value) {
   return /^(https?:\/\/|\/|\.\/)/i.test(url) ? url : "";
 }
 
-const GAME_ACCENTS = {
-  Acción: "#d94345",
-  Aventura: "#d69b42",
-  Deportes: "#78a94a",
-  RPG: "#9374d7",
-  Familia: "#4e9ec3",
-  Carreras: "#e2763f",
-  Disparos: "#b93e3e",
-  Estrategia: "#a99a60",
-};
 function gameAccent(game) {
   const custom = game?.accentColor || game?.themeColor;
   if (typeof custom === "string" && /^#[0-9a-f]{3,8}$/i.test(custom)) return custom;
-  return GAME_ACCENTS[game?.genre] || "#d94345";
+  return "#888888";
 }
 
 function platformLabel(platform) {
