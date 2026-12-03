@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import games from "./data/games.js";
 
 const PLATFORMS = ["Todas", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch"];
