@@ -120,7 +120,7 @@ function extractImagePalette(source) {
     };
     let retriedWithProxy = false;
     image.onerror = () => {
-      if (!retriedWithProxy && /^https?:\\/\\//i.test(source)) {
+      if (!retriedWithProxy && (source.startsWith("http://") || source.startsWith("https://"))) {
         retriedWithProxy = true;
         image.src = "https://proxy.cors.dev/?url=" + encodeURIComponent(source) + "&responseType=blob";
         return;
