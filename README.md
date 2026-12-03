@@ -1,6 +1,6 @@
-# GameStation — Catálogo de juegos
+# GameStation — Biblioteca gamer
 
-Catálogo web estático para mostrar videojuegos por consola, categoría y disponibilidad. No requiere servidor ni dependencias: abre `index.html` en un navegador.
+Sitio estático de GameStation construido con HTML, CSS y JavaScript puro. No requiere servidor ni framework: abre `index.html` en un navegador o publícalo con GitHub Pages.
 
 ## Estructura
 
@@ -12,55 +12,68 @@ gamestation/
 ├── js/
 │   ├── catalogo.js
 │   └── juegos.js
-├── .gitignore
-├── .nojekyll
 └── README.md
 ```
 
-## Agregar o editar juegos
+## Funcionalidades
 
-1. Abre `js/juegos.js`.
-2. Copia el ejemplo comentado dentro de `window.GAMESTATION_JUEGOS`.
-3. Completa la información. Si agregas más de un juego, separa los objetos con una coma.
-4. Guarda y recarga la página.
+- Apartados principales **Nosotros** y **Catálogo**.
+- Portada destacada que cambia al seleccionar un videojuego.
+- Biblioteca organizada automáticamente por género.
+- Búsqueda por título, estudio, plataforma, género y descripción.
+- Filtros por PlayStation 5, Xbox Series X|S y Nintendo Switch.
+- Orden alfabético y vista de detalles con galería.
+- Diseño adaptable a escritorio, tablet y móvil.
+- Respeta la preferencia del sistema para reducir animaciones.
 
-Cada juego usa estos campos:
+## Agregar videojuegos
 
-- `title`: nombre que verá el cliente.
+Edita `js/juegos.js` y agrega objetos al arreglo `window.GAMESTATION_JUEGOS`. Ejemplo:
+
+```js
+{
+  id: "slug-del-juego",
+  title: "Nombre del videojuego",
+  studio: "Estudio o distribuidor",
+  platform: "PlayStation 5",
+  genre: "Acción",
+  status: "Disponible",
+  tag: "DESTACADO",
+  description: "Descripción del videojuego.",
+  coverImage: "assets/juegos/nombre-cover.jpg",
+  backdrop: "assets/juegos/nombre-backdrop.jpg",
+  gallery: [
+    "assets/juegos/nombre-01.jpg",
+    "assets/juegos/nombre-02.jpg"
+  ]
+}
+```
+
+Campos:
+- `id`: identificador único recomendado.
+- `title`: nombre del juego.
 - `studio`: estudio o distribuidor.
 - `platform`: `PlayStation 5`, `Xbox Series X|S` o `Nintendo Switch`.
-- `genre`: `Acción`, `Aventura`, `Deportes`, `RPG`, `Familia` o `Carreras`.
-- `icon`: emoji que se muestra en la portada ilustrada.
-- `cover`: color o degradado CSS, por ejemplo `linear-gradient(135deg, #23434e, #693e5b)`.
-- `status`: por ejemplo `Disponible` o `Pocas unidades`.
-- `tag`: etiqueta breve, como `NUEVO` o `EXCLUSIVO`.
+- `genre`: género del juego.
+- `status` y `tag`: etiquetas opcionales.
+- `description`: descripción que se muestra en el destacado y en detalles.
+- `coverImage`: carátula del juego.
+- `backdrop`: imagen panorámica para el destacado y la ficha.
+- `gallery`: hasta tres imágenes adicionales para la ficha.
 
-No se usan calificaciones ni servicios externos. Para publicar imágenes reales, se pueden agregar al proyecto y enlazarlas desde el catálogo.
+Las imágenes pueden guardarse en `assets/juegos/` o alojarse en un servicio de almacenamiento como Supabase Storage. Usa imágenes propias o URLs públicas autorizadas que correspondan exactamente al videojuego. La interfaz no incluye imágenes inventadas ni inventario de demostración.
 
-## Subir el proyecto a GitHub
+## Logos y redes sociales
 
-Crea un repositorio vacío en GitHub. Luego, desde una terminal ubicada dentro de esta carpeta, ejecuta (reemplaza `USUARIO` y `REPOSITORIO`):
+Los iconos de PlayStation, Xbox, Nintendo, Instagram, TikTok, YouTube y Discord se cargan desde Simple Icons CDN. Los enlaces de redes sociales están configurados como destinos generales; reemplázalos en `index.html` por los perfiles oficiales de GameStation cuando tengas las URLs.
 
-```bash
-git init
-git add .
-git commit -m "Crear catálogo GameStation"
-git branch -M main
-git remote add origin https://github.com/USUARIO/REPOSITORIO.git
-git push -u origin main
-```
+## Supabase (preparación futura)
+
+La interfaz mantiene los datos separados en `js/juegos.js` y consume un arreglo con el mismo esquema descrito arriba. Esto permite sustituir la fuente local por una consulta a Supabase y URLs de Supabase Storage sin reconstruir los componentes visuales. Actualmente no hay una integración ni credenciales de Supabase configuradas.
 
 ## Publicar con GitHub Pages
 
-1. En el repositorio, abre **Settings → Pages**.
-2. En **Build and deployment**, elige **Deploy from a branch**.
-3. Selecciona la rama `main` y la carpeta `/ (root)`; guarda.
-4. GitHub mostrará la dirección pública cuando termine de publicar.
-
-Al actualizar juegos, vuelve a subir los cambios:
-
-```bash
-git add .
-git commit -m "Actualizar catálogo de juegos"
-git push
-```
+1. Abre **Settings → Pages** en el repositorio.
+2. En **Build and deployment**, selecciona **Deploy from a branch**.
+3. Elige `main` y la carpeta `/(root)`; guarda.
+4. GitHub mostrará la URL cuando termine el despliegue.

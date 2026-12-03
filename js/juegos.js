@@ -1,20 +1,24 @@
-// INVENTARIO DE JUEGOS
-// Agrega un objeto por juego, separando cada objeto con una coma.
-// Al terminar, guarda el archivo y recarga la página.
-// Valores válidos de consola: "PlayStation 5", "Xbox Series X|S", "Nintendo Switch".
-// Categorías: Acción, Aventura, Deportes, RPG, Familia, Carreras.
-// Estados habituales: "Disponible" y "Pocas unidades".
+// INVENTARIO DE VIDEOJUEGOS GAMESTATION
+// Mantén los datos separados de la interfaz. Las imágenes pueden alojarse en
+// una futura carpeta /assets o en Supabase Storage usando sus URLs públicas.
+// No agregues rutas de imágenes que no correspondan al videojuego.
 window.GAMESTATION_JUEGOS = [
-  /* Copia este ejemplo y elimina los comentarios para agregar un juego:
+  /*
   {
-    title: "Nombre del juego",
+    id: "slug-del-juego",
+    title: "Nombre del videojuego",
     studio: "Estudio o distribuidor",
     platform: "PlayStation 5",
     genre: "Acción",
-    icon: "🎮",
-    cover: "linear-gradient(135deg, #23434e, #693e5b)",
     status: "Disponible",
-    tag: "NUEVO"
+    tag: "DESTACADO",
+    description: "Descripción del videojuego.",
+    coverImage: "assets/juegos/nombre-del-juego-cover.jpg",
+    backdrop: "assets/juegos/nombre-del-juego-backdrop.jpg",
+    gallery: [
+      "assets/juegos/nombre-del-juego-01.jpg",
+      "assets/juegos/nombre-del-juego-02.jpg"
+    ]
   }
   */
 ];
