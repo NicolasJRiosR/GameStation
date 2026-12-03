@@ -163,32 +163,39 @@ function App() {
 
       </div>
 
-      <section className="featured-section" id="populares" aria-labelledby="featured-title">
-        <div className="section-heading"><div><span className="eyebrow">SELECCIÓN GAMESTATION</span><h2 id="featured-title">En primer plano</h2></div><span className="section-note">{activeGame ? `JUEGO ${String(games.indexOf(activeGame) + 1).padStart(2, "0")} / ${String(games.length).padStart(2, "0")}` : "BIBLIOTECA DESTACADA"}</span></div>
-        <div className="featured-panel">
-          <div className="featured-art">
-            {featuredImage && <img key={featuredImage} src={featuredImage} alt={activeGame?.title || ""} />}
-            <div className="art-shade" /><div className="art-orb" aria-hidden="true" />
-            {!featuredImage && <div className="featured-empty"><span className="empty-symbol">GS</span><span>LA PRÓXIMA AVENTURA<br />COMIENZA AQUÍ</span></div>}
+      <section className="featured-section featured-cinema" id="populares" aria-label="Juegos recomendados">
+        <div className="featured-stage">
+          <div className="cinema-art" aria-hidden="true">
+            <div className="cinema-red-disc" />
+            {featuredImage && <img key={featuredImage} src={featuredImage} alt="" />}
+            <div className="cinema-art-shade" />
+            <span className="cinema-art-ring" />
           </div>
-          <div className="featured-content">
-            <div className="featured-kicker"><span className="live-indicator" /> JUEGO DESTACADO</div>
-            <p className="featured-platform">{activeGame ? `${platformLabel(activeGame.platform)} / ${activeGame.studio || "GAMESTATION"}` : "GAMESTATION LIBRARY"}</p>
-            <h3>{activeGame?.title || "Tu próxima aventura"}</h3>
-            <p className="featured-description">{activeGame?.description || "Estamos preparando nuestra selección de videojuegos. Muy pronto podrás descubrir aquí los títulos destacados de GameStation."}</p>
-            <div className="featured-meta">{activeGame && [activeGame.platform, activeGame.genre, activeGame.status].filter(Boolean).map((item) => <span className="meta-pill" key={item}>{item}</span>)}</div>
-            <button className="button button-primary featured-detail" type="button" disabled={!activeGame} onClick={() => setDetailsGame(activeGame)}>Ver detalles <span aria-hidden="true">↗</span></button>
+          <div className="cinema-negative-space" aria-hidden="true">
+            <span className="cinema-ghost-mark">G</span>
+            <span className="cinema-ghost-ring" />
           </div>
         </div>
-        <div className="featured-rail-wrap">
-          <div className="rail-label"><span>SELECCIÓN</span><span className="rail-controls"><button className="icon-button" type="button" onClick={() => scrollRail(-1)} aria-label="Anterior">←</button><button className="icon-button" type="button" onClick={() => scrollRail(1)} aria-label="Siguiente">→</button></span></div>
-          <div className="featured-rail" ref={railRef} aria-label="Juegos destacados">
-            {games.length ? games.slice(0, 10).map((game) => <button className={`rail-card ${activeGame?.id === game.id ? "selected" : ""}`} key={game.id} type="button" onClick={() => selectGame(game)} aria-pressed={activeGame?.id === game.id}>
-              <span className="rail-thumb">{safeImage(game.coverImage) ? <img src={game.coverImage} alt="" loading="lazy" /> : <span className="cover-placeholder">GS</span>}</span>
-              <span><strong>{game.title}</strong><small>{platformLabel(game.platform)}</small></span>
-            </button>) : <span className="rail-empty">Los juegos destacados aparecerán aquí.</span>}
+        {games.length > 0 && <div className="cinema-rail-wrap">
+          <div className="cinema-rail" ref={railRef} aria-label="Seleccionar juego recomendado">
+            {games.slice(0, 10).map((game) => <button
+              className={`cinema-thumb ${activeGame?.id === game.id ? "selected" : ""}`}
+              key={game.id}
+              type="button"
+              onClick={() => selectGame(game)}
+              aria-label={`Mostrar ${game.title}`}
+              aria-pressed={activeGame?.id === game.id}
+            >
+              {safeImage(game.coverImage)
+                ? <img src={game.coverImage} alt="" loading="lazy" />
+                : <span className="cinema-thumb-placeholder" aria-hidden="true" />}
+            </button>)}
           </div>
-        </div>
+          {games.length > 5 && <div className="cinema-rail-controls">
+            <button className="cinema-arrow" type="button" onClick={() => scrollRail(-1)} aria-label="Juegos anteriores">←</button>
+            <button className="cinema-arrow" type="button" onClick={() => scrollRail(1)} aria-label="Juegos siguientes">→</button>
+          </div>}
+        </div>}
       </section>
 
       <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title">
