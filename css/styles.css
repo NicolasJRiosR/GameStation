@@ -1491,3 +1491,10 @@ main { margin-left: 92px; }
   .page-arrow { min-width:34px; padding:0 7px; }
   .page-arrow span { display:none; }
 }
+
+@media (min-width:641px) {
+  body:has(.sidebar-catalog-filters) main { margin-left:306px; }
+}
+@media (max-width:640px) {
+  body:has(.sidebar-catalog-filters) main { margin-left:0; }
+}
