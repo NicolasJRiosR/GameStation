@@ -140,7 +140,8 @@ function App() {
     </aside>
 
     <main id="inicio">
-      <section className="intro" id="nosotros" aria-labelledby="intro-title">
+      <div className="about-experience" id="nosotros">
+      <section className="intro" aria-labelledby="intro-title">
         <div className="intro-copy">
           <div className="eyebrow"><span className="eyebrow-line" /> TU UNIVERSO GAMER</div>
           <h1 id="intro-title">Juega. Explora.<br /><span>Vive la experiencia.</span></h1>
@@ -158,6 +159,13 @@ function App() {
         </div>
         <div className="intro-bottom"><span>DESCUBRE TU SIGUIENTE NIVEL</span><span className="scroll-cue">SCROLL <i /></span></div>
       </section>
+
+      <section className="community-section" id="comunidad" aria-labelledby="community-title">
+        <div className="community-mark"><Brand large /></div>
+        <div className="community-copy"><span className="eyebrow">MÁS QUE VIDEOJUEGOS</span><h2 id="community-title">Esto es <span>GameStation.</span></h2><p>Un espacio creado para quienes disfrutan descubrir mundos, compartir partidas y vivir nuevas experiencias a través de los videojuegos.</p></div>
+        <div className="social-block" id="redes"><span className="social-title">SÍGUENOS EN NUESTRAS REDES</span><div className="social-links">{SOCIALS.map(([name, slug, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}><img src={`https://cdn.simpleicons.org/${slug}/ffffff`} alt="" /></a>)}</div></div>
+      </section>
+      </div>
 
       <section className="featured-section" id="populares" aria-labelledby="featured-title">
         <div className="section-heading"><div><span className="eyebrow">SELECCIÓN GAMESTATION</span><h2 id="featured-title">En primer plano</h2></div><span className="section-note">{activeGame ? `JUEGO ${String(games.indexOf(activeGame) + 1).padStart(2, "0")} / ${String(games.length).padStart(2, "0")}` : "BIBLIOTECA DESTACADA"}</span></div>
@@ -212,11 +220,7 @@ function App() {
               : <div className="grid">{filteredGames.map((game) => <GameCard key={game.id} game={game} onSelect={(item) => selectGame(item, true)} selected={activeGame?.id === game.id} />)}</div>}
       </section>
 
-      <section className="community-section" id="comunidad" aria-labelledby="community-title">
-        <div className="community-mark"><Brand large /></div>
-        <div className="community-copy"><span className="eyebrow">MÁS QUE VIDEOJUEGOS</span><h2 id="community-title">Esto es <span>GameStation.</span></h2><p>Un espacio creado para quienes disfrutan descubrir mundos, compartir partidas y vivir nuevas experiencias a través de los videojuegos.</p></div>
-        <div className="social-block" id="redes"><span className="social-title">SÍGUENOS EN NUESTRAS REDES</span><div className="social-links">{SOCIALS.map(([name, slug, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}><img src={`https://cdn.simpleicons.org/${slug}/ffffff`} alt="" /></a>)}</div></div>
-      </section>
+
       <footer className="footer"><a className="brand footer-brand" href="#inicio"><Brand /><span className="brand-name">GAME<span>STATION</span></span></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
     </main>
 
