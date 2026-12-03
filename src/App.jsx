@@ -182,7 +182,7 @@ function App() {
       <section className="featured-section game-showcase" id="populares" aria-label="Juegos recomendados">
         <div
           className={`game-poster ${activeGame?.titleStyle === "serif" ? "title-serif" : ""}`}
-          style={{ "--poster-accent": gameAccent(activeGame) }}
+          style={{ "--poster-accent": gameAccent(activeGame), "--poster-ink": activeGame?.textColor || "#fff" }}
           key={activeGame?.id || "empty-game-poster"}
         >
           <div className="game-poster-background" aria-hidden="true">
