@@ -2810,3 +2810,329 @@ body.catalog-mode .ambient { opacity: .025; }
   }
 }
 
+
+
+/* ==========================================================
+   REDISEÑO MÓVIL NATIVO
+   Solo afecta pantallas de 768px o menos.
+   El diseño de escritorio permanece intacto.
+   ========================================================== */
+@media (max-width: 768px) {
+  html, body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip !important;
+  }
+
+  html { scroll-padding-top: 14px; }
+
+  .responsive-topbar { display: none !important; }
+
+  /* Navegación inferior fija */
+  .sidebar {
+    display: block !important;
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom)) !important;
+    margin: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-top: 1px solid #ffffff24 !important;
+    border-radius: 0 !important;
+    background: #101010 !important;
+    box-shadow: 0 -8px 28px #00000030 !important;
+    backdrop-filter: none !important;
+    z-index: 100;
+  }
+  .sidebar-brand { display: none !important; }
+  .sidebar-nav {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .sidebar-link {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    min-height: 54px !important;
+    padding: 5px 3px !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    color: #bdbdbd !important;
+    font-size: 10px !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+  }
+  .sidebar-link.active {
+    border-color: #ffffff22 !important;
+    background: #ffffff12 !important;
+    color: #fff !important;
+  }
+  .sidebar-link .sidebar-icon {
+    color: inherit !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+
+  /* Redes sociales arriba a la derecha */
+  .sidebar-social-links {
+    position: fixed !important;
+    inset: 12px 12px auto auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 90;
+  }
+  .sidebar-social-links a {
+    display: grid !important;
+    place-items: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    border: 1px solid #11111120;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+  }
+  .sidebar-social-links svg { width: 18px !important; height: 18px !important; }
+
+  /* Panel de filtros: se abre desde el botón del catálogo */
+  .sidebar-catalog-filters { display: none !important; }
+  .sidebar-catalog-filters.is-open {
+    position: fixed !important;
+    inset: auto 0 calc(66px + env(safe-area-inset-bottom)) 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-height: min(72dvh, 620px) !important;
+    overflow-y: auto !important;
+    padding: 20px 16px !important;
+    border: 1px solid #ffffff25 !important;
+    border-radius: 18px 18px 0 0 !important;
+    background: #151515 !important;
+    color: #fff !important;
+    box-shadow: 0 -12px 40px #00000055 !important;
+    z-index: 110;
+  }
+  .sidebar-filter-heading { display: flex; justify-content: space-between; align-items: center; }
+  .mobile-filter-close {
+    display: block !important;
+    min-height: 42px !important;
+    padding: 0 14px !important;
+    border: 1px solid #ffffff55 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+  .sidebar-catalog-filters input,
+  .sidebar-catalog-filters select {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    font-size: 16px !important;
+  }
+  .sidebar-clear-filters { min-height: 44px !important; }
+
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 calc(78px + env(safe-area-inset-bottom)) !important;
+    overflow: clip;
+  }
+  .about-experience {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  /* Portada vertical */
+  .intro {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 72px 18px 30px !important;
+  }
+  .intro-copy { width: 100% !important; max-width: none !important; min-width: 0 !important; }
+  .intro h1 {
+    max-width: 100%;
+    font-size: clamp(34px, 10vw, 48px) !important;
+    line-height: 1.04 !important;
+    overflow-wrap: anywhere;
+  }
+  .intro-copy > p { max-width: 100% !important; font-size: 14px !important; line-height: 1.65 !important; }
+  .intro-actions { display: flex !important; flex-wrap: wrap !important; gap: 12px !important; }
+  .intro-actions .text-link { display: inline-flex !important; }
+  .intro-visual { display: none !important; }
+  .intro-bottom { position: static !important; margin-top: 8px !important; }
+  .mobile-intro-social { display: none !important; }
+
+  /* Recomendados: arte primero y contenido debajo */
+  .game-showcase {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    overflow: hidden !important;
+  }
+  .game-poster {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+  }
+  .game-poster-background,
+  .game-poster-wash { position: absolute !important; inset: 0 !important; }
+  .game-poster-halo,
+  .game-poster-watermark { display: none !important; }
+  .game-poster-art {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: min(48vh, 340px) !important;
+    min-height: 210px !important;
+    margin: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    z-index: 1;
+  }
+  .game-poster-art img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  .game-poster-content {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 16px 18px 20px !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 2;
+  }
+  .game-poster-content h2 {
+    min-height: 2.2em;
+    font-size: clamp(27px, 8vw, 38px) !important;
+    line-height: 1.1 !important;
+    overflow-wrap: anywhere;
+  }
+  .game-poster-content p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    min-height: 4.5em;
+    overflow: hidden;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  .game-poster-facts { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; }
+  .game-poster-index { position: absolute !important; inset: 10px auto auto 12px !important; z-index: 3; }
+  .game-poster-selector { position: static !important; width: 100% !important; max-width: 100% !important; }
+  .game-poster-thumbnails {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    padding: 10px 2px 14px !important;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+  }
+  .game-poster-thumb { flex: 0 0 62px !important; height: 84px !important; scroll-snap-align: start; }
+  .game-poster-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Catálogo en dos columnas y filtros mediante panel */
+  .catalog-section {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 18px 0 0 !important;
+    padding: 24px 12px 28px !important;
+    border-radius: 14px !important;
+  }
+  .catalog-section .section-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .catalog-section .section-heading h2 { font-size: clamp(24px, 7vw, 30px) !important; }
+  .catalog-section .catalog-total { margin-left: 0 !important; }
+  .mobile-filter-button {
+    display: block !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    margin: 16px 0 14px !important;
+    border: 1px solid #111 !important;
+    border-radius: 9px !important;
+    background: #111 !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+  }
+  .mobile-catalog-filters { display: none !important; }
+  .catalog-section .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .catalog-section .game-card,
+  .catalog-section .game-card-body { min-width: 0 !important; max-width: 100% !important; }
+  .catalog-section .game-cover { aspect-ratio: 3 / 4 !important; }
+  .catalog-section .game-card-body { padding: 8px !important; }
+  .catalog-section .game-card h4 { font-size: 11px !important; line-height: 1.3 !important; overflow-wrap: anywhere; }
+  .catalog-section .game-card p { font-size: 9px !important; }
+  .catalog-section .game-card-meta { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; }
+  .catalog-section .game-card-meta span { font-size: 8px !important; }
+  .catalog-status { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; }
+  .catalog-status .status-line { display: none !important; }
+  .catalog-pagination { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 8px !important; }
+  .page-numbers { order: -1; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .page-numbers button, .page-arrow { min-width: 42px; min-height: 42px; }
+
+  .footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 26px 16px !important;
+    text-align: center !important;
+  }
+  .footer > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 360px) {
+  .sidebar-link { font-size: 9px !important; }
+  .intro { padding-right: 15px !important; padding-left: 15px !important; }
+  .game-poster-art { height: 230px !important; }
+  .catalog-section .grid { grid-template-columns: 1fr !important; }
+}
