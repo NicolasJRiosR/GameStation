@@ -320,10 +320,6 @@ function App() {
     let current = true;
     setPosterPalette(DEFAULT_POSTER_PALETTE);
 
-    const imageSources = [safeImage(activeGame.coverImage), safeImage(activeGame.backdrop)].filter(Boolean);
-    const hasExternalImage = imageSources.some((source) => /^https?:\/\//i.test(source));
-    if (hasExternalImage) return () => { current = false; };
-
     extractGamePalette(activeGame).then((palette) => {
       if (current) setPosterPalette(palette);
     }).catch(() => {
