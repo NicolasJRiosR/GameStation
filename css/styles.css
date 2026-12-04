@@ -2034,3 +2034,13 @@ body.catalog-mode .ambient { opacity: .035; }
     font-size: clamp(8px, .65vw, 10px);
   }
 }
+
+/* Nosotros: extender el fondo hasta el borde derecho sin dejar una franja vacía. */
+@media (min-width: 641px) {
+  .about-experience {
+    margin-left: calc(-1 * clamp(24px, 3.2vw, 64px));
+    margin-right: calc(-1 * clamp(24px, 3.2vw, 64px));
+    padding-left: clamp(24px, 3.2vw, 64px);
+    padding-right: clamp(24px, 3.2vw, 64px);
+  }
+}
