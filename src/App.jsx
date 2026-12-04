@@ -350,6 +350,17 @@ function App() {
   return <>
     <div className="ambient ambient-one" aria-hidden="true" />
     <div className="ambient ambient-two" aria-hidden="true" />
+    <header className="responsive-topbar">
+      <a className="responsive-logo-slot" href="#inicio" aria-label="GameStation, inicio">
+        {/* Coloca tu logo en public/images/logo-gamestation.png y descomenta esta imagen. */}
+        {/* <img src="/images/logo-gamestation.png" alt="GameStation" /> */}
+      </a>
+      <nav className="responsive-nav" aria-label="Navegación móvil">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#populares">Recomendados</a>
+        <a href="#catalogo">Catálogo</a>
+      </nav>
+    </header>
     <aside className="sidebar" aria-label="Navegación principal">
       <a className="sidebar-brand" href="#inicio" aria-label="GameStation, inicio">
         {/* Coloca tu archivo en public/images/logo-gamestation.png y descomenta la imagen para mostrarlo. */}
@@ -388,6 +399,15 @@ function App() {
           <div className="intro-actions">
             <a className="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
             <a className="text-link" href="#comunidad">Conoce GameStation <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className="mobile-intro-social" aria-label="Conócenos más en redes sociales">
+            <span>Conócenos más</span>
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.72V3.14C16.52 3.05 15.53 3 14.38 3c-2.7 0-4.55 1.65-4.55 4.68V9.6H7v3.2h2.83V21h3.67Z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/originalcoffee_obc?knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" strokeWidth="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.9"/><circle cx="17.7" cy="6.6" r="1.2" fill="currentColor"/></svg>
+            </a>
           </div>
         </div>
         <div className="intro-visual" aria-hidden="true">
@@ -445,6 +465,13 @@ function App() {
 
       <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title">
         <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{games.length}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
+        <div className="mobile-catalog-filters" aria-label="Filtros del catálogo">
+          <label className="mobile-catalog-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
+          <label>Plataforma<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{PLATFORMS.map((platform) => <option key={platform} value={platform}>{platform}</option>)}</select></label>
+          <label>Género<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
+          <label>Ordenar<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
+          <button type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
+        </div>
         <div className="catalog-status"><span>{filteredGames.length} {filteredGames.length === 1 ? "JUEGO ENCONTRADO" : "JUEGOS ENCONTRADOS"}</span><span className="status-line" /><span>GAMESTATION LIBRARY</span></div>
         {games.length === 0
           ? <div className="grid"><div className="empty"><strong>La biblioteca se está preparando</strong><p>Cuando agregues videojuegos en src/data/games.js, aparecerán aquí organizados con sus carátulas y detalles.</p></div></div>
