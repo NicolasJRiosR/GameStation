@@ -3370,3 +3370,74 @@ body.catalog-mode .ambient { opacity: .025; }
     margin-right: 0 !important;
   }
 }
+
+
+/* FIX DEFINITIVO DE ANCHO: la portada no puede encogerse como elemento flex. */
+@media (max-width: 768px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  #root {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  #root > main#inicio {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #root > main#inicio > .about-experience {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  #root > main#inicio > .about-experience > section.intro {
+    display: flex !important;
+    flex: 0 0 100% !important;
+    flex-basis: 100% !important;
+    align-self: auto !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 76px 20px 42px !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
+  #root > main#inicio > .about-experience > section.intro > .intro-copy {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  #root > main#inicio > .about-experience > section.intro > .intro-visual {
+    display: none !important;
+  }
+
+  #root > main#inicio > .about-experience > section.intro > .intro-bottom {
+    position: static !important;
+    width: 100% !important;
+  }
+}
