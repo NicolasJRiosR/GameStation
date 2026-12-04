@@ -538,7 +538,7 @@ function App() {
             </>}      </section>
 
 
-      <footer className="footer"><a className="brand footer-brand" href="#inicio"><Brand /><span className="brand-name">GAME<span>STATION</span></span></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
+      <footer className="footer"><a className="brand footer-brand" href="#inicio" aria-label="GameStation, inicio"><img className="footer-logo" src="/images/logo-gamestation.png" alt="GameStation" /></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
     </main>
 
     <dialog className="game-dialog" ref={dialogRef} onClick={(event) => { if (event.target === dialogRef.current) setDetailsGame(null); }}>
