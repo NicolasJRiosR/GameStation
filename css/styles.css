@@ -2046,7 +2046,7 @@ body.catalog-mode .ambient { opacity: .035; }
 }
 
 
-/* Fondo fotográfico del catálogo: imagen independiente y velo translúcido. */
+/* Fondo fotográfico del catálogo, más visible y con velo suave para conservar la lectura. */
 .catalog-section {
   position: relative;
   isolation: isolate;
@@ -2058,23 +2058,23 @@ body.catalog-mode .ambient { opacity: .035; }
 .catalog-section::before {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   content: "";
   pointer-events: none;
   background-image: url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2200&q=90");
   background-position: center 45%;
   background-size: cover;
   background-repeat: no-repeat;
-  opacity: .48;
+  opacity: .9;
 }
 .catalog-section::after {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   content: "";
   pointer-events: none;
-  background: linear-gradient(90deg, #ffffffa8 0%, #ffffff78 48%, #ffffffad 100%),
-              linear-gradient(180deg, #ffffff70 0%, #ffffffa0 100%);
+  background: linear-gradient(90deg, #ffffff70 0%, #ffffff38 48%, #ffffff70 100%),
+              linear-gradient(180deg, #ffffff38 0%, #ffffff60 100%);
 }
 .catalog-section > * {
   position: relative;
