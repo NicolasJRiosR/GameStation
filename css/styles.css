@@ -2046,6 +2046,31 @@ body.catalog-mode .ambient { opacity: .035; }
 }
 
 
+/* Fondo fotográfico del catálogo, con la misma capa translúcida de Nosotros. */
+.catalog-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: clamp(28px, 4vw, 58px) clamp(18px, 2.6vw, 42px) 42px;
+  background: #f5f5f5;
+}
+.catalog-section::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #ffffffdf 0%, #ffffffc9 48%, #ffffffe0 100%),
+    linear-gradient(180deg, #ffffffa8 0%, #ffffffd9 100%),
+    url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=2200&q=85") center 46% / cover no-repeat;
+  opacity: 1;
+}
+.catalog-section > * {
+  position: relative;
+}
+
 /* Catálogo con los colores invertidos: fondo blanco y contenido negro */
 body.catalog-mode {
   background: #f5f5f5;
