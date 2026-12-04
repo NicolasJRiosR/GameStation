@@ -2351,6 +2351,8 @@ body.catalog-mode .ambient { opacity: .025; }
     transform-origin: center;
   }
 
+  .intro-actions .text-link { display: none; }
+
   .mobile-intro-social {
     display: flex;
     align-items: center;
