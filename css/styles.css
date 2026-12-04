@@ -2046,35 +2046,43 @@ body.catalog-mode .ambient { opacity: .035; }
 }
 
 
-/* Fondo fotográfico del catálogo, más visible y con velo suave para conservar la lectura. */
+/* Catálogo: mismo tratamiento fotográfico y degradado que el hero de Nosotros. */
 .catalog-section {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border-radius: 18px;
   padding: clamp(28px, 4vw, 58px) clamp(18px, 2.6vw, 42px) 42px;
-  background: #f5f5f5;
+  background: #fff;
 }
 .catalog-section::before {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
-  content: "";
+  z-index: -2;
   pointer-events: none;
-  background-image: url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2200&q=90");
-  background-position: center 45%;
-  background-size: cover;
+  background-image: url("/images/nosotros-gamestation.webp");
   background-repeat: no-repeat;
-  opacity: .9;
+  background-size: cover;
+  background-position: center 56%;
+  filter: contrast(1.13) saturate(1.12) brightness(.99);
+  transform: scale(1.005);
 }
 .catalog-section::after {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
-  content: "";
+  z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, #ffffff70 0%, #ffffff38 48%, #ffffff70 100%),
-              linear-gradient(180deg, #ffffff38 0%, #ffffff60 100%);
+  background:
+    linear-gradient(90deg,
+      #fffffff7 0%,
+      #ffffffe8 23%,
+      #ffffffae 43%,
+      #ffffff4a 59%,
+      #ffffff08 76%,
+      #ffffff00 100%),
+    linear-gradient(0deg, #fff 0%, #ffffff00 15%);
 }
 .catalog-section > * {
   position: relative;
