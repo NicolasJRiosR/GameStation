@@ -3616,3 +3616,50 @@ body.catalog-mode .ambient { opacity: .025; }
   animation: none !important;
   transform: none !important;
 }
+
+
+/* Identidad de marca en móvil: logo GS + nombre completo. */
+.footer-brand-mobile { display: none; }
+@media (max-width: 900px) {
+  .mobile-brand-lockup {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 42px;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    text-decoration: none;
+  }
+  .mobile-brand-lockup .brandmark {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+  .mobile-brand-name {
+    display: block;
+    color: #17131f;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: .12em;
+    white-space: nowrap;
+  }
+  .footer-brand-desktop { display: none; }
+  .footer-brand-mobile {
+    display: inline-block;
+    color: #282333 !important;
+    font-size: 10px !important;
+    line-height: 1.2;
+    letter-spacing: .12em;
+    white-space: nowrap;
+  }
+  .footer-brand .brandmark {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 11px !important;
+  }
+  .footer-brand .brandmark > span { font-size: 25px !important; }
+}
