@@ -250,6 +250,8 @@ function App() {
     return () => { active = false; };
   }, []);
 
+  const recommendedGames = useMemo(() => games.slice(0, 10), [games]);
+
   const filteredGames = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase("es");
     let result = games.filter((game) => {
@@ -307,17 +309,17 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (!showcaseVisible || games.length < 2) return undefined;
+    if (!showcaseVisible || recommendedGames.length < 2) return undefined;
     const rotation = window.setInterval(() => {
       // Tras una selección manual, respeta cinco segundos antes de continuar desde ese juego.
       if (Date.now() - lastManualSelectionRef.current < 5000) return;
       setActiveGame((currentGame) => {
-        const currentIndex = games.findIndex((game) => game.id === currentGame?.id);
-        return games[(currentIndex + 1 + games.length) % games.length];
+        const currentIndex = recommendedGames.findIndex((game) => game.id === currentGame?.id);
+        return recommendedGames[(currentIndex + 1 + recommendedGames.length) % recommendedGames.length];
       });
     }, 2000);
     return () => window.clearInterval(rotation);
-  }, [showcaseVisible, games]);
+  }, [showcaseVisible, recommendedGames]);
 
   useEffect(() => {
     if (!showcaseVisible || !activeGame) return undefined;
@@ -485,11 +487,11 @@ function App() {
               Ver juego <span aria-hidden="true">↗</span>
             </button>
           </div>}
-          {activeGame && <span className="game-poster-index">{String(games.indexOf(activeGame) + 1).padStart(2, "0")} / {String(games.length).padStart(2, "0")}</span>}
+          {activeGame && <span className="game-poster-index">{String(recommendedGames.findIndex((game) => game.id === activeGame.id) + 1).padStart(2, "0")} / {String(recommendedGames.length).padStart(2, "0")}</span>}
         </div>
-        {games.length > 0 && <div className="game-poster-selector">
+        {recommendedGames.length > 0 && <div className="game-poster-selector">
           <div className="game-poster-thumbnails" aria-label="Seleccionar juego recomendado">
-            {games.slice(0, 10).map((game) => <GamePosterThumbnail
+            {recommendedGames.map((game) => <GamePosterThumbnail
               key={game.id}
               game={game}
               selected={activeGame?.id === game.id}
