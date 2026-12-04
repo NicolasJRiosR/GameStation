@@ -444,7 +444,7 @@ function App() {
           <p>En GameStation reunimos videojuegos para cada estilo de jugador. Explora nuestra biblioteca, descubre nuevas aventuras y encuentra tu próxima partida.</p>
           <div className="intro-actions">
             <a className="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="#comunidad">Conoce GameStation <span aria-hidden="true">↓</span></a>
+            <a className="text-link" href="#comunidad">Agenda tu cita <span aria-hidden="true">↓</span></a>
           </div>
           <div className="mobile-intro-social" aria-label="Conócenos más en redes sociales">
             <span>Conócenos más</span>
