@@ -2044,3 +2044,100 @@ body.catalog-mode .ambient { opacity: .035; }
     padding-right: clamp(24px, 3.2vw, 64px);
   }
 }
+
+
+/* Catálogo en la misma identidad monocromática de Nosotros */
+body.catalog-mode {
+  background: #080808;
+  color: #f5f5f5;
+}
+body.catalog-mode::before {
+  background:
+    radial-gradient(ellipse at 12% 18%, #ffffff0d 0%, transparent 36%),
+    radial-gradient(ellipse at 88% 72%, #ffffff0a 0%, transparent 38%),
+    linear-gradient(180deg, #111111 0%, #080808 52%, #050505 100%);
+}
+body.catalog-mode .ambient { opacity: .025; }
+
+.sidebar:has(.sidebar-catalog-filters) {
+  background: #080808f7;
+  border-right-color: #ffffff24;
+  box-shadow: 8px 0 28px #00000066;
+}
+.sidebar:has(.sidebar-catalog-filters) .sidebar-link.active {
+  color: #ffffff;
+  background: #ffffff12;
+  border-color: #ffffff35;
+}
+.sidebar:has(.sidebar-catalog-filters) .sidebar-link.active .sidebar-icon { color: #ffffff; }
+
+.sidebar-catalog-filters {
+  border-color: #ffffff2b;
+  background: linear-gradient(155deg, #1b1b1b, #101010);
+  color: #f5f5f5;
+}
+.sidebar-filter-heading span,
+.sidebar-filter-label { color: #bdbdbd; }
+.sidebar-search {
+  border-color: #ffffff30;
+  background: #090909;
+  color: #eeeeee;
+}
+.sidebar-search input { color: #ffffff; }
+.sidebar-search input::placeholder { color: #888888; }
+.sidebar-filter-label select {
+  border-color: #ffffff30;
+  background: #090909;
+  color: #f5f5f5;
+}
+.sidebar-clear-filters {
+  border-color: #ffffff66;
+  background: #f2f2f2;
+  color: #090909;
+}
+.sidebar-clear-filters:hover { background: #d4d4d4; }
+
+.catalog-section .eyebrow,
+.catalog-section .catalog-total strong { color: #ffffff; }
+.catalog-section .catalog-total { border-left-color: #ffffff30; }
+.catalog-section .catalog-status,
+.catalog-section .catalog-status > span:last-child,
+.catalog-page-caption { color: #a5a5a5; }
+.catalog-section .status-line { background: #d7d7d7; }
+.catalog-section .game-card {
+  border-color: #ffffff24;
+  background: linear-gradient(180deg, #202020, #111111);
+  box-shadow: 0 9px 24px #00000055;
+}
+.catalog-section .game-card:hover,
+.catalog-section .game-card:focus-visible {
+  border-color: #ffffffa0;
+  box-shadow: 0 14px 30px #00000088;
+}
+.catalog-section .game-cover {
+  background: linear-gradient(145deg, #555555, #171717);
+}
+.catalog-section .game-card h4 { color: #f5f5f5; }
+.catalog-section .game-card p,
+.catalog-section .game-card-meta span,
+.catalog-section .game-card-meta .game-genre { color: #bdbdbd; }
+.catalog-section .game-card-meta { border-top-color: #ffffff24; }
+
+.page-numbers button,
+.page-arrow {
+  border-color: #ffffff35;
+  background: #171717;
+  color: #eeeeee;
+}
+.page-numbers button.current {
+  border-color: #ffffff;
+  background: #f2f2f2;
+  color: #080808;
+}
+@media (max-width: 640px) {
+  .sidebar:has(.sidebar-catalog-filters) {
+    background: #080808f7;
+    border-top-color: #ffffff30;
+    box-shadow: 0 -10px 32px #00000088;
+  }
+}
