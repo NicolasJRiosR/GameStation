@@ -2058,17 +2058,18 @@ body.catalog-mode .ambient { opacity: .035; }
 .catalog-section::before {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   content: "";
   pointer-events: none;
   background:
-    linear-gradient(90deg, #ffffffdf 0%, #ffffffc9 48%, #ffffffe0 100%),
-    linear-gradient(180deg, #ffffffa8 0%, #ffffffd9 100%),
+    linear-gradient(90deg, #ffffffb8 0%, #ffffff9c 48%, #ffffffc2 100%),
+    linear-gradient(180deg, #ffffff85 0%, #ffffffb8 100%),
     url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=2200&q=85") center 46% / cover no-repeat;
   opacity: 1;
 }
 .catalog-section > * {
   position: relative;
+  z-index: 1;
 }
 
 /* Catálogo con los colores invertidos: fondo blanco y contenido negro */
