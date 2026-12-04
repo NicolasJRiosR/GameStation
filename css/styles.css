@@ -2227,3 +2227,14 @@ body.catalog-mode .ambient { opacity: .025; }
     box-shadow: 0 -10px 32px #00000055;
   }
 }
+
+/* En el catálogo, las redes quedan en una sola fila al pie de la barra. */
+.sidebar:has(.sidebar-catalog-filters) .sidebar-social-links {
+  flex-direction: row;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+.sidebar:has(.sidebar-catalog-filters) .sidebar-social-links a {
+  width: 30px;
+  height: 30px;
+}
