@@ -263,7 +263,7 @@ function App() {
     });
     if (sort === "az") result = [...result].sort((a, b) => a.title.localeCompare(b.title, "es"));
     return result;
-  }, [activePlatform, activeGenre, query, sort]);
+  }, [games, activePlatform, activeGenre, query, sort]);
 
   useEffect(() => { setCurrentPage(1); }, [activePlatform, activeGenre, query, sort]);
 
