@@ -343,7 +343,13 @@ function App() {
 
   useEffect(() => {
     const targets = document.querySelectorAll(".intro, .game-showcase, .catalog-section");
-    targets.forEach((target) => target.classList.add("scroll-reveal"));
+    targets.forEach((target) => {
+      if (target.classList.contains("catalog-section")) {
+        target.classList.add("is-visible");
+      } else {
+        target.classList.add("scroll-reveal");
+      }
+    });
     if (!("IntersectionObserver" in window)) {
       targets.forEach((target) => target.classList.add("is-visible"));
       return undefined;
@@ -368,9 +374,12 @@ function App() {
   }, [activeNav]);
 
   function selectGame(game, openDetails = false) {
+    if (openDetails) {
+      setDetailsGame(game);
+      return;
+    }
     lastManualSelectionRef.current = Date.now();
     setActiveGame(game);
-    if (openDetails) setDetailsGame(game);
   }
 
   const featuredImage = safeImage(activeGame?.backdrop || activeGame?.coverImage);
