@@ -2754,3 +2754,59 @@ body.catalog-mode .ambient { opacity: .025; }
   }
 }
 
+/* FIX REAL DE DESBORDAMIENTO MÓVIL:
+   los bloques full-bleed no deben combinar 100vw con margen negativo. */
+@media (max-width: 650px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip !important;
+  }
+
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-right: 14px !important;
+    padding-left: 14px !important;
+    overflow: clip;
+  }
+
+  .about-experience,
+  .game-showcase {
+    box-sizing: border-box !important;
+    width: calc(100% + 28px) !important;
+    max-width: calc(100% + 28px) !important;
+    margin-left: -14px !important;
+    margin-right: 0 !important;
+  }
+
+  .about-experience {
+    padding-right: 14px !important;
+    padding-left: 14px !important;
+  }
+
+  .game-showcase {
+    padding-right: 14px !important;
+    padding-left: 14px !important;
+  }
+
+  .catalog-section {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .game-poster,
+  .game-poster-selector,
+  .catalog-section,
+  .catalog-section .grid {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
