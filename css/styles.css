@@ -3282,3 +3282,91 @@ body.catalog-mode .ambient { opacity: .025; }
     z-index: 120 !important;
   }
 }
+
+
+/* MÓVIL: eliminar la navegación inferior y recuperar el ancho real del viewport. */
+@media (max-width: 768px) {
+  /* El menú inferior desaparece; se conserva la navegación superior. */
+  .responsive-topbar {
+    display: flex !important;
+    position: relative !important;
+    top: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .sidebar {
+    display: contents !important;
+  }
+  .sidebar-brand,
+  .sidebar-nav,
+  .sidebar-catalog-filters {
+    display: none !important;
+  }
+  .sidebar-social-links {
+    position: fixed !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    z-index: 150 !important;
+  }
+
+  body,
+  #root {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  body #root > main#inicio {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: clip !important;
+  }
+
+  body #root > main#inicio > .about-experience {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #050505 !important;
+  }
+
+  body #root > main#inicio > .about-experience > .intro {
+    display: flex !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 76px 20px 42px !important;
+    overflow: hidden !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+
+  body #root > main#inicio > .game-showcase,
+  body #root > main#inicio > .catalog-section {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
