@@ -3631,3 +3631,80 @@ body.catalog-mode .ambient { opacity: .025; }
 @media (max-width: 600px) {
   .footer-logo { width: 155px; height: 48px; }
 }
+
+
+/* Ajustes visuales móviles: filtros más ordenados y marca de fondo centrada. */
+@media (max-width: 640px) {
+  .mobile-catalog-filters {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin: 16px 0 20px !important;
+    padding: 15px !important;
+    border: 1px solid #00000014 !important;
+    border-radius: 14px !important;
+    background: #ffffffd9 !important;
+    box-shadow: 0 8px 24px #0000000d !important;
+  }
+  .mobile-catalog-filters .mobile-catalog-search {
+    grid-column: 1 / -1 !important;
+    height: 46px !important;
+    padding: 0 13px !important;
+    border: 1px solid #00000020 !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #171717 !important;
+  }
+  .mobile-catalog-search > span { color: #666 !important; font-size: 21px !important; }
+  .mobile-catalog-search input {
+    color: #171717 !important;
+    font-size: 14px !important;
+  }
+  .mobile-catalog-search input::placeholder { color: #888 !important; }
+  .mobile-catalog-filters label {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    color: #555 !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: .09em !important;
+  }
+  .mobile-catalog-filters select {
+    appearance: none !important;
+    min-height: 44px !important;
+    padding: 0 30px 0 11px !important;
+    border: 1px solid #00000020 !important;
+    border-radius: 10px !important;
+    background-color: #fff !important;
+    color: #171717 !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+  }
+  .mobile-catalog-filters > button {
+    grid-column: 1 / -1 !important;
+    min-height: 40px !important;
+    border: 1px solid #171717 !important;
+    border-radius: 10px !important;
+    background: #171717 !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: .08em !important;
+    text-transform: uppercase !important;
+  }
+  .game-poster-watermark {
+    display: block !important;
+    top: 50% !important;
+    left: 50% !important;
+    max-width: 100% !important;
+    font-size: clamp(104px, 29vw, 156px) !important;
+    line-height: .82 !important;
+    text-align: center !important;
+    transform: translate(-50%, -50%) !important;
+    -webkit-text-stroke: 1.5px #ffffff35 !important;
+    opacity: .9 !important;
+  }
+}
