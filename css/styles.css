@@ -302,7 +302,7 @@ main { max-width: 1440px; margin: auto; padding: 0 6.2%; }
 
 /* Navegación lateral GameStation */
 .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 40; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 34px; padding: 22px 10px; border-right: 1px solid #ffffff12; background: #090a12ed; backdrop-filter: blur(20px); transition: width .25s ease; }
-.sidebar-brand { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 auto; }
+.sidebar-brand { display: grid; place-items: center; width: 68px; height: 68px; flex: 0 0 auto; overflow: hidden; border-radius: 10px; }
 .sidebar-nav { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; }
 .sidebar-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 72px; padding: 10px 4px; border: 1px solid transparent; border-radius: 12px; color: #9294a8; text-decoration: none; text-align: center; font-size: 10px; line-height: 1.35; transition: .2s ease; }
 .sidebar-link:hover, .sidebar-link.active { color: #fff; background: #ffffff0b; border-color: #ffffff16; }
@@ -2243,8 +2243,8 @@ body.catalog-mode .ambient { opacity: .025; }
 .sidebar-logo {
   display: block;
   width: 100%;
-  max-width: 64px;
-  max-height: 64px;
+  max-width: 68px;
+  max-height: 68px;
   height: auto;
   object-fit: contain;
 }
@@ -2295,8 +2295,8 @@ body.catalog-mode .ambient { opacity: .025; }
   .responsive-logo-slot img {
     display: block;
     width: 100%;
-    max-width: 116px;
-    max-height: 48px;
+    max-width: 58px;
+    max-height: 58px;
     object-fit: contain;
   }
 
@@ -2501,7 +2501,7 @@ body.catalog-mode .ambient { opacity: .025; }
     min-height: 32px;
   }
 
-  .responsive-logo-slot img { max-width: 82px; max-height: 34px; }
+  .responsive-logo-slot img { max-width: 48px; max-height: 48px; }
 
   .responsive-nav {
     flex: 1 1 auto;
