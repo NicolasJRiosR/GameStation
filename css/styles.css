@@ -2610,3 +2610,147 @@ body.catalog-mode .ambient { opacity: .025; }
   .catalog-section .section-heading h2 { font-size: 22px; }
   .catalog-section .catalog-total strong { font-size: 24px; }
 }
+
+/* Ajustes de contención: evita que cualquier sección ensanche el viewport móvil. */
+@media (max-width: 900px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #root,
+  #inicio,
+  main,
+  .about-experience,
+  .intro,
+  .game-showcase,
+  .catalog-section,
+  .footer {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .responsive-topbar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .responsive-logo-slot {
+    flex-shrink: 1;
+  }
+
+  .responsive-nav {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  .intro-copy,
+  .intro-visual,
+  .game-poster,
+  .game-poster-content,
+  .game-poster-selector,
+  .catalog-section > *,
+  .catalog-section .section-heading > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .game-poster {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .game-poster-content {
+    right: 16px;
+    left: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-section {
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .catalog-section .section-heading {
+    min-width: 0;
+  }
+
+  .catalog-section .catalog-total {
+    flex-shrink: 0;
+  }
+
+  .catalog-status {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .catalog-status > span:last-child {
+    margin-left: 0;
+  }
+
+  .catalog-section .grid,
+  .mobile-catalog-filters {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .catalog-section .game-card,
+  .catalog-section .game-card-body {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .catalog-section .game-card h4,
+  .catalog-section .game-card p {
+    overflow-wrap: anywhere;
+  }
+
+  .footer > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  .responsive-topbar {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .responsive-logo-slot {
+    flex: 0 1 54px;
+    min-width: 0;
+  }
+
+  .responsive-nav {
+    flex: 1 1 auto;
+    justify-content: space-between;
+    gap: clamp(5px, 2vw, 10px);
+  }
+
+  .responsive-nav a {
+    font-size: clamp(9px, 2.7vw, 11px);
+  }
+
+  .intro-visual {
+    max-width: 100%;
+  }
+
+  .catalog-section .section-heading {
+    flex-wrap: wrap;
+  }
+
+  .catalog-section .catalog-total {
+    margin-left: auto;
+  }
+}
+
