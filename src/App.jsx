@@ -214,6 +214,7 @@ function App() {
   const [posterPalette, setPosterPalette] = useState(DEFAULT_POSTER_PALETTE);
   const [showcaseVisible, setShowcaseVisible] = useState(false);
   const dialogRef = useRef(null);
+  const lastManualSelectionRef = useRef(0);
 
   const filteredGames = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase("es");
@@ -272,6 +273,19 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (!showcaseVisible || games.length < 2) return undefined;
+    const rotation = window.setInterval(() => {
+      // Tras una selección manual, respeta cinco segundos antes de continuar desde ese juego.
+      if (Date.now() - lastManualSelectionRef.current < 5000) return;
+      setActiveGame((currentGame) => {
+        const currentIndex = games.findIndex((game) => game.id === currentGame?.id);
+        return games[(currentIndex + 1 + games.length) % games.length];
+      });
+    }, 2000);
+    return () => window.clearInterval(rotation);
+  }, [showcaseVisible]);
+
+  useEffect(() => {
     if (!showcaseVisible || !activeGame) return undefined;
     let current = true;
     setPosterPalette(DEFAULT_POSTER_PALETTE);
@@ -326,6 +340,7 @@ function App() {
   }, [activeNav]);
 
   function selectGame(game, openDetails = false) {
+    lastManualSelectionRef.current = Date.now();
     setActiveGame(game);
     if (openDetails) setDetailsGame(game);
   }
