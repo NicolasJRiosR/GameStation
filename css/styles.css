@@ -2060,42 +2060,46 @@ body.catalog-mode::before {
 body.catalog-mode .ambient { opacity: .025; }
 
 .sidebar:has(.sidebar-catalog-filters) {
-  background: #fffffffa;
-  border-right-color: #00000024;
-  box-shadow: 8px 0 28px #00000018;
+  background: #080808;
+  border-right-color: #ffffff24;
+  box-shadow: 8px 0 28px #00000055;
 }
+.sidebar:has(.sidebar-catalog-filters) .sidebar-link { color: #bdbdbd; }
+.sidebar:has(.sidebar-catalog-filters) .sidebar-link:hover,
 .sidebar:has(.sidebar-catalog-filters) .sidebar-link.active {
-  color: #111111;
-  background: #0000000c;
-  border-color: #00000030;
+  color: #ffffff;
+  background: #ffffff12;
+  border-color: #ffffff30;
 }
-.sidebar:has(.sidebar-catalog-filters) .sidebar-link.active .sidebar-icon { color: #111111; }
+.sidebar:has(.sidebar-catalog-filters) .sidebar-link .sidebar-icon,
+.sidebar:has(.sidebar-catalog-filters) .sidebar-link.active .sidebar-icon { color: #ffffff; }
 
 .sidebar-catalog-filters {
-  border-color: #00000024;
-  background: linear-gradient(155deg, #ffffff, #eeeeee);
-  color: #111111;
-}
-.sidebar-filter-heading span,
-.sidebar-filter-label { color: #555555; }
-.sidebar-search {
-  border-color: #00000030;
-  background: #ffffff;
-  color: #222222;
-}
-.sidebar-search input { color: #111111; }
-.sidebar-search input::placeholder { color: #777777; }
-.sidebar-filter-label select {
-  border-color: #00000030;
-  background: #ffffff;
-  color: #111111;
-}
-.sidebar-clear-filters {
-  border-color: #111111;
-  background: #111111;
+  border-color: #ffffff30;
+  background: linear-gradient(155deg, #171717, #080808);
   color: #ffffff;
 }
-.sidebar-clear-filters:hover { background: #333333; }
+.sidebar-filter-heading span,
+.sidebar-filter-label { color: #c7c7c7; }
+.sidebar-filter-heading strong { color: #ffffff; }
+.sidebar-search {
+  border-color: #ffffff35;
+  background: #050505;
+  color: #ffffff;
+}
+.sidebar-search input { color: #ffffff; }
+.sidebar-search input::placeholder { color: #999999; }
+.sidebar-filter-label select {
+  border-color: #ffffff35;
+  background: #050505;
+  color: #ffffff;
+}
+.sidebar-clear-filters {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #080808;
+}
+.sidebar-clear-filters:hover { background: #dddddd; }
 
 .catalog-section .eyebrow,
 .catalog-section .catalog-total strong { color: #111111; }
@@ -2136,8 +2140,8 @@ body.catalog-mode .ambient { opacity: .025; }
 }
 @media (max-width: 640px) {
   .sidebar:has(.sidebar-catalog-filters) {
-    background: #fffffffa;
-    border-top-color: #00000030;
-    box-shadow: 0 -10px 32px #00000020;
+    background: #080808fa;
+    border-top-color: #ffffff30;
+    box-shadow: 0 -10px 32px #00000055;
   }
 }
