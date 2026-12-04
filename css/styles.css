@@ -2076,13 +2076,11 @@ body.catalog-mode .ambient { opacity: .035; }
   pointer-events: none;
   background:
     linear-gradient(90deg,
-      #ffffffcc 0%,
-      #ffffffa6 23%,
-      #ffffff66 43%,
-      #ffffff24 59%,
-      #ffffff08 76%,
-      #ffffff00 100%),
-    linear-gradient(0deg, #ffffffb3 0%, #ffffff00 15%);
+      #ffffffe8 0%,
+      #ffffffbd 20%,
+      #ffffff70 38%,
+      #ffffff20 55%,
+      #ffffff00 70%);
 }
 .catalog-section > * {
   position: relative;
