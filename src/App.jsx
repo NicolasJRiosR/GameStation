@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import games from "./data/games.js";
+import { supabase } from "./lib/supabase.js";
 
 const PLATFORMS = ["Todas", "PlayStation 3", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch", "Multiplataforma"];
 const GENRES = ["Todas", "Acción", "Aventura", "Deportes", "RPG", "Familia", "Carreras", "Disparos", "Lucha", "Estrategia"];
@@ -208,7 +208,10 @@ function App() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
-  const [activeGame, setActiveGame] = useState(games[0] || null);
+  const [games, setGames] = useState([]);
+  const [gamesLoading, setGamesLoading] = useState(true);
+  const [gamesError, setGamesError] = useState("");
+  const [activeGame, setActiveGame] = useState(null);
   const [detailsGame, setDetailsGame] = useState(null);
   const [activeNav, setActiveNav] = useState("nosotros");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
@@ -216,6 +219,36 @@ function App() {
   const [showcaseVisible, setShowcaseVisible] = useState(false);
   const dialogRef = useRef(null);
   const lastManualSelectionRef = useRef(0);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadGames() {
+      const { data, error } = await supabase
+        .from("games")
+        .select("*")
+        .order("title", { ascending: true });
+
+      if (!active) return;
+      if (error) {
+        setGamesError(error.message);
+      } else {
+        const loadedGames = (data || []).map((game) => ({
+          ...game,
+          displayTitle: game.display_title || game.title,
+          coverImage: game.cover_image || "",
+          backdrop: game.backdrop || game.cover_image || "",
+          gallery: game.gallery || [],
+        }));
+        setGames(loadedGames);
+        setActiveGame(loadedGames[0] || null);
+      }
+      setGamesLoading(false);
+    }
+
+    loadGames();
+    return () => { active = false; };
+  }, []);
 
   const filteredGames = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase("es");
@@ -284,7 +317,7 @@ function App() {
       });
     }, 2000);
     return () => window.clearInterval(rotation);
-  }, [showcaseVisible]);
+  }, [showcaseVisible, games]);
 
   useEffect(() => {
     if (!showcaseVisible || !activeGame) return undefined;
@@ -477,8 +510,12 @@ function App() {
           <button type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
         </div>
         <div className="catalog-status"><span>{filteredGames.length} {filteredGames.length === 1 ? "JUEGO ENCONTRADO" : "JUEGOS ENCONTRADOS"}</span><span className="status-line" /><span>GAMESTATION LIBRARY</span></div>
-        {games.length === 0
-          ? <div className="grid"><div className="empty"><strong>La biblioteca se está preparando</strong><p>Cuando agregues videojuegos en src/data/games.js, aparecerán aquí organizados con sus carátulas y detalles.</p></div></div>
+        {gamesLoading
+          ? <div className="grid"><div className="empty"><strong>Cargando videojuegos…</strong><p>Estamos consultando la biblioteca de GameStation.</p></div></div>
+          : gamesError
+            ? <div className="grid"><div className="empty"><strong>No se pudo cargar la biblioteca</strong><p>{gamesError}</p></div></div>
+            : games.length === 0
+              ? <div className="grid"><div className="empty"><strong>La biblioteca está vacía</strong><p>Agrega videojuegos desde tu base de datos de Supabase para mostrarlos aquí.</p></div></div>
           : filteredGames.length === 0
             ? <div className="grid"><div className="empty"><strong>No encontramos videojuegos</strong><p>Prueba con otra búsqueda o cambia los filtros seleccionados.</p></div></div>
             : <>
