@@ -326,13 +326,14 @@ function App() {
     let current = true;
     setPosterPalette(DEFAULT_POSTER_PALETTE);
 
+    const imageSources = [safeImage(activeGame.coverImage), safeImage(activeGame.backdrop)].filter(Boolean);
+    const hasExternalImage = imageSources.some((source) => /^https?:\/\//i.test(source));
+    if (hasExternalImage) return () => { current = false; };
+
     extractGamePalette(activeGame).then((palette) => {
       if (current) setPosterPalette(palette);
-    }).catch((error) => {
-      if (current) {
-        setPosterPalette(DEFAULT_POSTER_PALETTE);
-        console.warn("GameStation: no se pudo extraer la paleta automáticamente. Usa una imagen local en public/ o una fuente con CORS habilitado.", error);
-      }
+    }).catch(() => {
+      if (current) setPosterPalette(DEFAULT_POSTER_PALETTE);
     });
 
     return () => { current = false; };
