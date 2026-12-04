@@ -426,7 +426,7 @@ function App() {
         <button className="sidebar-clear-filters" type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
       </div>}
       <div className="sidebar-social-links" aria-label="Redes sociales">
-        <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
+        <a href="https://www.facebook.com/share/1GhnN3LmMg/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.72V3.14C16.52 3.05 15.53 3 14.38 3c-2.7 0-4.55 1.65-4.55 4.68V9.6H7v3.2h2.83V21h3.67Z"/></svg>
         </a>
         <a href="https://www.instagram.com/originalcoffee_obc?knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
@@ -448,7 +448,7 @@ function App() {
           </div>
           <div className="mobile-intro-social" aria-label="Conócenos más en redes sociales">
             <span>Conócenos más</span>
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
+            <a href="https://www.facebook.com/share/1GhnN3LmMg/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.72V3.14C16.52 3.05 15.53 3 14.38 3c-2.7 0-4.55 1.65-4.55 4.68V9.6H7v3.2h2.83V21h3.67Z"/></svg>
             </a>
             <a href="https://www.instagram.com/originalcoffee_obc?knvt=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
