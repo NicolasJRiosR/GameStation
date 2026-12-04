@@ -120,14 +120,8 @@ function extractImagePalette(source) {
         reject(error);
       }
     };
-    let retriedWithProxy = false;
     image.onerror = () => {
-      if (!retriedWithProxy && (source.startsWith("http://") || source.startsWith("https://"))) {
-        retriedWithProxy = true;
-        image.src = "https://proxy.cors.dev/?url=" + encodeURIComponent(source) + "&responseType=blob";
-        return;
-      }
-      reject(new Error("La imagen no pudo cargarse para analizar sus colores"));
+      reject(new Error("No se pudo cargar la imagen local para analizar sus colores"));
     };
     image.src = source;
   });
@@ -148,7 +142,7 @@ async function extractGamePalette(game) {
       // Si la portada no permite lectura CORS, prueba el fondo.
     }
   }
-  throw new Error("La imagen bloqueó el análisis CORS. Usa una imagen local o una fuente con CORS habilitado.");
+  throw new Error("No se encontró una imagen local válida para analizar sus colores.");
 }
 
 function platformLabel(platform) {
