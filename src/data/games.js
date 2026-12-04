@@ -84,8 +84,7 @@ const games = [
     coverImage: "https://gaming-cdn.com/images/products/2500/orig-fallback-v1/fortnite-pc-epic-games-cover.jpg?v=1759399279",
     backdrop: "https://gaming-cdn.com/images/products/2500/orig-fallback-v1/fortnite-pc-epic-games-cover.jpg?v=1759399279",
     gallery: []
-  }
-  ,
+  },
   {
     id: "red-dead-redemption-2",
     title: "Red Dead Redemption 2",
