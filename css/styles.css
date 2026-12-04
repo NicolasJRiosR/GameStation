@@ -2909,6 +2909,7 @@ body.catalog-mode .ambient { opacity: .025; }
 
   /* Panel de filtros: se abre desde el botón del catálogo */
   .sidebar-catalog-filters { display: none !important; }
+  .mobile-filter-button, .mobile-filter-close { display: none !important; }
   .sidebar-catalog-filters.is-open {
     position: fixed !important;
     inset: auto 0 calc(66px + env(safe-area-inset-bottom)) 0 !important;
@@ -3097,7 +3098,11 @@ body.catalog-mode .ambient { opacity: .025; }
     font-size: 14px !important;
     font-weight: 800 !important;
   }
-  .mobile-catalog-filters { display: none !important; }
+  .mobile-catalog-filters { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin: 12px 0 16px !important; }
+  .mobile-catalog-filters .mobile-catalog-search { grid-column: 1 / -1 !important; }
+  .mobile-catalog-filters label { display: flex !important; flex-direction: column !important; gap: 6px !important; font-size: 10px !important; font-weight: 800 !important; text-transform: uppercase !important; }
+  .mobile-catalog-filters input, .mobile-catalog-filters select { width: 100% !important; min-width: 0 !important; min-height: 42px !important; padding: 0 10px !important; border: 1px solid #333 !important; border-radius: 8px !important; background: #090909 !important; color: #fff !important; }
+  .mobile-catalog-filters > button { grid-column: 1 / -1 !important; min-height: 42px !important; border: 0 !important; border-radius: 8px !important; background: #fff !important; color: #111 !important; font-weight: 800 !important; }
   .catalog-section .grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
