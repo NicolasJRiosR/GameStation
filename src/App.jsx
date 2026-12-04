@@ -419,7 +419,6 @@ function App() {
       </nav>
       {activeNav === "catalogo" && <div className={`sidebar-catalog-filters ${showMobileFilters ? "is-open" : ""}`} aria-label="Filtros del catálogo">
         <div className="sidebar-filter-heading"><span>EXPLORAR</span><strong>Filtros</strong></div>
-        <button className="mobile-filter-close" type="button" onClick={() => setShowMobileFilters(false)} aria-label="Cerrar filtros">Cerrar ×</button>
         <label className="sidebar-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
         <label className="sidebar-filter-label">PLATAFORMA<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{PLATFORMS.map((platform) => <option key={platform} value={platform}>{platform}</option>)}</select></label>
         <label className="sidebar-filter-label">GÉNERO<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
@@ -512,7 +511,6 @@ function App() {
 
       <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title">
         <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{games.length}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
-        <button className="mobile-filter-button" type="button" onClick={() => setShowMobileFilters(true)}>☷ Filtrar y ordenar</button>
         <div className="mobile-catalog-filters" aria-label="Filtros del catálogo">
           <label className="mobile-catalog-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
           <label>Plataforma<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{PLATFORMS.map((platform) => <option key={platform} value={platform}>{platform}</option>)}</select></label>
