@@ -351,7 +351,10 @@ function App() {
     <div className="ambient ambient-one" aria-hidden="true" />
     <div className="ambient ambient-two" aria-hidden="true" />
     <aside className="sidebar" aria-label="Navegación principal">
-      <a className="sidebar-brand" href="#inicio" aria-label="GameStation, inicio"><Brand /></a>
+      <a className="sidebar-brand" href="#inicio" aria-label="GameStation, inicio">
+        {/* Coloca tu archivo en public/images/logo-gamestation.png y descomenta la imagen para mostrarlo. */}
+        {/* <img className="sidebar-logo" src="/images/logo-gamestation.png" alt="GameStation" /> */}
+      </a>
       <nav className="sidebar-nav">
         <a className={`sidebar-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros"><span className="sidebar-icon" aria-hidden="true">⌂</span><span>Nosotros</span></a>
         <a className={`sidebar-link ${activeNav === "populares" ? "active" : ""}`} href="#populares"><span className="sidebar-icon" aria-hidden="true">★</span><span>Juegos recomendados</span></a>
