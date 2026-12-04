@@ -397,9 +397,9 @@ function App() {
     <div className="ambient ambient-one" aria-hidden="true" />
     <div className="ambient ambient-two" aria-hidden="true" />
     <header className="responsive-topbar">
-      <a className="responsive-logo-slot" href="#inicio" aria-label="GameStation, inicio">
-        {/* Coloca tu logo en public/images/logo-gamestation.png y descomenta esta imagen. */}
-        <img src="/images/logo-gamestation.png" alt="GameStation" />
+      <a className="responsive-logo-slot mobile-brand-lockup" href="#inicio" aria-label="Original Game Station, inicio">
+        <Brand />
+        <span className="mobile-brand-name">ORIGINAL<br />GAME STATION</span>
       </a>
       <nav className="responsive-nav" aria-label="Navegación móvil">
         <a href="#nosotros">Nosotros</a>
@@ -538,7 +538,7 @@ function App() {
             </>}      </section>
 
 
-      <footer className="footer"><a className="brand footer-brand" href="#inicio"><Brand /><span className="brand-name">GAME<span>STATION</span></span></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
+      <footer className="footer"><a className="brand footer-brand" href="#inicio"><Brand /><span className="brand-name"><span className="footer-brand-desktop">GAMESTATION</span><span className="footer-brand-mobile">ORIGINAL<br />GAME STATION</span></span></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
     </main>
 
     <dialog className="game-dialog" ref={dialogRef} onClick={(event) => { if (event.target === dialogRef.current) setDetailsGame(null); }}>
