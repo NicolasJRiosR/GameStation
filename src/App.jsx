@@ -247,14 +247,23 @@ function App() {
   const recommendedGames = useMemo(() => games.slice(0, 10), [games]);
 
   const filteredGames = useMemo(() => {
+    // Sin búsqueda ni filtros activos, mostrar toda la biblioteca desde la primera carga.
     const normalized = query.trim().toLocaleLowerCase("es");
-    let result = games.filter((game) => {
-      const platformMatch = activePlatform === "Todas" || game.platform === activePlatform;
-      const genreMatch = activeGenre === "Todas" || game.genre === activeGenre;
-      const searchable = [game.title, game.studio, game.genre, game.platform, game.description]
-        .filter(Boolean).join(" ").toLocaleLowerCase("es");
-      return platformMatch && genreMatch && searchable.includes(normalized);
-    });
+    const noPlatformFilter = !activePlatform || activePlatform === "Todas";
+    const noGenreFilter = !activeGenre || activeGenre === "Todas";
+    const noSearch = normalized.length === 0;
+
+    let result = noPlatformFilter && noGenreFilter && noSearch
+      ? [...games]
+      : games.filter((game) => {
+          const platformMatch = noPlatformFilter || game.platform === activePlatform;
+          const genreMatch = noGenreFilter || game.genre === activeGenre;
+          const searchable = [game.title, game.studio, game.genre, game.platform, game.description]
+            .filter(Boolean).join(" ").toLocaleLowerCase("es");
+          const searchMatch = noSearch || searchable.includes(normalized);
+          return platformMatch && genreMatch && searchMatch;
+        });
+
     if (sort === "az") result = [...result].sort((a, b) => a.title.localeCompare(b.title, "es"));
     return result;
   }, [games, activePlatform, activeGenre, query, sort]);
