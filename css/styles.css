@@ -3601,3 +3601,13 @@ body.catalog-mode .ambient { opacity: .025; }
     padding: 70px 18px 38px !important;
   }
 }
+
+
+/* FIX: el catálogo debe mostrar las tarjetas desde la carga inicial. */
+.catalog-section .grid,
+.catalog-section .game-card {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: none !important;
+  transform: none !important;
+}
