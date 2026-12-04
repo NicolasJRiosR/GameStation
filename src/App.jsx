@@ -399,7 +399,7 @@ function App() {
     <header className="responsive-topbar">
       <a className="responsive-logo-slot" href="#inicio" aria-label="GameStation, inicio">
         {/* Coloca tu logo en public/images/logo-gamestation.png y descomenta esta imagen. */}
-        {/* <img src="/images/logo-gamestation.png" alt="GameStation" /> */}
+        <img src="/images/logo-gamestation.png" alt="GameStation" />
       </a>
       <nav className="responsive-nav" aria-label="Navegación móvil">
         <a href="#nosotros">Nosotros</a>
@@ -410,7 +410,7 @@ function App() {
     <aside className="sidebar" aria-label="Navegación principal">
       <a className="sidebar-brand" href="#inicio" aria-label="GameStation, inicio">
         {/* Coloca tu archivo en public/images/logo-gamestation.png y descomenta la imagen para mostrarlo. */}
-        {/* <img className="sidebar-logo" src="/images/logo-gamestation.png" alt="GameStation" /> */}
+        <img className="sidebar-logo" src="/images/logo-gamestation.png" alt="GameStation" />
       </a>
       <nav className="sidebar-nav">
         <a className={`sidebar-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros"><span className="sidebar-icon" aria-hidden="true">⌂</span><span>Nosotros</span></a>
