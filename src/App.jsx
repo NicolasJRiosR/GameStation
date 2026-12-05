@@ -184,7 +184,7 @@ const GameCard = memo(function GameCard({ game, onSelect, selected = false }) {
   const platformNames = (game.platforms || []).map((platform) => platform.name);
   const isRetroVertical = platformNames.some((name) => ["Nintendo 64", "Nintendo GameCube", "Super Nintendo"].includes(name));
   const isWiiU = platformNames.some((name) => name.toLowerCase().includes("wii u"));
-  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : isWiiU ? "game-card-vertical" : "game-card-horizontal"} ${isWiiU ? "game-card-wiiu" : ""} ${selected ? "is-selected" : ""}`} type="button"
+  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : "game-card-horizontal"} ${isWiiU ? "game-card-wiiu" : ""} ${selected ? "is-selected" : ""}`} type="button"
     onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
     <GameCover game={game} />
     <div className="game-card-body">
