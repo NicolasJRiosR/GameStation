@@ -3914,12 +3914,12 @@ body.catalog-mode .ambient { opacity: .025; }
   aspect-ratio: auto !important;
   overflow: hidden !important;
   padding: 0 !important;
-  border: 1px solid #efb0b0 !important;
+  border: 1px solid #f0aaaa !important;
   border-radius: 11px !important;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f5f5 100%) !important;
-  color: #202020 !important;
+  background: linear-gradient(180deg, #fff1f1 0%, #ffdede 100%) !important;
+  color: #572323 !important;
   text-align: left !important;
-  box-shadow: 0 4px 14px #b4232318 !important;
+  box-shadow: 0 4px 14px #c94b4b20 !important;
 }
 .game-card-switch .game-cover {
   position: relative !important;
@@ -3933,7 +3933,7 @@ body.catalog-mode .ambient { opacity: .025; }
   aspect-ratio: 3 / 4 !important;
   padding: 8px !important;
   overflow: hidden !important;
-  background: #f3eeee !important;
+  background: #ffd6d6 !important;
 }
 .game-card-switch .game-cover img {
   position: absolute !important;
@@ -3966,7 +3966,7 @@ body.catalog-mode .ambient { opacity: .025; }
   display: -webkit-box !important;
   overflow: hidden !important;
   margin: 0 !important;
-  color: #171717 !important;
+  color: #572020 !important;
   font-size: 12px !important;
   font-weight: 800 !important;
   line-height: 1.35 !important;
@@ -3977,7 +3977,7 @@ body.catalog-mode .ambient { opacity: .025; }
 .game-card-switch .game-card-body p {
   overflow: hidden !important;
   margin: 4px 0 0 !important;
-  color: #666666 !important;
+  color: #895454 !important;
   font-size: 9px !important;
   font-weight: 650 !important;
   text-overflow: ellipsis !important;
@@ -3990,15 +3990,15 @@ body.catalog-mode .ambient { opacity: .025; }
   gap: 7px !important;
   margin-top: auto !important;
   padding-top: 9px !important;
-  border-top: 1px solid #b423231c !important;
+  border-top: 1px solid #b4232330 !important;
 }
-.game-card-switch .game-card-meta span { color: #555555 !important; font-size: 8px !important; }
+.game-card-switch .game-card-meta span { color: #805050 !important; font-size: 8px !important; }
 .game-card-switch .game-card-meta .game-genre { color: #c62828 !important; }
 .game-card-switch:hover,
 .game-card-switch:focus-visible {
   border-color: #d32f2f !important;
-  background: linear-gradient(180deg, #ffffff 0%, #fff0f0 100%) !important;
-  box-shadow: 0 10px 24px #b4232326 !important;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffcaca 100%) !important;
+  box-shadow: 0 10px 24px #c94b4b35 !important;
 }
 @media (max-width: 650px) {
   .game-card-switch { min-height: 0 !important; }
