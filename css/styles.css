@@ -4105,3 +4105,51 @@ body.catalog-mode .ambient { opacity: .025; }
   .game-card-wiiu .game-card-body { padding: 10px !important; }
 }
 
+/* Wii U: la portada llena el espacio de la tarjeta sin alterar el flujo del catálogo. */
+.catalog-section .game-card-wiiu {
+  display: grid !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid #42bce8 !important;
+  border-radius: 11px !important;
+  background: #087db8 !important;
+}
+.catalog-section .game-card-wiiu .game-cover {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  flex: none !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: #087db8 !important;
+}
+.catalog-section .game-card-wiiu .game-cover img {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.catalog-section .game-card-wiiu .game-cover::after {
+  display: none !important;
+}
+.catalog-section .game-card-wiiu .game-card-body {
+  display: none !important;
+}
+.catalog-section .game-card-wiiu:hover .game-cover img {
+  transform: none !important;
+}
+
