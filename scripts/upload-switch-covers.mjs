@@ -37,7 +37,6 @@ const games = [
   { id: "lego-worlds-switch", title: "LEGO Worlds", studio: "TT Games", genre: "Aventura", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "ACL4A" },
   { id: "lego-marvel-super-heroes-2-switch", title: "LEGO Marvel Super Heroes 2", studio: "TT Games", genre: "Acción", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "AEANB" },
   { id: "arms", title: "ARMS", studio: "Nintendo", genre: "Lucha", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "AABEA", alternateCodes: ["AABQA"] },
-  { id: "hyrule-warriors-age-of-imprisonment", title: "Hyrule Warriors: Age of Imprisonment", studio: "Koei Tecmo Games / AAA Studio", genre: "Acción", platform: "Nintendo Switch 2", platformId: 6, folder: "nintendo-switch-2", sourceUrl: "https://www.gameshopasia.com/cdn/shop/files/NSWHyruleWarriorsAgeofImprisonment.jpg?v=1762316269" }
 ];
 
 const maxBytes = 15 * 1024 * 1024;
