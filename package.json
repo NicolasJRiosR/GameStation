@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "upload:snes-covers": "node scripts/upload-snes-covers.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
