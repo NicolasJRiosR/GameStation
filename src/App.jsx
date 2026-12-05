@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 
 const ALL_PLATFORMS_LABEL = "Todas";
@@ -153,7 +153,7 @@ function Brand({ large = false }) {
   return <span className={large ? "brandmark large" : "brandmark"} aria-hidden="true"><span>G</span><i /></span>;
 }
 
-function GameCover({ game, className = "" }) {
+const GameCover = memo(function GameCover({ game, className = "" }) {
   const [failed, setFailed] = useState(false);
   const source = safeImage(game.coverImage);
   return <div className={className || "game-cover"}>
@@ -217,7 +217,7 @@ function App() {
       const [gamesResult, platformsResult] = await Promise.all([
         supabase
           .from("games")
-          .select("*, game_platforms(platforms(id, name, slug))")
+          .select("id, title, display_title, studio, platform, genre, status, tag, description, cover_image, backdrop, gallery, is_recommended, game_platforms(platforms(id, name, slug))")
           .order("title", { ascending: true }),
         supabase.from("platforms").select("id, name, slug").order("name", { ascending: true }),
       ]);
@@ -390,7 +390,7 @@ function App() {
     return () => document.body.classList.remove("catalog-mode");
   }, [activeNav]);
 
-  function selectGame(game, openDetails = false) {
+  const selectGame = useCallback((game, openDetails = false) => {
     if (openDetails) {
       setDetailsGame(game);
       return;
@@ -540,7 +540,7 @@ function App() {
           : filteredGames.length === 0
             ? <div className="grid"><div className="empty"><strong>No encontramos videojuegos</strong><p>Prueba con otra búsqueda o cambia los filtros seleccionados.</p></div></div>
             : <>
-              <div className="grid">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={(item) => selectGame(item, true)} selected={activeGame?.id === game.id} />)}</div>
+              <div className="grid">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={handleOpenDetails} selected={activeGame?.id === game.id} />)}</div>
               {totalPages > 1 && <nav className="catalog-pagination" aria-label="Paginación del catálogo">
                 <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1}>← <span>Anterior</span></button>
                 <div className="page-numbers">{Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => <button type="button" key={page} className={currentPage === page ? "current" : ""} onClick={() => setCurrentPage(page)} aria-current={currentPage === page ? "page" : undefined}>{page}</button>)}</div>
