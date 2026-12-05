@@ -3112,7 +3112,6 @@ body.catalog-mode .ambient { opacity: .025; }
   }
   .catalog-section .game-card,
   .catalog-section .game-card-body { min-width: 0 !important; max-width: 100% !important; }
-  .catalog-section .game-cover { aspect-ratio: 3 / 4 !important; }
   .catalog-section .game-card-body { padding: 8px !important; }
   .catalog-section .game-card h4 { font-size: 11px !important; line-height: 1.3 !important; overflow-wrap: anywhere; }
   .catalog-section .game-card p { font-size: 9px !important; }
@@ -3709,35 +3708,35 @@ body.catalog-mode .ambient { opacity: .025; }
   }
 }
 
-/* CARÁTULAS HORIZONTALES: conserva la portada completa y su proporción original. */
-.catalog-section .game-cover {
-  aspect-ratio: 1.37 / 1 !important;
-  position: relative !important;
-  overflow: hidden !important;
-  background: #0c0e16 !important;
+/* Carátulas horizontales: solo se aplica a tarjetas horizontales. */
+.game-card-horizontal .game-cover {
+  aspect-ratio: 1.37 / 1;
+  position: relative;
+  overflow: hidden;
+  background: #0c0e16;
 }
 
-.catalog-section .game-cover img {
-  position: absolute !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  padding: 0 !important;
-  transform: none !important;
+.game-card-horizontal .game-cover img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 0;
+  transform: none;
 }
 
-.catalog-section .game-card:hover .game-cover img {
-  transform: none !important;
+.game-card-horizontal:hover .game-cover img {
+  transform: none;
 }
 
-.catalog-section .game-cover::after {
-  display: none !important;
+.game-card-horizontal .game-cover::after {
+  display: none;
 }
 
-.catalog-section .game-cover .tag {
+.game-card-horizontal .game-cover .tag {
   z-index: 2;
 }
 
@@ -3893,4 +3892,20 @@ body.catalog-mode .ambient { opacity: .025; }
   .game-card-wiiu { min-height: 0 !important; }
   .game-card-wiiu .game-cover { aspect-ratio: 3 / 4 !important; }
   .game-card-wiiu .game-card-body { padding: 10px !important; }
+}
+
+
+/* Diseños clásicos aislados por consola. No alteran las tarjetas Wii U. */
+.game-card-snes {
+  align-self: start;
+  height: fit-content;
+}
+.game-card-snes .game-cover {
+  aspect-ratio: 3 / 4;
+}
+.game-card-n64 .game-cover {
+  aspect-ratio: 3 / 4;
+}
+.game-card-gamecube .game-cover {
+  aspect-ratio: 3 / 4;
 }
