@@ -37,27 +37,46 @@ const games = [
   { id: "lego-worlds-switch", title: "LEGO Worlds", studio: "TT Games", genre: "Aventura", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "ACL4A" },
   { id: "lego-marvel-super-heroes-2-switch", title: "LEGO Marvel Super Heroes 2", studio: "TT Games", genre: "Acción", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "AEANB" },
   { id: "arms", title: "ARMS", studio: "Nintendo", genre: "Lucha", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "AABEA", alternateCodes: ["AABQA"] },
-  { id: "plants-vs-zombies-battle-for-neighborville-complete-edition", title: "Plants vs. Zombies: Battle for Neighborville Complete Edition", studio: "PopCap Games", genre: "Disparos", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", sourceUrl: "https://kinect.lt/20568-superlarge_default/plants-vs-zombies-battle-for-neighborville-complete-edition-switch.jpg" },
+  { id: "plants-vs-zombies-battle-for-neighborville-complete-edition", title: "Plants vs. Zombies: Battle for Neighborville Complete Edition", studio: "PopCap Games", genre: "Disparos", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", sourceUrl: "https://kinect.lt/20568-superlarge_default/plants-vs-zombies-battle-for-neighborville-complete-edition-switch.jpg", allowSquareCover: true },
   { id: "hyrule-warriors-age-of-imprisonment", title: "Hyrule Warriors: Age of Imprisonment", studio: "Koei Tecmo Games / AAA Studio", genre: "Acción", platform: "Nintendo Switch 2", platformId: 6, folder: "nintendo-switch-2", sourceUrl: "https://www.gameshopasia.com/cdn/shop/files/NSWHyruleWarriorsAgeofImprisonment.jpg?v=1762316269" }
 ];
 
 const maxBytes = 15 * 1024 * 1024;
 const headers = { "User-Agent": "GameStation-cover-uploader/1.0" };
 
-async function fetchImage(url) {
+async function fetchImage(url, allowSquareCover = false) {
   const response = await fetch(url, { headers });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const bytes = Buffer.from(await response.arrayBuffer());
   if (!bytes.length || bytes.length > maxBytes) throw new Error("Tamaño de imagen no válido");
   const preparedImage = sharp(bytes, { failOn: "none" }).rotate().trim({ background: "#ffffff", threshold: 10 });
   const metadata = await preparedImage.metadata();
-  if (!metadata.width || !metadata.height || metadata.height <= metadata.width) {
+  if (!metadata.width || !metadata.height) {
+    throw new Error("La imagen no tiene dimensiones válidas");
+  }
+
+  let output;
+  if (metadata.height > metadata.width) {
+    output = await preparedImage
+      .resize({ width: 600, height: 900, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 86, effort: 5, smartSubsample: true })
+      .toBuffer();
+  } else if (allowSquareCover && metadata.height === metadata.width) {
+    // Algunas ediciones digitales de Switch solo tienen arte cuadrado.
+    // Se conserva completo y se centra en un lienzo vertical, sin recortarlo ni deformarlo.
+    const square = await preparedImage
+      .resize({ width: 600, height: 600, fit: "inside", withoutEnlargement: true })
+      .png()
+      .toBuffer();
+    output = await sharp({
+      create: { width: 600, height: 900, channels: 4, background: "#ffffff" }
+    })
+      .composite([{ input: square, gravity: "center" }])
+      .webp({ quality: 86, effort: 5, smartSubsample: true })
+      .toBuffer();
+  } else {
     throw new Error(`La imagen no es vertical (${metadata.width}x${metadata.height})`);
   }
-  const output = await preparedImage
-    .resize({ width: 600, height: 900, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 86, effort: 5, smartSubsample: true })
-    .toBuffer();
   return { output, inputBytes: bytes.length, width: metadata.width, height: metadata.height, url };
 }
 
@@ -73,7 +92,7 @@ async function prepareGame(game) {
   let lastError;
   for (const url of urls) {
     try {
-      const image = await fetchImage(url);
+      const image = await fetchImage(url, game.allowSquareCover);
       return { game, ...image };
     } catch (error) {
       lastError = error;
@@ -113,7 +132,7 @@ for (const game of games) {
   console.log(`Descargando y optimizando: ${game.title}`);
   const item = await prepareGame(game);
   prepared.push(item);
-  console.log(`Validada ${item.width}x${item.height} → ${(item.output.length / 1024).toFixed(0)} KB`);
+  console.log(`Validada ${item.width}x${item.height}${game.allowSquareCover ? " (adaptada a lienzo vertical, sin recorte)" : ""} → ${(item.output.length / 1024).toFixed(0)} KB`);
 }
 
 const uploadedPaths = [];
