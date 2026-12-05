@@ -4105,33 +4105,3 @@ body.catalog-mode .ambient { opacity: .025; }
   .game-card-wiiu .game-card-body { padding: 10px !important; }
 }
 
-
-/* Wii U: la carátula ocupa toda la tarjeta; el resto del catálogo no cambia. */
-.game-card-wiiu {
-  position: relative !important;
-  overflow: hidden !important;
-  padding: 0 !important;
-}
-.game-card-wiiu .game-cover {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  aspect-ratio: auto !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  background: #087db8 !important;
-}
-.game-card-wiiu .game-cover img {
-  position: absolute !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center !important;
-  padding: 0 !important;
-}
-.game-card-wiiu .game-cover::after { display: none !important; }
-.game-card-wiiu .game-card-body { display: none !important; }
