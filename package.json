@@ -8,12 +8,14 @@
     "build": "vite build",
     "preview": "vite preview",
     "upload:snes-covers": "node scripts/upload-snes-covers.mjs",
-    "upload:gamecube-covers": "node scripts/upload-gamecube-covers.mjs"
+    "upload:gamecube-covers": "node scripts/upload-gamecube-covers.mjs",
+    "optimize:covers": "node scripts/optimize-covers.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "@supabase/supabase-js": "^2.89.0"
+    "@supabase/supabase-js": "^2.89.0",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "vite": "^5.4.14"
