@@ -102,7 +102,9 @@ for (const cover of covers) {
     const { error: updateError } = await supabase
       .from("games")
       .update({ cover_image: data.publicUrl })
-      .eq("id", cover.id);
+      .eq("id", cover.id)
+      .select("id")
+      .single();
     if (updateError) throw updateError;
 
     console.log(`OK: ${cover.id}`);
