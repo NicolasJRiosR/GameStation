@@ -162,9 +162,9 @@ const GameCover = memo(function GameCover({ game, className = "" }) {
       : <span className="cover-placeholder" aria-hidden="true">GS</span>}
     {game.tag && <span className="tag">{game.tag}</span>}
   </div>;
-}
+});
 
-function GamePosterThumbnail({ game, selected, onSelect }) {
+const GamePosterThumbnail = memo(function GamePosterThumbnail({ game, selected, onSelect }) {
   const source = safeImage(game.coverImage || game.backdrop);
   return <button
     className={"game-poster-thumb" + (selected ? " selected" : "")}
@@ -177,9 +177,9 @@ function GamePosterThumbnail({ game, selected, onSelect }) {
   >
     {source ? <img src={source} alt="" loading="lazy" decoding="async" fetchPriority="low" /> : <span aria-hidden="true" />}
   </button>;
-}
+});
 
-function GameCard({ game, onSelect, selected = false }) {
+const GameCard = memo(function GameCard({ game, onSelect, selected = false }) {
   return <button className={`game-card ${selected ? "is-selected" : ""}`} type="button"
     onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
     <GameCover game={game} />
@@ -189,7 +189,7 @@ function GameCard({ game, onSelect, selected = false }) {
       <div className="game-card-meta"><span>{platformLabel(game.platform)}</span><span className="game-genre">{game.genre || "Videojuego"}</span></div>
     </div>
   </button>;
-}
+});
 
 function App() {
   const [activePlatform, setActivePlatform] = useState(ALL_PLATFORMS_LABEL);
@@ -397,7 +397,9 @@ function App() {
     }
     lastManualSelectionRef.current = Date.now();
     setActiveGame(game);
-  }
+  }, []);
+
+  const handleOpenDetails = useCallback((game) => selectGame(game, true), [selectGame]);
 
   const featuredImage = safeImage(activeGame?.backdrop || activeGame?.coverImage);
 
