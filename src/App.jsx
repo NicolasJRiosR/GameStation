@@ -158,7 +158,7 @@ function GameCover({ game, className = "" }) {
   const source = safeImage(game.coverImage);
   return <div className={className || "game-cover"}>
     {source && !failed
-      ? <img src={source} alt={game.title} loading="lazy" onError={() => setFailed(true)} />
+      ? <img src={source} alt={game.title} loading="lazy" decoding="async" fetchPriority="low" onError={() => setFailed(true)} />
       : <span className="cover-placeholder" aria-hidden="true">GS</span>}
     {game.tag && <span className="tag">{game.tag}</span>}
   </div>;
@@ -175,7 +175,7 @@ function GamePosterThumbnail({ game, selected, onSelect }) {
     aria-label={"Mostrar " + game.title}
     aria-pressed={selected}
   >
-    {source ? <img src={source} alt="" loading="lazy" decoding="async" /> : <span aria-hidden="true" />}
+    {source ? <img src={source} alt="" loading="lazy" decoding="async" fetchPriority="low" /> : <span aria-hidden="true" />}
   </button>;
 }
 
@@ -328,7 +328,7 @@ function App() {
         const currentIndex = recommendedGames.findIndex((game) => game.id === currentGame?.id);
         return recommendedGames[(currentIndex + 1 + recommendedGames.length) % recommendedGames.length];
       });
-    }, 2000);
+    }, 5000);
     return () => window.clearInterval(rotation);
   }, [showcaseVisible, recommendedGames]);
 
@@ -482,13 +482,13 @@ function App() {
           key={activeGame?.id || "empty-game-poster"}
         >
           <div className="game-poster-background" aria-hidden="true">
-            {featuredImage && <img src={featuredImage} alt="" loading="lazy" decoding="async" />}
+            {featuredImage && <img src={featuredImage} alt="" loading="eager" decoding="async" fetchPriority="high" />}
           </div>
           <div className="game-poster-wash" aria-hidden="true" />
           <div className="game-poster-halo" aria-hidden="true" />
           <div className="game-poster-art">
             {safeImage(activeGame?.coverImage || activeGame?.backdrop)
-              ? <img src={activeGame.coverImage || activeGame.backdrop} alt={activeGame?.title || ""} loading="lazy" decoding="async" />
+              ? <img src={activeGame.coverImage || activeGame.backdrop} alt={activeGame?.title || ""} loading="eager" decoding="async" fetchPriority="high" />
               : <span className="game-poster-art-placeholder" aria-hidden="true" />}
           </div>
           {activeGame && <div className="game-poster-content">
