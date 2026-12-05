@@ -3753,3 +3753,29 @@ body.catalog-mode .ambient { opacity: .025; }
   object-position: center !important;
 }
 
+
+
+/* Catálogo: formato horizontal general y carátulas verticales para consolas clásicas. */
+.game-card-horizontal { display: flex; flex-direction: row; align-items: stretch; text-align: left; min-height: 142px; }
+.game-card-horizontal .game-cover { flex: 0 0 116px; width: 116px; min-height: 142px; aspect-ratio: auto; background: #171927; }
+.game-card-horizontal .game-cover img { object-fit: contain; }
+.game-card-horizontal .game-cover::after { display: none; }
+.game-card-horizontal .game-cover .tag { top: 7px; left: 7px; }
+.game-card-horizontal .game-card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 13px; }
+.game-card-horizontal .game-card h4 { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.game-card-horizontal .game-card p { white-space: normal; }
+.game-card-horizontal .game-card-meta { flex-wrap: wrap; margin-top: auto; padding-top: 9px; }
+.game-card-wiiu { border-color: #2878c955; background: linear-gradient(115deg, #102b49, #101a2b); }
+.game-card-wiiu:hover, .game-card-wiiu:focus-visible { border-color: #3998f5; box-shadow: 0 12px 34px #1676d52b, 0 0 20px #1676d51c; }
+.game-card-wiiu .game-cover { background: #123d68; }
+.game-card-wiiu .game-card-meta .game-genre { color: #79baff; }
+.game-card-vertical { display: flex; flex-direction: column; text-align: left; }
+.game-card-vertical .game-cover { width: 100%; aspect-ratio: 3/4; }
+.game-card-vertical .game-cover img { object-fit: contain; background: #11131b; }
+.game-card-vertical .game-cover::after { display: none; }
+@media (max-width: 650px) {
+  .game-card-horizontal { min-height: 118px; }
+  .game-card-horizontal .game-cover { flex-basis: 94px; width: 94px; min-height: 118px; }
+  .game-card-horizontal .game-card-body { padding: 10px; }
+  .game-card-horizontal .game-card-meta { gap: 5px; }
+}
