@@ -3790,3 +3790,31 @@ body.catalog-mode .ambient { opacity: .025; }
   .game-card-horizontal .game-card-body { padding: 10px; }
   .game-card-horizontal .game-card-meta { gap: 5px; }
 }
+
+ 
+/* Wii U: imagen panorámica a todo el ancho e información debajo. */
+.game-card-wiiu {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.game-card-wiiu .game-cover {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  background: #9cdef6;
+}
+.game-card-wiiu .game-cover img {
+  object-fit: cover;
+  object-position: center;
+}
+.game-card-wiiu .game-card-body {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+}
+@media (max-width: 650px) {
+  .game-card-wiiu .game-cover { aspect-ratio: 16 / 9; }
+  .game-card-wiiu .game-card-body { padding: 10px; }
+}
