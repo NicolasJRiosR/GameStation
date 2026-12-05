@@ -155,7 +155,8 @@ function Brand({ large = false }) {
 
 const GameCover = memo(function GameCover({ game, className = "" }) {
   const [failed, setFailed] = useState(false);
-  const source = safeImage(game.coverImage || game.backdrop);
+  const isWiiU = (game.platforms || []).some((platform) => platform.name.toLowerCase().includes("wii u"));
+  const source = safeImage(isWiiU ? (game.backdrop || game.coverImage) : (game.coverImage || game.backdrop));
   return <div className={className || "game-cover"}>
     {source && !failed
       ? <img src={source} alt={game.title} loading="lazy" decoding="async" fetchPriority="low" onError={() => setFailed(true)} />
@@ -183,7 +184,7 @@ const GameCard = memo(function GameCard({ game, onSelect, selected = false }) {
   const platformNames = (game.platforms || []).map((platform) => platform.name);
   const isRetroVertical = platformNames.some((name) => ["Nintendo 64", "Nintendo GameCube", "Super Nintendo"].includes(name));
   const isWiiU = platformNames.some((name) => name.toLowerCase().includes("wii u"));
-  return <button className={`game-card ${isRetroVertical || isWiiU ? "game-card-vertical" : "game-card-horizontal"} ${isWiiU ? "game-card-wiiu" : ""} ${selected ? "is-selected" : ""}`} type="button"
+  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : isWiiU ? "game-card-vertical" : "game-card-horizontal"} ${isWiiU ? "game-card-wiiu" : ""} ${selected ? "is-selected" : ""}`} type="button"
     onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
     <GameCover game={game} />
     <div className="game-card-body">
