@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "upload:snes-covers": "node scripts/upload-snes-covers.mjs",
     "upload:gamecube-covers": "node scripts/upload-gamecube-covers.mjs",
-    "optimize:covers": "node scripts/optimize-covers.mjs"
+    "optimize:covers": "node scripts/optimize-covers.mjs",
+    "upload:wiiu-covers": "node scripts/upload-wiiu-covers.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
