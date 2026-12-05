@@ -3958,7 +3958,7 @@ body.catalog-mode .ambient { opacity: .025; }
 @media (max-width: 650px) {
   .game-card-wiiu { min-height: 165px !important; }
   .game-card-wiiu .game-cover { width: 38% !important; padding: 6px !important; }
-  .game-card-wiiu .game-card-body { inset-left: 38% !important; padding: 10px !important; }
+  .game-card-wiiu .game-card-body { left: 38% !important; padding: 10px !important; }
   .game-card-wiiu .game-card-body h4 { font-size: 14px !important; }
   .game-card-wiiu .game-card-body p { font-size: 10px !important; }
   .game-card-wiiu .game-card-meta { gap: 4px 6px !important; }
