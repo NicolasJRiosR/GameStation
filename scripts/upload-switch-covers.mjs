@@ -37,7 +37,7 @@ const games = [
   { id: "lego-worlds-switch", title: "LEGO Worlds", studio: "TT Games", genre: "Aventura", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "ACL4A" },
   { id: "lego-marvel-super-heroes-2-switch", title: "LEGO Marvel Super Heroes 2", studio: "TT Games", genre: "Acción", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "AEANB" },
   { id: "arms", title: "ARMS", studio: "Nintendo", genre: "Lucha", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "AABEA", alternateCodes: ["AABQA"] },
-  { id: "plants-vs-zombies-battle-for-neighborville-complete-edition", title: "Plants vs. Zombies: Battle for Neighborville Complete Edition", studio: "PopCap Games", genre: "Disparos", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", sourceUrl: "https://images.kabum.com.br/produtos/fotos/sync_mirakl/246102/Plants-Vs-Zombies-Battle-For-Neighborville-Nintendo-Switch_1638369807_gg.jpg" },
+  { id: "plants-vs-zombies-battle-for-neighborville-complete-edition", title: "Plants vs. Zombies: Battle for Neighborville Complete Edition", studio: "PopCap Games", genre: "Disparos", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", sourceUrl: "https://cdn.awsli.com.br/2500x2500/1919/1919257/produto/265769551/004-plr8hjbhvy.jpg" },
   { id: "hyrule-warriors-age-of-imprisonment", title: "Hyrule Warriors: Age of Imprisonment", studio: "Koei Tecmo Games / AAA Studio", genre: "Acción", platform: "Nintendo Switch 2", platformId: 6, folder: "nintendo-switch-2", sourceUrl: "https://zeldawiki.wiki/wiki/Special:Redirect/file/AoI_NA_Box_Art.png" }
 ];
 
