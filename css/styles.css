@@ -3709,11 +3709,9 @@ body.catalog-mode .ambient { opacity: .025; }
   }
 }
 
-/* PORTADAS VERTICALES: llenan el marco como carátulas de videojuegos.
-   Se recortan los laterales de las imágenes cuadradas/horizontales,
-   manteniendo la proporción y evitando deformaciones. */
+/* CARÁTULAS HORIZONTALES: conserva la portada completa y su proporción original. */
 .catalog-section .game-cover {
-  aspect-ratio: 2 / 3 !important;
+  aspect-ratio: 1.37 / 1 !important;
   position: relative !important;
   overflow: hidden !important;
   background: #0c0e16 !important;
@@ -3725,8 +3723,8 @@ body.catalog-mode .ambient { opacity: .025; }
   display: block !important;
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
-  object-position: center 42% !important;
+  object-fit: contain !important;
+  object-position: center !important;
   padding: 0 !important;
   transform: none !important;
 }
