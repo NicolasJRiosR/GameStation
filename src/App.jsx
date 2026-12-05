@@ -16,135 +16,6 @@ function safeImage(value) {
   return /^(https?:\/\/|\/|\.\/)/i.test(url) ? url : "";
 }
 
-const DEFAULT_POSTER_PALETTE = {
-  accent: "#777777",
-  secondary: "#454545",
-  base: "#242424",
-  ink: "#ffffff",
-};
-
-const imagePaletteCache = new Map();
-
-function rgbToHsl(r, g, b) {
-  r /= 255; g /= 255; b /= 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const delta = max - min;
-  let h = 0;
-  let saturation = 0;
-  const lightness = (max + min) / 2;
-  if (delta !== 0) {
-    saturation = delta / (1 - Math.abs(2 * lightness - 1));
-    if (max === r) h = 60 * (((g - b) / delta) % 6);
-    else if (max === g) h = 60 * ((b - r) / delta + 2);
-    else h = 60 * ((r - g) / delta + 4);
-  }
-  return [(h + 360) % 360, saturation, lightness];
-}
-
-function toHex(color) {
-  return "#" + [color.r, color.g, color.b].map((value) =>
-    Math.round(Math.max(0, Math.min(255, value))).toString(16).padStart(2, "0")
-  ).join("");
-}
-
-function mixRgb(a, b, amount) {
-  return {
-    r: a.r * (1 - amount) + b.r * amount,
-    g: a.g * (1 - amount) + b.g * amount,
-    b: a.b * (1 - amount) + b.b * amount,
-  };
-}
-
-function extractImagePalette(source) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.decoding = "async";
-    image.onload = () => {
-      try {
-        const size = 56;
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const context = canvas.getContext("2d", { willReadFrequently: true });
-        if (!context) throw new Error("Canvas no disponible");
-        context.drawImage(image, 0, 0, size, size);
-        const pixels = context.getImageData(0, 0, size, size).data;
-        const buckets = new Map();
-        let rightR = 0, rightG = 0, rightB = 0, rightCount = 0;
-
-        for (let y = 0; y < size; y += 2) {
-          for (let x = 0; x < size; x += 2) {
-            const index = (y * size + x) * 4;
-            if (pixels[index + 3] < 180) continue;
-            const r = pixels[index], g = pixels[index + 1], b = pixels[index + 2];
-            if (x >= size * 0.52) {
-              rightR += r; rightG += g; rightB += b; rightCount += 1;
-            }
-            const [h, saturation, lightness] = rgbToHsl(r, g, b);
-            if (saturation < 0.16 || lightness < 0.12 || lightness > 0.9) continue;
-            const id = Math.floor(h / 18);
-            const weight = 0.35 + saturation * 1.4;
-            const bucket = buckets.get(id) || { r: 0, g: 0, b: 0, weight: 0, score: 0 };
-            bucket.r += r * weight;
-            bucket.g += g * weight;
-            bucket.b += b * weight;
-            bucket.weight += weight;
-            bucket.score += weight * (0.6 + saturation);
-            buckets.set(id, bucket);
-          }
-        }
-
-        const ranked = [...buckets.values()].sort((a, b) => b.score - a.score);
-        const rightAverage = rightCount
-          ? { r: rightR / rightCount, g: rightG / rightCount, b: rightB / rightCount }
-          : { r: 36, g: 36, b: 36 };
-        const dominant = ranked[0];
-        const second = ranked[1];
-        const accent = dominant
-          ? { r: dominant.r / dominant.weight, g: dominant.g / dominant.weight, b: dominant.b / dominant.weight }
-          : rightAverage;
-        const secondary = second
-          ? { r: second.r / second.weight, g: second.g / second.weight, b: second.b / second.weight }
-          : mixRgb(accent, { r: 255, g: 255, b: 255 }, 0.24);
-        const luminance = (0.2126 * rightAverage.r + 0.7152 * rightAverage.g + 0.0722 * rightAverage.b) / 255;
-        const base = mixRgb(rightAverage, accent, 0.16);
-        resolve({
-          accent: toHex(accent),
-          secondary: toHex(secondary),
-          base: toHex(base),
-          ink: luminance > 0.58 ? "#111111" : "#ffffff",
-        });
-      } catch (error) {
-        reject(error);
-      }
-    };
-    image.onerror = () => {
-      reject(new Error("No se pudo cargar la imagen local para analizar sus colores"));
-    };
-    image.src = source;
-  });
-}
-
-async function extractGamePalette(game) {
-  const sources = [...new Set([safeImage(game?.coverImage), safeImage(game?.backdrop)].filter(Boolean))];
-  for (const source of sources) {
-    try {
-      let request = imagePaletteCache.get(source);
-      if (!request) {
-        request = extractImagePalette(source);
-        imagePaletteCache.set(source, request);
-      }
-      return await request;
-    } catch (error) {
-      imagePaletteCache.delete(source);
-      // Si la portada no permite lectura CORS, prueba el fondo.
-    }
-  }
-  throw new Error("No se encontró una imagen local válida para analizar sus colores.");
-}
-
 function platformLabel(platform) {
   return platform || "SIN CONSOLA ASIGNADA";
 }
@@ -164,24 +35,9 @@ function GameCover({ game, className = "" }) {
   </div>;
 }
 
-function GamePosterThumbnail({ game, selected, onSelect }) {
-  const source = safeImage(game.coverImage || game.backdrop);
-  return <button
-    className={"game-poster-thumb" + (selected ? " selected" : "")}
-    type="button"
-    onClick={() => onSelect(game)}
-    onMouseEnter={() => onSelect(game)}
-    onFocus={() => onSelect(game)}
-    aria-label={"Mostrar " + game.title}
-    aria-pressed={selected}
-  >
-    {source ? <img src={source} alt="" loading="lazy" decoding="async" fetchPriority="low" /> : <span aria-hidden="true" />}
-  </button>;
-}
-
-function GameCard({ game, onSelect, selected = false }) {
-  return <button className={`game-card ${selected ? "is-selected" : ""}`} type="button"
-    onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
+function GameCard({ game, onSelect }) {
+  return <button className="game-card" type="button"
+    onClick={() => onSelect(game)} aria-label={`Ver detalles de ${game.title}`}>
     <GameCover game={game} />
     <div className="game-card-body">
       <h4>{game.title}</h4>
@@ -201,14 +57,10 @@ function App() {
   const [games, setGames] = useState([]);
   const [gamesLoading, setGamesLoading] = useState(true);
   const [gamesError, setGamesError] = useState("");
-  const [activeGame, setActiveGame] = useState(null);
   const [detailsGame, setDetailsGame] = useState(null);
   const [activeNav, setActiveNav] = useState("nosotros");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
-  const [posterPalette, setPosterPalette] = useState(DEFAULT_POSTER_PALETTE);
-  const [showcaseVisible, setShowcaseVisible] = useState(false);
   const dialogRef = useRef(null);
-  const lastManualSelectionRef = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -243,7 +95,6 @@ function App() {
           };
         });
         setGames(loadedGames);
-        setActiveGame(loadedGames[0] || null);
       }
       setGamesLoading(false);
     }
@@ -251,8 +102,6 @@ function App() {
     loadGames();
     return () => { active = false; };
   }, []);
-
-  const recommendedGames = useMemo(() => games.slice(0, 10), [games]);
 
   const filteredGames = useMemo(() => {
     // Sin búsqueda ni filtros activos, mostrar toda la biblioteca desde la primera carga.
@@ -304,54 +153,11 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const section = document.getElementById("populares");
-    if (!section || !("IntersectionObserver" in window)) {
-      setShowcaseVisible(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        setShowcaseVisible(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "350px 0px" });
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!showcaseVisible || recommendedGames.length < 2) return undefined;
-    const rotation = window.setInterval(() => {
-      // Tras una selección manual, respeta cinco segundos antes de continuar desde ese juego.
-      if (Date.now() - lastManualSelectionRef.current < 5000) return;
-      setActiveGame((currentGame) => {
-        const currentIndex = recommendedGames.findIndex((game) => game.id === currentGame?.id);
-        return recommendedGames[(currentIndex + 1 + recommendedGames.length) % recommendedGames.length];
-      });
-    }, 5000);
-    return () => window.clearInterval(rotation);
-  }, [showcaseVisible, recommendedGames]);
-
-  useEffect(() => {
-    if (!showcaseVisible || !activeGame) return undefined;
-    let current = true;
-    setPosterPalette(DEFAULT_POSTER_PALETTE);
-
-    extractGamePalette(activeGame).then((palette) => {
-      if (current) setPosterPalette(palette);
-    }).catch(() => {
-      if (current) setPosterPalette(DEFAULT_POSTER_PALETTE);
-    });
-
-    return () => { current = false; };
-  }, [showcaseVisible, activeGame?.id, activeGame?.coverImage, activeGame?.backdrop]);
-
-  useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) setActiveNav(visible.target.id);
     }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.2, 0.5] });
-    ["nosotros", "populares", "catalogo"].forEach((id) => {
+    ["nosotros", "catalogo"].forEach((id) => {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     });
@@ -359,7 +165,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const targets = document.querySelectorAll(".intro, .game-showcase, .catalog-section");
+    const targets = document.querySelectorAll(".intro, .catalog-section");
     targets.forEach((target) => {
       if (target.classList.contains("catalog-section")) {
         target.classList.add("is-visible");
@@ -390,17 +196,6 @@ function App() {
     return () => document.body.classList.remove("catalog-mode");
   }, [activeNav]);
 
-  function selectGame(game, openDetails = false) {
-    if (openDetails) {
-      setDetailsGame(game);
-      return;
-    }
-    lastManualSelectionRef.current = Date.now();
-    setActiveGame(game);
-  }
-
-  const featuredImage = safeImage(activeGame?.backdrop || activeGame?.coverImage);
-
   return <>
     <div className="ambient ambient-one" aria-hidden="true" />
     <div className="ambient ambient-two" aria-hidden="true" />
@@ -411,7 +206,6 @@ function App() {
       </a>
       <nav className="responsive-nav" aria-label="Navegación móvil">
         <a href="#nosotros">Nosotros</a>
-        <a href="#populares">Recomendados</a>
         <a href="#catalogo">Catálogo</a>
       </nav>
     </header>
@@ -422,7 +216,6 @@ function App() {
       </a>
       <nav className="sidebar-nav">
         <a className={`sidebar-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros"><span className="sidebar-icon" aria-hidden="true">⌂</span><span>Nosotros</span></a>
-        <a className={`sidebar-link ${activeNav === "populares" ? "active" : ""}`} href="#populares"><span className="sidebar-icon" aria-hidden="true">★</span><span>Juegos recomendados</span></a>
         <a className={`sidebar-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo"><span className="sidebar-icon" aria-hidden="true">▦</span><span>Catálogo</span></a>
       </nav>
       {activeNav === "catalogo" && <div className={`sidebar-catalog-filters ${showMobileFilters ? "is-open" : ""}`} aria-label="Filtros del catálogo">
@@ -476,47 +269,6 @@ function App() {
 
       </div>
 
-      <section className="featured-section game-showcase" id="populares" aria-label="Juegos recomendados" style={{ "--poster-accent": posterPalette.accent, "--poster-secondary": posterPalette.secondary, "--poster-base": posterPalette.base, "--poster-ink": posterPalette.ink }}>
-        <div
-          className={`game-poster ${activeGame?.titleStyle === "serif" ? "title-serif" : ""}`}
-          key={activeGame?.id || "empty-game-poster"}
-        >
-          <div className="game-poster-background" aria-hidden="true">
-            {featuredImage && <img src={featuredImage} alt="" loading="eager" decoding="async" fetchPriority="high" />}
-          </div>
-          <div className="game-poster-wash" aria-hidden="true" />
-          <div className="game-poster-halo" aria-hidden="true" />
-          <div className="game-poster-art">
-            {safeImage(activeGame?.coverImage || activeGame?.backdrop)
-              ? <img src={activeGame.coverImage || activeGame.backdrop} alt={activeGame?.title || ""} loading="eager" decoding="async" fetchPriority="high" />
-              : <span className="game-poster-art-placeholder" aria-hidden="true" />}
-          </div>
-          {activeGame && <div className="game-poster-content">
-            <span className="game-poster-kicker">{activeGame.tag || activeGame.genre || "GAMESTATION SELECT"}</span>
-            <span className="game-poster-watermark" aria-hidden="true">{activeGame.displayTitle || activeGame.title}</span>
-            <h2>{activeGame.displayTitle || activeGame.title}</h2>
-            {activeGame.description && <p>{activeGame.description}</p>}
-            <div className="game-poster-facts">
-              {[platformLabel(activeGame.platform), activeGame.genre].filter(Boolean).map((fact) => <span key={fact}>{fact}</span>)}
-            </div>
-            <button className="game-poster-button" type="button" onClick={() => setDetailsGame(activeGame)}>
-              Ver juego <span aria-hidden="true">↗</span>
-            </button>
-          </div>}
-          {activeGame && <span className="game-poster-index">{String(recommendedGames.findIndex((game) => game.id === activeGame.id) + 1).padStart(2, "0")} / {String(recommendedGames.length).padStart(2, "0")}</span>}
-        </div>
-        {recommendedGames.length > 0 && <div className="game-poster-selector">
-          <div className="game-poster-thumbnails" aria-label="Seleccionar juego recomendado">
-            {recommendedGames.map((game) => <GamePosterThumbnail
-              key={game.id}
-              game={game}
-              selected={activeGame?.id === game.id}
-              onSelect={selectGame}
-            />)}
-          </div>
-        </div>}
-      </section>
-
       <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title">
         <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{games.length}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
         <div className="mobile-catalog-filters" aria-label="Filtros del catálogo">
@@ -536,7 +288,7 @@ function App() {
           : filteredGames.length === 0
             ? <div className="grid"><div className="empty"><strong>No encontramos videojuegos</strong><p>Prueba con otra búsqueda o cambia los filtros seleccionados.</p></div></div>
             : <>
-              <div className="grid">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={(item) => selectGame(item, true)} selected={activeGame?.id === game.id} />)}</div>
+              <div className="grid">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={setDetailsGame} />)}</div>
               {totalPages > 1 && <nav className="catalog-pagination" aria-label="Paginación del catálogo">
                 <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1}>← <span>Anterior</span></button>
                 <div className="page-numbers">{Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => <button type="button" key={page} className={currentPage === page ? "current" : ""} onClick={() => setCurrentPage(page)} aria-current={currentPage === page ? "page" : undefined}>{page}</button>)}</div>
