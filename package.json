@@ -10,7 +10,8 @@
     "upload:snes-covers": "node scripts/upload-snes-covers.mjs",
     "upload:gamecube-covers": "node scripts/upload-gamecube-covers.mjs",
     "optimize:covers": "node scripts/optimize-covers.mjs",
-    "upload:wiiu-covers": "node scripts/upload-wiiu-covers.mjs"
+    "upload:wiiu-covers": "node scripts/upload-wiiu-covers.mjs",
+    "upload:wiiu-backdrops": "node scripts/upload-wiiu-backdrops.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
