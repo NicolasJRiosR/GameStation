@@ -3709,30 +3709,30 @@ body.catalog-mode .ambient { opacity: .025; }
   }
 }
 
-/* PORTADAS DE JUEGOS: proporción vertical y sin recortes ni deformaciones. */
+/* PORTADAS VERTICALES: llenan el marco como carátulas de videojuegos.
+   Se recortan los laterales de las imágenes cuadradas/horizontales,
+   manteniendo la proporción y evitando deformaciones. */
 .catalog-section .game-cover {
   aspect-ratio: 2 / 3 !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at 50% 35%, #242638 0%, #11131d 68%),
-    #0c0e16 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: #0c0e16 !important;
 }
 
 .catalog-section .game-cover img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain !important;
-  object-position: center !important;
-  padding: 0;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 42% !important;
+  padding: 0 !important;
   transform: none !important;
 }
 
 .catalog-section .game-card:hover .game-cover img {
-  transform: scale(1.025) !important;
+  transform: none !important;
 }
 
 .catalog-section .game-cover::after {
