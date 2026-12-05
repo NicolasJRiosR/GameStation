@@ -155,8 +155,7 @@ function Brand({ large = false }) {
 
 const GameCover = memo(function GameCover({ game, className = "" }) {
   const [failed, setFailed] = useState(false);
-  const isWiiU = String(game.platform || "").toLowerCase().includes("wii u");
-  const source = safeImage(isWiiU ? (game.backdrop || game.coverImage) : game.coverImage);
+  const source = safeImage(game.coverImage || game.backdrop);
   return <div className={className || "game-cover"}>
     {source && !failed
       ? <img src={source} alt={game.title} loading="lazy" decoding="async" fetchPriority="low" onError={() => setFailed(true)} />
@@ -181,7 +180,10 @@ const GamePosterThumbnail = memo(function GamePosterThumbnail({ game, selected, 
 });
 
 const GameCard = memo(function GameCard({ game, onSelect, selected = false }) {
-  return <button className={`game-card ${selected ? "is-selected" : ""}`} type="button"
+  const platformNames = (game.platforms || []).map((platform) => platform.name);
+  const isRetroVertical = platformNames.some((name) => ["Nintendo 64", "Nintendo GameCube", "Super Nintendo"].includes(name));
+  const isWiiU = platformNames.some((name) => name.toLowerCase().includes("wii u"));
+  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : "game-card-horizontal"} ${isWiiU ? "game-card-wiiu" : ""} ${selected ? "is-selected" : ""}`} type="button"
     onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
     <GameCover game={game} />
     <div className="game-card-body">
@@ -274,7 +276,9 @@ function App() {
         });
 
     if (sort === "az") result = [...result].sort((a, b) => a.title.localeCompare(b.title, "es"));
-    return result;
+    const retroPlatforms = new Set(["Nintendo 64", "Nintendo GameCube", "Super Nintendo"]);
+    const isRetro = (game) => (game.platforms || []).some((platform) => retroPlatforms.has(platform.name));
+    return [...result.filter((game) => !isRetro(game)), ...result.filter(isRetro)];
   }, [games, activePlatform, activeGenre, query, sort]);
 
   useEffect(() => { setCurrentPage(1); }, [activePlatform, activeGenre, query, sort]);
