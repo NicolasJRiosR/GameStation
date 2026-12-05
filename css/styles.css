@@ -3792,217 +3792,7 @@ body.catalog-mode .ambient { opacity: .025; }
 }
 
  
-/* Wii U: portada horizontal a pantalla completa, con información legible encima. */
-.game-card-wiiu {
-  position: relative;
-  display: block;
-  width: 100%;
-  min-height: 190px;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  isolation: isolate;
-  border: 2px solid #42bce8;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #087db8 0%, #064c83 100%);
-  color: #fff;
-  text-align: left;
-  box-shadow: 0 5px 18px #087db822;
-}
-.game-card-wiiu:hover,
-.game-card-wiiu:focus-visible {
-  border-color: #8ce4ff;
-  box-shadow: 0 10px 28px #087db844, 0 0 0 2px #8ce4ff55;
-}
-.game-card-wiiu .game-cover {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  aspect-ratio: auto;
-  overflow: hidden;
-  background: #087db8;
-}
-.game-card-wiiu .game-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: .94;
-}
-.game-card-wiiu .game-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  display: block;
-  background: linear-gradient(90deg, #032d52e8 0%, #064c83a8 48%, #064c8320 100%),
-              linear-gradient(0deg, #032d52d9 0%, transparent 70%);
-  pointer-events: none;
-}
-.game-card-wiiu .game-cover .tag {
-  z-index: 2;
-}
-.game-card-wiiu .game-card-body {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  width: 100%;
-  min-width: 0;
-  padding: 16px;
-  color: #fff;
-  text-shadow: 0 1px 5px #001a33b3;
-}
-.game-card-wiiu .game-card-body h4 {
-  display: -webkit-box;
-  overflow: hidden;
-  margin: 0 0 5px;
-  color: #fff;
-  font-size: clamp(15px, 1.25vw, 19px);
-  font-weight: 800;
-  line-height: 1.15;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-.game-card-wiiu .game-card-body p {
-  overflow: hidden;
-  margin: 0 0 8px;
-  color: #e4f7ff;
-  font-size: 12px;
-  font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.game-card-wiiu .game-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  color: #e4f7ff;
-  font-size: 10px;
-  font-weight: 750;
-}
-.game-card-wiiu .game-card-meta .game-genre {
-  color: #a9edff;
-}
-@media (max-width: 650px) {
-  .game-card-wiiu {
-    min-height: 165px;
-    aspect-ratio: 16 / 9;
-  }
-  .game-card-wiiu .game-card-body { padding: 12px; }
-  .game-card-wiiu .game-card-body h4 { font-size: 15px; }
-  .game-card-wiiu .game-card-body p { font-size: 11px; }
-}
-
-
-/* Wii U: mostrar el escaneo completo de la carátula original en una tarjeta horizontal. */
-.game-card-wiiu {
-  position: relative !important;
-  display: block !important;
-  min-height: 190px !important;
-  aspect-ratio: 16 / 9 !important;
-  overflow: hidden !important;
-  background: #dff7ff !important;
-  color: #12354a !important;
-  border: 2px solid #42bce8 !important;
-}
-.game-card-wiiu .game-cover {
-  position: absolute !important;
-  inset: 0 auto 0 0 !important;
-  z-index: 0 !important;
-  width: 38% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  aspect-ratio: auto !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-  padding: 8px !important;
-  background: #dff7ff !important;
-}
-.game-card-wiiu .game-cover img {
-  position: relative !important;
-  inset: auto !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  opacity: 1 !important;
-  transform: none !important;
-}
-.game-card-wiiu .game-cover::after { display: none !important; }
-.game-card-wiiu .game-card-body {
-  position: absolute !important;
-  inset: 0 0 0 38% !important;
-  z-index: 1 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  width: 62% !important;
-  min-width: 0 !important;
-  padding: 14px !important;
-  background: linear-gradient(145deg, #dff7ff 0%, #b9eaff 100%) !important;
-  color: #12354a !important;
-  text-shadow: none !important;
-}
-.game-card-wiiu .game-card-body h4 { color: #12354a !important; }
-.game-card-wiiu .game-card-body p { color: #315e74 !important; }
-.game-card-wiiu .game-card-meta { color: #315e74 !important; }
-.game-card-wiiu .game-card-meta .game-genre { color: #176c94 !important; }
-@media (max-width: 650px) {
-  .game-card-wiiu { min-height: 165px !important; }
-  .game-card-wiiu .game-cover { width: 38% !important; padding: 6px !important; }
-  .game-card-wiiu .game-card-body { left: 38% !important; padding: 10px !important; }
-  .game-card-wiiu .game-card-body h4 { font-size: 14px !important; }
-  .game-card-wiiu .game-card-body p { font-size: 10px !important; }
-  .game-card-wiiu .game-card-meta { gap: 4px 6px !important; }
-}
-
-
-/* Wii U: la imagen horizontal ocupa toda la tarjeta, sin panel de texto lateral. */
-.game-card-wiiu {
-  position: relative !important;
-  display: block !important;
-  min-height: 190px !important;
-  aspect-ratio: 16 / 9 !important;
-  overflow: hidden !important;
-  padding: 0 !important;
-  background: #087dbb !important;
-  border: 2px solid #42bce8 !important;
-}
-.game-card-wiiu .game-cover {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  background: #087dbb !important;
-}
-.game-card-wiiu .game-cover img {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center !important;
-}
-.game-card-wiiu .game-cover::after { display: none !important; }
-.game-card-wiiu .game-card-body { display: none !important; }
-.game-card-wiiu .game-cover .tag { z-index: 2; }
-@media (max-width: 650px) {
-  .game-card-wiiu { min-height: 165px !important; aspect-ratio: 16 / 9 !important; }
-}
-
-
-/* Wii U: mismas dimensiones de tarjeta que el resto del catálogo,
-   con la información debajo de la carátula y una identidad azul. */
+/* Wii U: carátula vertical completa y datos debajo; aislado del resto del catálogo. */
 .game-card-wiiu {
   display: flex !important;
   flex-direction: column !important;
@@ -4029,16 +3819,16 @@ body.catalog-mode .ambient { opacity: .025; }
   width: 100% !important;
   min-height: 0 !important;
   height: auto !important;
-  aspect-ratio: 16 / 10 !important;
-  padding: 0 !important;
+  aspect-ratio: 3 / 4 !important;
+  padding: 8px !important;
   overflow: hidden !important;
   background: #b9e6fa !important;
 }
 .game-card-wiiu .game-cover img {
   position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+  inset: 8px !important;
+  width: calc(100% - 16px) !important;
+  height: calc(100% - 16px) !important;
   object-fit: contain !important;
   object-position: center !important;
   padding: 0 !important;
@@ -4101,7 +3891,6 @@ body.catalog-mode .ambient { opacity: .025; }
 }
 @media (max-width: 650px) {
   .game-card-wiiu { min-height: 0 !important; }
-  .game-card-wiiu .game-cover { aspect-ratio: 16 / 10 !important; }
+  .game-card-wiiu .game-cover { aspect-ratio: 3 / 4 !important; }
   .game-card-wiiu .game-card-body { padding: 10px !important; }
 }
-
