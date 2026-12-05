@@ -243,7 +243,7 @@ function App() {
           };
         });
         setGames(loadedGames);
-        setActiveGame(loadedGames[0] || null);
+        setActiveGame(loadedGames.find((game) => game.is_recommended) || null);
       }
       setGamesLoading(false);
     }
@@ -252,7 +252,7 @@ function App() {
     return () => { active = false; };
   }, []);
 
-  const recommendedGames = useMemo(() => games.slice(0, 10), [games]);
+  const recommendedGames = useMemo(() => games.filter((game) => game.is_recommended), [games]);
 
   const filteredGames = useMemo(() => {
     // Sin búsqueda ni filtros activos, mostrar toda la biblioteca desde la primera carga.
@@ -491,7 +491,7 @@ function App() {
               ? <img src={activeGame.coverImage || activeGame.backdrop} alt={activeGame?.title || ""} loading="eager" decoding="async" fetchPriority="high" />
               : <span className="game-poster-art-placeholder" aria-hidden="true" />}
           </div>
-          {activeGame && <div className="game-poster-content">
+          {activeGame ? <div className="game-poster-content">
             <span className="game-poster-kicker">{activeGame.tag || activeGame.genre || "GAMESTATION SELECT"}</span>
             <span className="game-poster-watermark" aria-hidden="true">{activeGame.displayTitle || activeGame.title}</span>
             <h2>{activeGame.displayTitle || activeGame.title}</h2>
@@ -502,6 +502,10 @@ function App() {
             <button className="game-poster-button" type="button" onClick={() => setDetailsGame(activeGame)}>
               Ver juego <span aria-hidden="true">↗</span>
             </button>
+          </div> : <div className="game-poster-content">
+            <span className="game-poster-kicker">GAMESTATION SELECT</span>
+            <h2>Próximamente, tus destacados</h2>
+            <p>Estamos preparando una selección especial. Los juegos aparecerán aquí cuando los marques manualmente como recomendados.</p>
           </div>}
           {activeGame && <span className="game-poster-index">{String(recommendedGames.findIndex((game) => game.id === activeGame.id) + 1).padStart(2, "0")} / {String(recommendedGames.length).padStart(2, "0")}</span>}
         </div>
