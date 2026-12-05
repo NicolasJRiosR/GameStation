@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase.js";
 
-const PLATFORMS = ["Todas", "PlayStation 3", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch", "Multiplataforma"];
+const ALL_PLATFORMS_LABEL = "Todas";
 const GENRES = ["Todas", "Acción", "Aventura", "Deportes", "RPG", "Familia", "Carreras", "Disparos", "Lucha", "Estrategia"];
 const SOCIALS = [
   ["Instagram", "instagram", "https://www.instagram.com/"],
@@ -146,12 +146,7 @@ async function extractGamePalette(game) {
 }
 
 function platformLabel(platform) {
-  if (platform === "PlayStation 3") return "PS3";
-  if (platform === "Multiplataforma") return "MULTI";
-  if (platform === "PlayStation 5") return "PS5";
-  if (platform === "Xbox Series X|S") return "XBOX";
-  if (platform === "Nintendo Switch") return "SWITCH";
-  return platform || "MULTIPLATAFORMA";
+  return platform || "SIN CONSOLA ASIGNADA";
 }
 
 function Brand({ large = false }) {
@@ -197,7 +192,8 @@ function GameCard({ game, onSelect, selected = false }) {
 }
 
 function App() {
-  const [activePlatform, setActivePlatform] = useState("Todas");
+  const [activePlatform, setActivePlatform] = useState(ALL_PLATFORMS_LABEL);
+  const [platforms, setPlatforms] = useState([]);
   const [activeGenre, setActiveGenre] = useState("Todas");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("featured");
@@ -218,22 +214,34 @@ function App() {
     let active = true;
 
     async function loadGames() {
-      const { data, error } = await supabase
-        .from("games")
-        .select("*")
-        .order("title", { ascending: true });
+      const [gamesResult, platformsResult] = await Promise.all([
+        supabase
+          .from("games")
+          .select("*, game_platforms(platforms(id, name, slug))")
+          .order("title", { ascending: true }),
+        supabase.from("platforms").select("id, name, slug").order("name", { ascending: true }),
+      ]);
 
       if (!active) return;
-      if (error) {
-        setGamesError(error.message);
+      if (gamesResult.error || platformsResult.error) {
+        setGamesError(gamesResult.error?.message || platformsResult.error?.message || "No se pudieron cargar los datos.");
       } else {
-        const loadedGames = (data || []).map((game) => ({
-          ...game,
-          displayTitle: game.display_title || game.title,
-          coverImage: game.cover_image || "",
-          backdrop: game.backdrop || game.cover_image || "",
-          gallery: game.gallery || [],
-        }));
+        const data = gamesResult.data;
+        setPlatforms(platformsResult.data || []);
+        const loadedGames = (data || []).map((game) => {
+          const assignedPlatforms = (game.game_platforms || [])
+            .map((relation) => relation.platforms)
+            .filter(Boolean);
+          return {
+            ...game,
+            platforms: assignedPlatforms,
+            platform: assignedPlatforms.map((platform) => platform.name).join(", "),
+            displayTitle: game.display_title || game.title,
+            coverImage: game.cover_image || "",
+            backdrop: game.backdrop || game.cover_image || "",
+            gallery: game.gallery || [],
+          };
+        });
         setGames(loadedGames);
         setActiveGame(loadedGames[0] || null);
       }
@@ -256,7 +264,7 @@ function App() {
     let result = noPlatformFilter && noGenreFilter && noSearch
       ? [...games]
       : games.filter((game) => {
-          const platformMatch = noPlatformFilter || game.platform === activePlatform;
+          const platformMatch = noPlatformFilter || (game.platforms || []).some((platform) => platform.name === activePlatform);
           const genreMatch = noGenreFilter || game.genre === activeGenre;
           const searchable = [game.title, game.studio, game.genre, game.platform, game.description]
             .filter(Boolean).join(" ").toLocaleLowerCase("es");
@@ -420,7 +428,7 @@ function App() {
       {activeNav === "catalogo" && <div className={`sidebar-catalog-filters ${showMobileFilters ? "is-open" : ""}`} aria-label="Filtros del catálogo">
         <div className="sidebar-filter-heading"><span>EXPLORAR</span><strong>Filtros</strong></div>
         <label className="sidebar-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
-        <label className="sidebar-filter-label">PLATAFORMA<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{PLATFORMS.map((platform) => <option key={platform} value={platform}>{platform}</option>)}</select></label>
+        <label className="sidebar-filter-label">PLATAFORMA<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{[{ name: ALL_PLATFORMS_LABEL, slug: "todas" }, ...platforms].map((platform) => <option key={platform.slug} value={platform.name}>{platform.name}</option>)}</select></label>
         <label className="sidebar-filter-label">GÉNERO<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
         <label className="sidebar-filter-label">ORDENAR<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
         <button className="sidebar-clear-filters" type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
@@ -513,7 +521,7 @@ function App() {
         <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{games.length}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
         <div className="mobile-catalog-filters" aria-label="Filtros del catálogo">
           <label className="mobile-catalog-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
-          <label>Plataforma<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{PLATFORMS.map((platform) => <option key={platform} value={platform}>{platform}</option>)}</select></label>
+          <label>Plataforma<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{[{ name: ALL_PLATFORMS_LABEL, slug: "todas" }, ...platforms].map((platform) => <option key={platform.slug} value={platform.name}>{platform.name}</option>)}</select></label>
           <label>Género<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
           <label>Ordenar<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
           <button type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
