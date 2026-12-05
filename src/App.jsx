@@ -156,7 +156,7 @@ function Brand({ large = false }) {
 const GameCover = memo(function GameCover({ game, className = "" }) {
   const [failed, setFailed] = useState(false);
   const isWiiU = (game.platforms || []).some((platform) => platform.name.toLowerCase().includes("wii u"));
-  const source = safeImage(game.coverImage || game.backdrop);
+  const source = safeImage(isWiiU ? (game.backdrop || game.coverImage) : (game.coverImage || game.backdrop));
   return <div className={className || "game-cover"}>
     {source && !failed
       ? <img src={source} alt={game.title} loading="lazy" decoding="async" fetchPriority="low" onError={() => setFailed(true)} />
