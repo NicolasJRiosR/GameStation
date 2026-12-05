@@ -4104,3 +4104,96 @@ body.catalog-mode .ambient { opacity: .025; }
   .game-card-wiiu .game-cover { aspect-ratio: 16 / 10 !important; }
   .game-card-wiiu .game-card-body { padding: 10px !important; }
 }
+
+/* Catálogo: vista compacta para que la paginación quede visible sin bajar. */
+@media (min-width: 769px) {
+  .catalog-section {
+    padding-top: 24px !important;
+    padding-bottom: 18px !important;
+  }
+  .catalog-section .catalog-heading {
+    margin-bottom: 12px !important;
+  }
+  .catalog-section .catalog-heading h2 {
+    font-size: clamp(25px, 2.4vw, 32px) !important;
+  }
+  .catalog-section .section-description {
+    margin-top: 5px !important;
+    font-size: 11px !important;
+  }
+  .catalog-section .catalog-total strong {
+    font-size: 30px !important;
+  }
+  .catalog-section .catalog-status {
+    margin: 10px 0 9px !important;
+  }
+  .catalog-section .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  .catalog-section .game-card-horizontal {
+    min-height: 112px !important;
+  }
+  .catalog-section .game-card-horizontal .game-cover {
+    flex-basis: 88px !important;
+    width: 88px !important;
+    min-height: 112px !important;
+  }
+  .catalog-section .game-card-horizontal .game-card-body {
+    padding: 8px !important;
+  }
+  .catalog-section .game-card-horizontal .game-card-meta {
+    gap: 5px !important;
+    padding-top: 5px !important;
+  }
+  .catalog-section .game-card-vertical {
+    flex-direction: row !important;
+    align-items: stretch !important;
+    min-height: 112px !important;
+    text-align: left !important;
+  }
+  .catalog-section .game-card-vertical .game-cover {
+    flex: 0 0 88px !important;
+    width: 88px !important;
+    height: auto !important;
+    min-height: 112px !important;
+    aspect-ratio: auto !important;
+  }
+  .catalog-section .game-card-vertical .game-card-body {
+    min-width: 0 !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 8px !important;
+  }
+  .catalog-section .game-card-vertical .game-card-meta {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin-top: auto !important;
+    padding-top: 5px !important;
+  }
+  .catalog-section .game-card-wiiu {
+    flex-direction: row !important;
+    min-height: 112px !important;
+    aspect-ratio: auto !important;
+  }
+  .catalog-section .game-card-wiiu .game-cover {
+    flex: 0 0 88px !important;
+    width: 88px !important;
+    height: auto !important;
+    min-height: 112px !important;
+    aspect-ratio: auto !important;
+  }
+  .catalog-section .game-card-wiiu .game-card-body {
+    flex: 1 !important;
+    padding: 8px !important;
+  }
+  .catalog-section .catalog-pagination {
+    margin: 10px 0 0 !important;
+  }
+  .catalog-section .catalog-page-caption {
+    margin-top: 4px !important;
+  }
+}
+
