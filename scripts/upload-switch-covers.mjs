@@ -38,7 +38,7 @@ const games = [
   { id: "lego-marvel-super-heroes-2-switch", title: "LEGO Marvel Super Heroes 2", studio: "TT Games", genre: "Acción", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "AEANB" },
   { id: "arms", title: "ARMS", studio: "Nintendo", genre: "Lucha", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", gameTdb: "AABEA", alternateCodes: ["AABQA"] },
   { id: "plants-vs-zombies-battle-for-neighborville-complete-edition", title: "Plants vs. Zombies: Battle for Neighborville Complete Edition", studio: "PopCap Games", genre: "Disparos", platform: "Nintendo Switch", platformId: 5, folder: "nintendo-switch", sourceUrl: "https://images.kabum.com.br/produtos/fotos/sync_mirakl/246102/Plants-Vs-Zombies-Battle-For-Neighborville-Nintendo-Switch_1638369807_gg.jpg" },
-  { id: "hyrule-warriors-age-of-imprisonment", title: "Hyrule Warriors: Age of Imprisonment", studio: "Koei Tecmo Games / AAA Studio", genre: "Acción", platform: "Nintendo Switch 2", platformId: 6, folder: "nintendo-switch-2", sourceUrl: "https://snpi.dell.com/snp/images/products/large/en-us~AD597343/AD597343.jpg" }
+  { id: "hyrule-warriors-age-of-imprisonment", title: "Hyrule Warriors: Age of Imprisonment", studio: "Koei Tecmo Games / AAA Studio", genre: "Acción", platform: "Nintendo Switch 2", platformId: 6, folder: "nintendo-switch-2", sourceUrl: "https://zeldawiki.wiki/wiki/Special:Redirect/file/AoI_NA_Box_Art.png" }
 ];
 
 const maxBytes = 15 * 1024 * 1024;
@@ -49,12 +49,12 @@ async function fetchImage(url) {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const bytes = Buffer.from(await response.arrayBuffer());
   if (!bytes.length || bytes.length > maxBytes) throw new Error("Tamaño de imagen no válido");
-  const metadata = await sharp(bytes, { failOn: "none" }).metadata();
+  const preparedImage = sharp(bytes, { failOn: "none" }).rotate().trim({ background: "#ffffff", threshold: 10 });
+  const metadata = await preparedImage.metadata();
   if (!metadata.width || !metadata.height || metadata.height <= metadata.width) {
     throw new Error(`La imagen no es vertical (${metadata.width}x${metadata.height})`);
   }
-  const output = await sharp(bytes, { failOn: "none" })
-    .rotate()
+  const output = await preparedImage
     .resize({ width: 600, height: 900, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 86, effort: 5, smartSubsample: true })
     .toBuffer();
