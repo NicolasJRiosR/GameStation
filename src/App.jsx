@@ -279,9 +279,17 @@ function App() {
         });
 
     if (sort === "az") result = [...result].sort((a, b) => a.title.localeCompare(b.title, "es"));
-    const retroPlatforms = new Set(["Nintendo 64", "Nintendo GameCube", "Super Nintendo"]);
-    const isRetro = (game) => (game.platforms || []).some((platform) => retroPlatforms.has(platform.name));
-    return [...result.filter((game) => !isRetro(game)), ...result.filter(isRetro)];
+
+    // Prioridad visual del catálogo: Switch, Wii U, otras consolas y retro.
+    // La clasificación usa las plataformas asignadas, nunca el título del juego.
+    const platformPriority = (game) => {
+      const names = (game.platforms || []).map((platform) => platform.name);
+      if (names.some((name) => name === "Nintendo Switch" || name === "Nintendo Switch 2")) return 0;
+      if (names.some((name) => name.toLowerCase().includes("wii u"))) return 1;
+      if (names.some((name) => ["Nintendo 64", "Nintendo GameCube", "Super Nintendo"].includes(name))) return 3;
+      return 2;
+    };
+    return [...result].sort((a, b) => platformPriority(a) - platformPriority(b));
   }, [games, activePlatform, activeGenre, query, sort]);
 
   useEffect(() => { setCurrentPage(1); }, [activePlatform, activeGenre, query, sort]);
