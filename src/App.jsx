@@ -284,7 +284,7 @@ function App() {
 
   useEffect(() => { setCurrentPage(1); }, [activePlatform, activeGenre, query, sort]);
 
-  const pageSize = 12;
+  const pageSize = 18;
   const totalPages = Math.max(1, Math.ceil(filteredGames.length / pageSize));
   const paginatedGames = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
