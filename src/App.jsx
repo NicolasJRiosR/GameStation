@@ -185,8 +185,9 @@ const GameCard = memo(function GameCard({ game, onSelect, selected = false }) {
   const isRetroVertical = platformNames.some((name) => ["Nintendo 64", "Nintendo GameCube", "Super Nintendo"].includes(name));
   const isWiiU = platformNames.some((name) => name.toLowerCase().includes("wii u"));
   const isSwitch = platformNames.some((name) => name === "Nintendo Switch" || name === "Nintendo Switch 2");
+  const isXbox360 = platformNames.some((name) => name === "Xbox 360");
   const isDonkeyKongCountrySNES = game.title === "Donkey Kong Country" && platformNames.includes("Super Nintendo");
-  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : "game-card-horizontal"} ${isDonkeyKongCountrySNES ? "game-card-dkc-snes" : ""} ${isWiiU ? "game-card-wiiu" : ""} ${isSwitch ? "game-card-switch" : ""} ${selected ? "is-selected" : ""}`} type="button"
+  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : "game-card-horizontal"} ${isDonkeyKongCountrySNES ? "game-card-dkc-snes" : ""} ${isWiiU ? "game-card-wiiu" : ""} ${isSwitch ? "game-card-switch" : ""} ${isXbox360 ? "game-card-xbox360" : ""} ${selected ? "is-selected" : ""}`} type="button"
     onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
     <GameCover game={game} />
     <div className="game-card-body">
