@@ -41,7 +41,7 @@ const games = [
   { id: "grand-theft-auto-v-xbox-one", title: "Grand Theft Auto V", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://levelup-spill.no/cdn/shop/files/20250511_001828-Photoroom.png?v=1749137125" },
   { id: "skate-3-xbox-one", title: "Skate 3", studio: "EA Black Box", genre: "Deportes / Skate", coverUrl: "https://i5.walmartimages.ca/images/Enlarge/__8/408/8408.jpg?odnBg=FFFFFF&odnHeight=612&odnWidth=612" },
   { id: "assassins-creed-iv-black-flag-xbox-one", title: "Assassin's Creed IV: Black Flag", studio: "Ubisoft Montreal", genre: "Acción / Aventura", coverUrl: "https://image.ceneostatic.pl/data/products/24733426/i-assassins-creed-iv-black-flag-gra-xbox-one.jpg" },
-  { id: "rayman-legends-xbox-one", title: "Rayman Legends", studio: "Ubisoft Montpellier", genre: "Plataformas", coverUrl: "https://www.trueachievements.com/customimages/024902.jpg" },
+  { id: "rayman-legends-xbox-one", title: "Rayman Legends", studio: "Ubisoft Montpellier", genre: "Plataformas", coverUrl: "https://cdn.mobygames.com/covers/10494688-rayman-legends-xbox-one-front-cover.jpg" },
   { id: "forza-horizon-5-xbox-one", title: "Forza Horizon 5", studio: "Playground Games", genre: "Carreras", coverUrl: "https://i5.walmartimages.com/seo/Forza-Horizon-5-Xbox-One_116bd629-083d-46f8-af09-6d67aceeb09d.7c59d1309cef6d0d29008b31d4be34f8.jpeg" }
 ];
 
