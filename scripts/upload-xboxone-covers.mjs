@@ -100,8 +100,8 @@ async function getPendingGames() {
       if (row.title !== game.title || row.platform !== platform.name || !row.cover_image || !linked.has(game.id)) {
         throw new Error("El registro " + game.id + " existe, pero está incompleto o no coincide con Xbox One. No se modificó nada.");
       }
-      if (refreshExisting) pending.push(game);
-      else console.log("Ya existe, se omite: " + game.title);
+      if (refreshExisting && game.id !== "ea-sports-fc-25-xbox-one") pending.push(game);
+      else console.log("Ya existe, se omite: " + game.title + (game.id === "ea-sports-fc-25-xbox-one" ? " (carátula conservada)" : ""));
     } else {
       pending.push(game);
     }
