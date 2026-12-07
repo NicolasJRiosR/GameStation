@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 
@@ -27,80 +28,48 @@ const supabase = createClient(supabaseUrl, secretKey, {
 
 const bucket = "game-images";
 const platform = { id: 7, name: "Xbox 360", folder: "xbox-360" };
-const indexUrl = "https://raw.githubusercontent.com/xenia-manager/x360db/main/games.json";
+const sourceFolder = join("covers", platform.folder);
 const maxBytes = 15 * 1024 * 1024;
-const headers = { "User-Agent": "GameStation-cover-uploader/1.0" };
+const supportedExtensions = [".webp", ".png", ".jpg", ".jpeg"];
 
 const games = [
-  { id: "assassins-creed-xbox-360", title: "Assassin's Creed", aliases: ["Assassin's Creed"], studio: "Ubisoft Montreal", genre: "Acción / Aventura" },
-  { id: "assassins-creed-ii-xbox-360", title: "Assassin's Creed II", aliases: ["Assassin's Creed II"], studio: "Ubisoft Montreal", genre: "Acción / Aventura" },
-  { id: "blur-xbox-360", title: "Blur", aliases: ["Blur"], studio: "Bizarre Creations", genre: "Carreras" },
-  { id: "call-of-duty-black-ops-xbox-360", title: "Call of Duty: Black Ops", aliases: ["Call of Duty: Black Ops"], studio: "Treyarch", genre: "Acción / Shooter" },
-  { id: "call-of-duty-black-ops-ii-xbox-360", title: "Call of Duty: Black Ops II", aliases: ["Call of Duty: Black Ops II", "Call of Duty: Black Ops 2"], studio: "Treyarch", genre: "Acción / Shooter" },
-  { id: "crash-mind-over-mutant-xbox-360", title: "Crash: Mind over Mutant", aliases: ["Crash: Mind over Mutant", "Crash Bandicoot: Mind over Mutant"], studio: "Radical Entertainment", genre: "Plataformas / Acción" },
-  { id: "crash-of-the-titans-xbox-360", title: "Crash of the Titans", aliases: ["Crash of the Titans"], studio: "Radical Entertainment", genre: "Plataformas / Acción" },
-  { id: "dragon-ball-z-budokai-hd-collection-xbox-360", title: "Dragon Ball Z: Budokai HD Collection", aliases: ["Dragon Ball Z: Budokai HD Collection", "Dragon Ball Z Budokai HD Collection"], studio: "Dimps", genre: "Lucha" },
-  { id: "crysis-3-xbox-360", title: "Crysis 3", aliases: ["Crysis 3"], studio: "Crytek", genre: "Acción / Shooter" },
-  { id: "dantes-inferno-xbox-360", title: "Dante's Inferno", aliases: ["Dante's Inferno", "Dantes Inferno"], studio: "Visceral Games", genre: "Acción" },
-  { id: "darksiders-ii-xbox-360", title: "Darksiders II", aliases: ["Darksiders II", "Darksiders 2"], studio: "Vigil Games", genre: "Acción / Aventura" },
-  { id: "dark-souls-ii-xbox-360", title: "Dark Souls II", aliases: ["Dark Souls II", "Dark Souls 2"], studio: "FromSoftware", genre: "RPG / Acción" }
+  { id: "assassins-creed-xbox-360", title: "Assassin's Creed", studio: "Ubisoft Montreal", genre: "Acción / Aventura" },
+  { id: "assassins-creed-ii-xbox-360", title: "Assassin's Creed II", studio: "Ubisoft Montreal", genre: "Acción / Aventura" },
+  { id: "blur-xbox-360", title: "Blur", studio: "Bizarre Creations", genre: "Carreras" },
+  { id: "call-of-duty-black-ops-xbox-360", title: "Call of Duty: Black Ops", studio: "Treyarch", genre: "Acción / Shooter" },
+  { id: "call-of-duty-black-ops-ii-xbox-360", title: "Call of Duty: Black Ops II", studio: "Treyarch", genre: "Acción / Shooter" },
+  { id: "crash-mind-over-mutant-xbox-360", title: "Crash: Mind over Mutant", studio: "Radical Entertainment", genre: "Plataformas / Acción" },
+  { id: "crash-of-the-titans-xbox-360", title: "Crash of the Titans", studio: "Radical Entertainment", genre: "Plataformas / Acción" },
+  { id: "dragon-ball-z-budokai-hd-collection-xbox-360", title: "Dragon Ball Z: Budokai HD Collection", studio: "Dimps", genre: "Lucha" },
+  { id: "crysis-3-xbox-360", title: "Crysis 3", studio: "Crytek", genre: "Acción / Shooter" },
+  { id: "dantes-inferno-xbox-360", title: "Dante's Inferno", studio: "Visceral Games", genre: "Acción" },
+  { id: "darksiders-ii-xbox-360", title: "Darksiders II", studio: "Vigil Games", genre: "Acción / Aventura" },
+  { id: "dark-souls-ii-xbox-360", title: "Dark Souls II", studio: "FromSoftware", genre: "RPG / Acción" }
 ];
 
-function normalize(value) {
-  return String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim()
-    .replace(/\s+/g, " ");
+function findCover(game) {
+  for (const extension of supportedExtensions) {
+    const path = join(sourceFolder, `${game.id}${extension}`);
+    if (existsSync(path)) return path;
+  }
+  return null;
 }
 
-async function getXbox360Index() {
-  const response = await fetch(indexUrl, { headers });
-  if (!response.ok) throw new Error(`No se pudo consultar el catálogo de Xbox 360 (HTTP ${response.status}).`);
-  const index = await response.json();
-  if (!Array.isArray(index)) throw new Error("El índice de Xbox 360 tiene un formato inesperado.");
-  return index;
-}
-
-async function resolveSources() {
-  const index = await getXbox360Index();
-  const resolved = [];
-
-  for (const game of games) {
-    const wanted = new Set(game.aliases.map(normalize));
-    const matches = index.filter((entry) => wanted.has(normalize(entry.title)));
-    const match = matches.find((entry) => entry.boxart) || matches[0];
-
-    if (!match || !match.boxart) {
-      throw new Error(`No se encontró una carátula oficial en el índice para "${game.title}". No se ha subido ni registrado ningún juego. Revisa el título o la fuente antes de continuar.`);
-    }
-
-    resolved.push({
-      ...game,
-      sourceUrl: match.boxart.replace(/^http:/, "https:"),
-      sourceTitle: match.title,
-      developer: match.developer || game.studio,
-      sourceGenre: Array.isArray(match.genre) && match.genre.length ? match.genre.join(" / ") : game.genre
-    });
+async function prepareGame(game) {
+  const sourcePath = findCover(game);
+  if (!sourcePath) {
+    throw new Error(`Falta la carátula de "${game.title}". Archivo esperado: ${sourceFolder}/${game.id}.{webp|png|jpg|jpeg}. No se ha subido ni registrado ningún juego.`);
   }
 
-  return resolved;
-}
-
-async function prepareImage(game) {
-  const response = await fetch(game.sourceUrl, { headers });
-  if (!response.ok) throw new Error(`HTTP ${response.status} al descargar la carátula de ${game.title}`);
-
-  const bytes = Buffer.from(await response.arrayBuffer());
-  if (!bytes.length || bytes.length > maxBytes) throw new Error(`Tamaño de imagen no válido para ${game.title}`);
+  const bytes = readFileSync(sourcePath);
+  if (!bytes.length || bytes.length > maxBytes) {
+    throw new Error(`Tamaño de imagen no válido para ${game.title} (máximo 15 MB).`);
+  }
 
   const image = sharp(bytes, { failOn: "none" }).rotate();
   const metadata = await image.metadata();
   if (!metadata.width || !metadata.height || metadata.height <= metadata.width) {
-    throw new Error(`La carátula de ${game.title} no tiene formato vertical válido (${metadata.width || "?"}x${metadata.height || "?"}).`);
+    throw new Error(`La carátula de ${game.title} debe ser vertical. Detectado: ${metadata.width || "?"}x${metadata.height || "?"}.`);
   }
 
   const output = await image
@@ -141,15 +110,13 @@ const insertedIds = [];
 try {
   await assertNoDuplicates();
 
-  console.log("Buscando las 12 carátulas oficiales de Xbox 360...");
-  const resolved = await resolveSources();
-
+  console.log(`Preparando las ${games.length} carátulas locales de Xbox 360...`);
   const prepared = [];
-  for (const game of resolved) {
-    console.log(`Descargando y validando: ${game.title} — ${game.sourceTitle}`);
-    const item = await prepareImage(game);
+  for (const game of games) {
+    console.log(`Validando: ${game.title}`);
+    const item = await prepareGame(game);
     prepared.push(item);
-    console.log(`Carátula validada: ${item.width}x${item.height} → ${(item.output.length / 1024).toFixed(0)} KB`);
+    console.log(`OK ${item.width}x${item.height} → ${(item.output.length / 1024).toFixed(0)} KB WebP`);
   }
 
   // Primero subir todas las imágenes; no registrar juegos hasta que todas estén listas.
@@ -163,18 +130,16 @@ try {
     if (error) throw error;
 
     uploadedPaths.push(path);
-    item.storagePath = path;
-    const { data } = supabase.storage.from(bucket).getPublicUrl(path);
-    item.publicUrl = data.publicUrl;
+    item.publicUrl = supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
     console.log(`Storage OK: ${path}`);
   }
 
   const rows = prepared.map(({ game, publicUrl }) => ({
     id: game.id,
     title: game.title,
-    studio: game.developer,
+    studio: game.studio,
     platform: platform.name,
-    genre: game.sourceGenre,
+    genre: game.genre,
     cover_image: publicUrl,
     is_recommended: false
   }));
@@ -191,7 +156,7 @@ try {
     .from("games").select("id,title,cover_image").in("id", insertedIds);
   if (verifyError) throw verifyError;
   if (verified?.length !== games.length || verified.some((row) => !row.cover_image)) {
-    throw new Error("La verificación final no encontró los 12 juegos con carátula.");
+    throw new Error(`La verificación final no encontró los ${games.length} juegos con carátula.`);
   }
 
   console.log(`\nCarga completada: ${games.length} juegos registrados y ${games.length} carátulas WebP verificadas en Supabase.`);
