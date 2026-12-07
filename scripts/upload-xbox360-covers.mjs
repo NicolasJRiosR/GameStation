@@ -103,16 +103,54 @@ async function assertNoDuplicates() {
   const ids = games.map((game) => game.id);
   const titles = games.map((game) => game.title);
   const [{ data: byId, error: idError }, { data: byTitle, error: titleError }] = await Promise.all([
-    supabase.from("games").select("id,title").in("id", ids),
-    supabase.from("games").select("id,title").in("title", titles)
+    supabase.from("games").select("id,title,platform,cover_image").in("id", ids),
+    supabase.from("games").select("id,title,platform,cover_image").in("title", titles)
   ]);
   if (idError) throw idError;
   if (titleError) throw titleError;
 
-  const found = [...(byId || []), ...(byTitle || [])];
-  if (found.length) {
-    throw new Error("Ya existen juegos con estos identificadores o títulos. No se modificó nada: " +
-      found.map((game) => `${game.title} (${game.id})`).join(", "));
+  const existingById = new Map((byId || []).map((game) => [game.id, game]));
+  const pending = [];
+  const alreadyComplete = [];
+
+  for (const game of gamesToUpload) {
+    const sameId = existingById.get(game.id);
+    const sameTitle = (byTitle || []).filter((row) => row.title === game.title);
+
+    if (sameId) {
+      if (sameId.title !== game.title || sameId.platform !== platform.name) {
+        throw new Error(`El identificador ${game.id} ya existe con datos diferentes. No se modificó nada.`);
+      }
+      if (!sameId.cover_image) {
+        throw new Error(`El juego ${game.title} ya existe, pero no tiene carátula. No se modificó nada.`);
+      }
+      if (sameTitle.some((row) => row.id !== game.id)) {
+        throw new Error(`Hay otro registro con el título ${game.title}. No se modificó nada.`);
+      }
+      alreadyComplete.push(game);
+      continue;
+    }
+
+    if (sameTitle.length) {
+      throw new Error(`El título ${game.title} ya existe con otro identificador. No se modificó nada.`);
+    }
+    pending.push(game);
+  }
+
+  if (alreadyComplete.length) {
+    const existingIds = alreadyComplete.map((game) => game.id);
+    const { data: relations, error: relationError } = await supabase
+      .from("game_platforms").select("game_id,platform_id").in("game_id", existingIds);
+    if (relationError) throw relationError;
+
+    const linkedIds = new Set((relations || [])
+      .filter((relation) => relation.platform_id === platform.id)
+      .map((relation) => relation.game_id));
+    const missingRelations = existingIds.filter((id) => !linkedIds.has(id));
+    if (missingRelations.length) {
+      throw new Error("Hay juegos existentes sin relación Xbox 360: " + missingRelations.join(", ") + ". No se modificó nada.");
+    }
+    console.log(`Se omiten ${alreadyComplete.length} juegos que ya están completos en Supabase.`);
   }
 
   const { data: platformRow, error: platformError } = await supabase
@@ -121,17 +159,22 @@ async function assertNoDuplicates() {
   if (!platformRow || platformRow.name !== platform.name) {
     throw new Error("No coincide la plataforma Xbox 360 (ID 7); no se modificó nada.");
   }
+
+  if (!pending.length) {
+    console.log("No hay juegos nuevos pendientes de cargar.");
+  }
+  return pending;
 }
 
 const uploadedPaths = [];
 const insertedIds = [];
 
 try {
-  await assertNoDuplicates();
+  const gamesToUpload = await assertNoDuplicates();
 
-  console.log(`Descargando y validando las ${games.length} carátulas de Xbox 360...`);
+  console.log(`Descargando y validando las ${gamesToUpload.length} carátulas de Xbox 360...`);
   const prepared = [];
-  for (const game of games) {
+  for (const game of gamesToUpload) {
     console.log(`Descargando: ${game.title}`);
     const item = await fetchCover(game);
     prepared.push(item);
@@ -167,18 +210,18 @@ try {
   if (insertError) throw insertError;
   insertedIds.push(...rows.map((row) => row.id));
 
-  const relations = games.map((game) => ({ game_id: game.id, platform_id: platform.id }));
+  const relations = gamesToUpload.map((game) => ({ game_id: game.id, platform_id: platform.id }));
   const { error: relationError } = await supabase.from("game_platforms").insert(relations);
   if (relationError) throw relationError;
 
   const { data: verified, error: verifyError } = await supabase
     .from("games").select("id,title,cover_image").in("id", insertedIds);
   if (verifyError) throw verifyError;
-  if (verified?.length !== games.length || verified.some((row) => !row.cover_image)) {
-    throw new Error(`La verificación final no encontró los ${games.length} juegos con carátula.`);
+  if (verified?.length !== gamesToUpload.length || verified.some((row) => !row.cover_image)) {
+    throw new Error(`La verificación final no encontró los ${gamesToUpload.length} juegos con carátula.`);
   }
 
-  console.log(`\nCarga completada: ${games.length} juegos y ${games.length} carátulas verificadas en Supabase.`);
+  console.log(`\nCarga completada: ${gamesToUpload.length} juegos y ${gamesToUpload.length} carátulas verificadas en Supabase.`);
   for (const row of verified) console.log(`OK: ${row.title} — ${row.cover_image}`);
 } catch (error) {
   console.error("\nFalló la carga. Limpiando únicamente los registros y archivos creados por esta ejecución.");
