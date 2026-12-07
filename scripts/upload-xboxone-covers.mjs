@@ -111,6 +111,7 @@ async function getPendingGames() {
 
 const uploadedPaths = [];
 const insertedIds = [];
+const previousCoverUrls = new Map();
 try {
   const pending = await getPendingGames();
   if (!pending.length) {
@@ -125,6 +126,14 @@ try {
     const item = await downloadCover(game);
     prepared.push(item);
     console.log("Portada validada: " + item.width + "x" + item.height + " → " + (item.output.length / 1024).toFixed(0) + " KB WebP");
+  }
+
+  if (refreshExisting) {
+    const { data: previousRows, error: previousError } = await supabase.from("games")
+      .select("id,cover_image").in("id", pending.map((game) => game.id));
+    if (previousError) throw previousError;
+    for (const row of previousRows || []) previousCoverUrls.set(row.id, row.cover_image);
+    if (previousCoverUrls.size !== pending.length) throw new Error("No se pudieron respaldar todas las carátulas anteriores; no se actualizará nada.");
   }
 
   for (const item of prepared) {
@@ -156,8 +165,9 @@ try {
     if (linksError) throw linksError;
   }
 
+  const verificationIds = refreshExisting ? pending.map((game) => game.id) : insertedIds;
   const { data: verified, error: verifyError } = await supabase.from("games")
-    .select("id,title,cover_image").in("id", insertedIds);
+    .select("id,title,cover_image").in("id", verificationIds);
   if (verifyError) throw verifyError;
   if (verified?.length !== pending.length || verified.some((row) => !row.cover_image)) {
     throw new Error("La verificación final no encontró todos los juegos con carátula.");
@@ -165,7 +175,15 @@ try {
   console.log((refreshExisting ? "Actualización completada: " : "Carga completada: ") + pending.length + " juegos Xbox One con carátulas verificadas.");
   for (const row of verified) console.log("OK: " + row.title);
 } catch (error) {
-  console.error("Falló la carga. Se limpiarán solo los registros y archivos creados por esta ejecución.");
+  console.error(refreshExisting
+    ? "Falló la actualización. Se restaurarán las URLs anteriores y se limpiarán los archivos nuevos."
+    : "Falló la carga. Se limpiarán solo los registros y archivos creados por esta ejecución.");
+  if (refreshExisting && previousCoverUrls.size) {
+    for (const [id, cover_image] of previousCoverUrls) {
+      const { error: restoreError } = await supabase.from("games").update({ cover_image }).eq("id", id);
+      if (restoreError) console.error("No se pudo restaurar la carátula anterior de " + id + ": " + restoreError.message);
+    }
+  }
   if (insertedIds.length) {
     await supabase.from("game_platforms").delete().in("game_id", insertedIds);
     await supabase.from("games").delete().in("id", insertedIds);
