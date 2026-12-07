@@ -45,7 +45,25 @@ const games = [
   { id: "crysis-3-xbox-360", title: "Crysis 3", titleId: "4541098E", studio: "Crytek", genre: "Acción / Shooter" },
   { id: "dantes-inferno-xbox-360", title: "Dante's Inferno", titleId: "454108CF", studio: "Visceral Games", genre: "Acción" },
   { id: "darksiders-ii-xbox-360", title: "Darksiders II", titleId: "54510896", studio: "Vigil Games", genre: "Acción / Aventura" },
-  { id: "dark-souls-ii-xbox-360", title: "Dark Souls II", titleId: "465307E4", studio: "FromSoftware", genre: "RPG / Acción" }
+  { id: "dark-souls-ii-xbox-360", title: "Dark Souls II", titleId: "465307E4", studio: "FromSoftware", genre: "RPG / Acción" },
+  { id: "fifa-19-xbox-360", title: "FIFA 19: Legacy Edition", titleId: "454109F9", studio: "EA Vancouver", genre: "Deportes / Fútbol" },
+  { id: "fifa-street-xbox-360", title: "FIFA Street", titleId: "4541097B", studio: "EA Canada", genre: "Deportes / Fútbol" },
+  { id: "far-cry-4-xbox-360", title: "Far Cry 4", titleId: "555308CA", studio: "Ubisoft Montreal", genre: "Acción / Aventura" },
+  { id: "gears-of-war-xbox-360", title: "Gears of War", titleId: "4D5307D5", studio: "Epic Games", genre: "Acción / Shooter" },
+  { id: "gears-of-war-2-xbox-360", title: "Gears of War 2", titleId: "4D53082D", studio: "Epic Games", genre: "Acción / Shooter" },
+  { id: "gears-of-war-judgment-xbox-360", title: "Gears of War: Judgment", titleId: "4D530A26", studio: "Epic Games / People Can Fly", genre: "Acción / Shooter" },
+  { id: "grand-theft-auto-v-xbox-360", title: "Grand Theft Auto V", titleId: "545408A7", studio: "Rockstar North", genre: "Acción / Mundo abierto" },
+  { id: "halo-2-xbox-360", title: "Halo 2", titleId: "4D530064", studio: "Bungie", genre: "Acción / Shooter" },
+  { id: "halo-3-xbox-360", title: "Halo 3", titleId: "4D5307E6", studio: "Bungie", genre: "Acción / Shooter" },
+  { id: "halo-4-xbox-360", title: "Halo 4", titleId: "4D530919", studio: "343 Industries", genre: "Acción / Shooter" },
+  { id: "injustice-gods-among-us-xbox-360", title: "Injustice: Gods Among Us", titleId: "57520829", studio: "NetherRealm Studios", genre: "Lucha" },
+  { id: "mortal-kombat-komplete-edition-xbox-360", title: "Mortal Kombat: Komplete Edition", titleId: "575207FD", studio: "NetherRealm Studios", genre: "Lucha" },
+  { id: "rayman-origins-xbox-360", title: "Rayman Origins", titleId: "55530884", studio: "Ubisoft Montpellier", genre: "Plataformas" },
+  { id: "red-dead-redemption-xbox-360", title: "Red Dead Redemption", titleId: "5454082B", studio: "Rockstar San Diego", genre: "Acción / Mundo abierto" },
+  { id: "resident-evil-5-xbox-360", title: "Resident Evil 5", titleId: "434307D4", studio: "Capcom", genre: "Terror / Acción" },
+  { id: "resident-evil-revelations-xbox-360", title: "Resident Evil: Revelations", titleId: "43430833", studio: "Capcom", genre: "Terror / Acción" },
+  { id: "army-of-two-devils-cartel-xbox-360", title: "Army of Two: The Devil's Cartel", titleId: "454109AB", studio: "Visceral Games", genre: "Acción / Shooter" },
+  { id: "army-of-two-40th-day-xbox-360", title: "Army of Two: The 40th Day", titleId: "454108D8", studio: "EA Montreal", genre: "Acción / Shooter" }
 ];
 
 const headers = {
@@ -120,7 +138,7 @@ try {
     console.log(`Carátula validada: ${item.width}x${item.height} → ${(item.output.length / 1024).toFixed(0)} KB WebP`);
   }
 
-  // Se cargan las 12 imágenes antes de crear registros en la base de datos.
+  // Se cargan todas las imágenes antes de crear registros en la base de datos.
   for (const item of prepared) {
     const path = `${platform.folder}/${item.game.id}.webp`;
     const { error } = await supabase.storage.from(bucket).upload(path, item.output, {
