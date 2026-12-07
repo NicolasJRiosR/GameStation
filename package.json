@@ -15,7 +15,8 @@
     "upload:wiiu-selected-covers": "node scripts/upload-selected-wiiu-covers.mjs",
     "upload:switch-covers": "node scripts/upload-switch-covers.mjs",
     "upload:xbox360-covers": "node scripts/upload-xbox360-covers.mjs",
-    "upload:xboxone-covers": "node scripts/upload-xboxone-covers.mjs"
+    "upload:xboxone-covers": "node scripts/upload-xboxone-covers.mjs",
+    "refresh:xboxone-covers": "node scripts/upload-xboxone-covers.mjs --refresh-covers"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",
