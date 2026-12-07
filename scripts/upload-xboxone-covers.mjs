@@ -56,9 +56,16 @@ async function downloadCover(game) {
   if (!bytes.length || bytes.length > maxBytes) throw new Error("Tamaño de imagen no válido para " + game.title + ".");
   const metadata = await sharp(bytes, { failOn: "none" }).metadata();
   if (!metadata.width || !metadata.height) throw new Error("El archivo descargado no es una imagen válida para " + game.title + ".");
-  const output = await sharp(bytes, { failOn: "none" }).rotate()
+  // Algunas fuentes entregan un lienzo cuadrado con la carátula pequeña en el centro.
+  // Recorta únicamente márgenes blancos en imágenes casi cuadradas antes de normalizar.
+  let source = sharp(bytes, { failOn: "none" }).rotate();
+  const ratio = metadata.width / metadata.height;
+  if (ratio >= 0.88 && ratio <= 1.12) {
+    source = source.trim({ background: { r: 255, g: 255, b: 255 }, threshold: 32 });
+  }
+  const output = await source
     .resize({ width: 600, height: 900, fit: "contain", background: "#F2F4F2", withoutEnlargement: true })
-    .webp({ quality: 88, effort: 5, smartSubsample: true }).toBuffer();
+    .webp({ quality: 90, effort: 6, smartSubsample: true }).toBuffer();
   return { game, output, width: metadata.width, height: metadata.height };
 }
 
