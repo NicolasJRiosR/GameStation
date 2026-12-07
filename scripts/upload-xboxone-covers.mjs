@@ -32,7 +32,7 @@ const games = [
   { id: "halo-the-master-chief-collection-xbox-one", title: "Halo: The Master Chief Collection", studio: "343 Industries", genre: "Acción / Shooter", coverUrl: "https://i5.walmartimages.com/seo/Pre-Owned-Halo-The-Master-Chief-Collection-Xbox-One_13a73005-501d-4b4a-b76f-d320d034b87f.6a87db2168adb284e361c88ba37024ad.jpeg" },
   { id: "rocket-league-xbox-one", title: "Rocket League", studio: "Psyonix", genre: "Deportes / Carreras", coverUrl: "https://cdn.awsli.com.br/2500x2500/1417/1417526/produto/56321219/fef733b8f7.jpg" },
   { id: "call-of-duty-black-ops-7-xbox-one", title: "Call of Duty: Black Ops 7", studio: "Treyarch / Raven Software", genre: "Acción / Shooter", coverUrl: "https://sounds.mx/cdn/shop/files/196388607860.jpg?v=1763754616" },
-  { id: "ea-sports-fc-25-xbox-one", title: "EA SPORTS FC 25", studio: "EA Sports", genre: "Deportes / Fútbol", coverUrl: "https://www.bigw.com.au/medias/sys_master/images/images/hea/hcd/133244461973534.jpg" },
+  { id: "ea-sports-fc-25-xbox-one", title: "EA SPORTS FC 25", studio: "EA Sports", genre: "Deportes / Fútbol", coverUrl: "https://store-images.s-microsoft.com/image/apps.39617.13862251612333050.ec09080a-b13c-432f-96c1-4c1d38bfef9c.b0deca43-6ba3-4ec9-9013-4b1b0763011d?h=1200&q=90&w=800", coverReferer: "https://www.xbox.com/" },
   { id: "gang-beasts-xbox-one", title: "Gang Beasts", studio: "Boneloaf", genre: "Lucha / Fiesta", coverUrl: "https://videogamesplus.ca/cdn/shop/files/71sJfzmziUL._SL1425_1200x1385.jpg?v=1757956002" },
   { id: "gears-of-war-3-xbox-one", title: "Gears of War 3", studio: "Epic Games", genre: "Acción / Shooter", coverUrl: "https://i5.walmartimages.com/seo/Restored-Gears-of-War-3-Xbox-360-Refurbished_8fca61f5-b97c-44ae-b0ad-8bde87184f8f.4f755e37351de1eef80b3519eaaae918.jpeg?odnBg=FFFFFF&odnHeight=580&odnWidth=580" },
   { id: "gears-of-war-4-xbox-one", title: "Gears of War 4", studio: "The Coalition", genre: "Acción / Shooter", coverUrl: "https://media.gamestop.com/i/gamestop/10129006?fmt=auto&h=1200&w=800" },
@@ -49,7 +49,7 @@ const games = [
 async function downloadCover(game) {
   if (!game.coverUrl) throw new Error("No hay una fuente de carátula para " + game.title + ".");
   const response = await fetch(game.coverUrl, {
-    headers: { "User-Agent": "Mozilla/5.0 GameStation cover importer" },
+    headers: { "User-Agent": "Mozilla/5.0 GameStation cover importer", ...(game.coverReferer ? { "Referer": game.coverReferer } : {}) },
     signal: AbortSignal.timeout(30000)
   });
   if (!response.ok) throw new Error("No se pudo descargar la carátula de " + game.title + " (HTTP " + response.status + ").");
