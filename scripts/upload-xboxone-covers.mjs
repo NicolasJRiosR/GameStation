@@ -1,4 +1,5 @@
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, extname } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -28,7 +29,7 @@ const maxBytes = 20 * 1024 * 1024;
 
 // Lista exclusiva de Xbox One. Los títulos que existan en otra consola usan IDs independientes.
 const games = [
-  { id: "call-of-duty-modern-warfare-ii-xbox-one", title: "Call of Duty: Modern Warfare II", search: "Call of Duty Modern Warfare II 2022", studio: "Infinity Ward", genre: "Acción / Shooter" },
+  { id: "call-of-duty-modern-warfare-xbox-one", title: "Call of Duty: Modern Warfare", search: "Call of Duty Modern Warfare 2019", studio: "Infinity Ward", genre: "Acción / Shooter" },
   { id: "star-wars-squadrons-xbox-one", title: "Star Wars: Squadrons", studio: "Motive Studios", genre: "Acción / Simulación" },
   { id: "lego-the-incredibles-xbox-one", title: "LEGO The Incredibles", studio: "TT Games", genre: "Acción / Aventura" },
   { id: "halo-the-master-chief-collection-xbox-one", title: "Halo: The Master Chief Collection", studio: "343 Industries", genre: "Acción / Shooter" },
@@ -57,13 +58,29 @@ function imageFiles(dir) {
   }).sort((a, b) => b.size - a.size);
 }
 
+async function getFetchartCommand() {
+  if (process.platform !== "win32") return "fetchart";
+  const executable = join(tmpdir(), "gamestation-fetchart-v1.6.0.exe");
+  if (!existsSync(executable)) {
+    console.log("Preparando el buscador de carátulas (solo la primera vez)...");
+    const response = await fetch("https://github.com/SamuelArther/fetchart/releases/download/v1.6.0/fetchart-windows.exe");
+    if (!response.ok) throw new Error("No se pudo descargar fetchart desde GitHub (HTTP " + response.status + ").");
+    const bytes = Buffer.from(await response.arrayBuffer());
+    const checksum = createHash("sha256").update(bytes).digest("hex");
+    const expected = "ae5b1660ac687b5f1a78afea0d047739f03909a3ff1c34a8f580c9596f573a99";
+    if (checksum !== expected) throw new Error("La verificación de seguridad de fetchart falló. No se ejecutó el archivo.");
+    writeFileSync(executable, bytes);
+  }
+  return executable;
+}
+
 async function downloadCover(game) {
   const folder = mkdtempSync(join(tmpdir(), "gamestation-xboxone-"));
   try {
-    const command = process.platform === "win32" ? "fetchart.exe" : "fetchart";
+    const command = await getFetchartCommand();
     const args = [game.search || game.title, "xboxone", "-t", "box", "-y", "-o", folder];
     const result = spawnSync(command, args, { encoding: "utf8", windowsHide: true });
-    if (result.error) throw new Error("No se encontró fetchart. Instálalo una vez con: pipx install fetchart");
+    if (result.error) throw new Error("No se pudo iniciar fetchart: " + result.error.message);
     if (result.status !== 0) throw new Error("fetchart no pudo obtener la portada de " + game.title + ": " + (result.stderr || result.stdout || "").trim());
     const files = imageFiles(folder);
     if (!files.length) throw new Error("fetchart no devolvió imagen para " + game.title + ".");
