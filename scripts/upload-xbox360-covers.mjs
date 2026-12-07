@@ -113,7 +113,7 @@ async function assertNoDuplicates() {
   const pending = [];
   const alreadyComplete = [];
 
-  for (const game of gamesToUpload) {
+  for (const game of games) {
     const sameId = existingById.get(game.id);
     const sameTitle = (byTitle || []).filter((row) => row.title === game.title);
 
