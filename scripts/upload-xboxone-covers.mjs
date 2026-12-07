@@ -26,24 +26,24 @@ const refreshExisting = process.argv.includes("--refresh-covers");
 
 // Lista exclusiva de Xbox One. Los títulos que existan en otra consola usan IDs independientes.
 const games = [
-  { id: "call-of-duty-modern-warfare-xbox-one", title: "Call of Duty: Modern Warfare", search: "Call of Duty Modern Warfare 2019", studio: "Infinity Ward", genre: "Acción / Shooter", coverUrl: "https://1.bp.blogspot.com/-FWB2-zvA_PY/XbSz7ZdGxQI/AAAAAAADPRI/-bXETqRHDwkml3O2VvkDbPVsA80Ktvv3QCLcBGAsYHQ/s1600/call-of-duty-modern-warfare-2019-game-cover-xbox-one.jpg" },
+  { id: "call-of-duty-modern-warfare-xbox-one", title: "Call of Duty: Modern Warfare", search: "Call of Duty Modern Warfare 2019", studio: "Infinity Ward", genre: "Acción / Shooter", coverUrl: "https://pnpdistribution.com/i/COD-MW-2019-X1-N.jpg" },
   { id: "star-wars-squadrons-xbox-one", title: "Star Wars: Squadrons", studio: "Motive Studios", genre: "Acción / Simulación", coverUrl: "https://www.thegamecollection.net/cdn/shop/files/BC_Upload_e9d12842-a9d6-4ab1-9780-4b1c1dff2ee8.png?v=1754318223&width=1500" },
   { id: "lego-the-incredibles-xbox-one", title: "LEGO The Incredibles", studio: "TT Games", genre: "Acción / Aventura", coverUrl: "https://media.gamestop.com/i/gamestop/10160996/LEGO-The-Incredibles---Xbox-One" },
   { id: "halo-the-master-chief-collection-xbox-one", title: "Halo: The Master Chief Collection", studio: "343 Industries", genre: "Acción / Shooter", coverUrl: "https://i5.walmartimages.com/seo/Pre-Owned-Halo-The-Master-Chief-Collection-Xbox-One_13a73005-501d-4b4a-b76f-d320d034b87f.6a87db2168adb284e361c88ba37024ad.jpeg" },
   { id: "rocket-league-xbox-one", title: "Rocket League", studio: "Psyonix", genre: "Deportes / Carreras", coverUrl: "https://cdn.awsli.com.br/2500x2500/1417/1417526/produto/56321219/fef733b8f7.jpg" },
   { id: "call-of-duty-black-ops-7-xbox-one", title: "Call of Duty: Black Ops 7", studio: "Treyarch / Raven Software", genre: "Acción / Shooter", coverUrl: "https://sounds.mx/cdn/shop/files/196388607860.jpg?v=1763754616" },
-  { id: "ea-sports-fc-25-xbox-one", title: "EA SPORTS FC 25", studio: "EA Sports", genre: "Deportes / Fútbol", coverUrl: "https://store-images.s-microsoft.com/image/apps.39617.13862251612333050.ec09080a-b13c-432f-96c1-4c1d38bfef9c.b0deca43-6ba3-4ec9-9013-4b1b0763011d?h=1200&q=90&w=800", coverReferer: "https://www.xbox.com/" },
+  { id: "ea-sports-fc-25-xbox-one", title: "EA SPORTS FC 25", studio: "EA Sports", genre: "Deportes / Fútbol", coverUrl: "https://www.game.co.uk/images/imgzoom/92/92832772_xxl.jpg" },
   { id: "gang-beasts-xbox-one", title: "Gang Beasts", studio: "Boneloaf", genre: "Lucha / Fiesta", coverUrl: "https://videogamesplus.ca/cdn/shop/files/71sJfzmziUL._SL1425_1200x1385.jpg?v=1757956002" },
   { id: "gears-of-war-3-xbox-one", title: "Gears of War 3", studio: "Epic Games", genre: "Acción / Shooter", coverUrl: "https://i5.walmartimages.com/seo/Restored-Gears-of-War-3-Xbox-360-Refurbished_8fca61f5-b97c-44ae-b0ad-8bde87184f8f.4f755e37351de1eef80b3519eaaae918.jpeg?odnBg=FFFFFF&odnHeight=580&odnWidth=580" },
   { id: "gears-of-war-4-xbox-one", title: "Gears of War 4", studio: "The Coalition", genre: "Acción / Shooter", coverUrl: "https://media.gamestop.com/i/gamestop/10129006?fmt=auto&h=1200&w=800" },
   { id: "gears-of-war-2-xbox-one", title: "Gears of War 2", studio: "Epic Games", genre: "Acción / Shooter", coverUrl: "https://cdn.awsli.com.br/800x800/1919/1919257/produto/295579204/gearsofwar2-1-v1wqnb8jtv.jpg" },
   { id: "gears-of-war-ultimate-edition-xbox-one", title: "Gears of War: Ultimate Edition", studio: "The Coalition", genre: "Acción / Shooter", coverUrl: "https://www.xboxdynasty.de/images/media/screenshot2/Gears-of-War-Ultimate-Edition_xboxdynasty_1434470305_1.jpg" },
-  { id: "ufc-4-xbox-one", title: "EA Sports UFC 4", studio: "EA Vancouver", genre: "Deportes / Lucha", coverUrl: "https://d25-a.sdn.cz/d_25/c_img_gS_P/Nc3ukf.jpeg" },
+  { id: "ufc-4-xbox-one", title: "EA Sports UFC 4", studio: "EA Vancouver", genre: "Deportes / Lucha", coverUrl: "https://carrefourbr.vtexassets.com/arquivos/ids/77058287/85137c9f2a6d48db8cbfe570e49b2f12.jpg?v=638001725387470000" },
   { id: "grand-theft-auto-v-xbox-one", title: "Grand Theft Auto V", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://levelup-spill.no/cdn/shop/files/20250511_001828-Photoroom.png?v=1749137125" },
   { id: "skate-3-xbox-one", title: "Skate 3", studio: "EA Black Box", genre: "Deportes / Skate", coverUrl: "https://i5.walmartimages.ca/images/Enlarge/__8/408/8408.jpg?odnBg=FFFFFF&odnHeight=612&odnWidth=612" },
   { id: "assassins-creed-iv-black-flag-xbox-one", title: "Assassin's Creed IV: Black Flag", studio: "Ubisoft Montreal", genre: "Acción / Aventura", coverUrl: "https://image.ceneostatic.pl/data/products/24733426/i-assassins-creed-iv-black-flag-gra-xbox-one.jpg" },
   { id: "rayman-legends-xbox-one", title: "Rayman Legends", studio: "Ubisoft Montpellier", genre: "Plataformas", coverUrl: "https://images.yampi.me/assets/stores/world-games3/uploads/images/rayman-legends-xbox-xbox-one-653980d2cbe69-large.jpg" },
-  { id: "forza-horizon-5-xbox-one", title: "Forza Horizon 5", studio: "Playground Games", genre: "Carreras", coverUrl: "https://lastgamescol.com/cdn/shop/files/FORZAHORIZON5XBOXONE.png?v=1773267878&width=3840" }
+  { id: "forza-horizon-5-xbox-one", title: "Forza Horizon 5", studio: "Playground Games", genre: "Carreras", coverUrl: "https://i5.walmartimages.com/seo/Forza-Horizon-5-Microsoft-Xbox-One-Xbox-Series-X-Physical_20d4692a-43c9-47ec-ac1d-3e7022498c93.e999adf38af27a33290225eb14322f41.jpeg" }
 ];
 
 async function downloadCover(game) {
@@ -61,7 +61,7 @@ async function downloadCover(game) {
   // Recorta únicamente márgenes blancos en imágenes casi cuadradas antes de normalizar.
   let source = sharp(bytes, { failOn: "none" }).rotate();
   const ratio = metadata.width / metadata.height;
-  source = source.trim({ background: { r: 255, g: 255, b: 255 }, threshold: 24 });
+  source = source.trim({ background: { r: 255, g: 255, b: 255 }, threshold: 80 });
   const output = await source
     .resize({ width: 600, height: 900, fit: "contain", background: "#F2F4F2", withoutEnlargement: true })
     .webp({ quality: 90, effort: 6, smartSubsample: true }).toBuffer();
