@@ -1,8 +1,4 @@
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
-import { tmpdir } from "node:os";
-import { join, extname } from "node:path";
-import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 
@@ -29,74 +25,41 @@ const maxBytes = 20 * 1024 * 1024;
 
 // Lista exclusiva de Xbox One. Los títulos que existan en otra consola usan IDs independientes.
 const games = [
-  { id: "call-of-duty-modern-warfare-xbox-one", title: "Call of Duty: Modern Warfare", search: "Call of Duty Modern Warfare 2019", studio: "Infinity Ward", genre: "Acción / Shooter" },
-  { id: "star-wars-squadrons-xbox-one", title: "Star Wars: Squadrons", studio: "Motive Studios", genre: "Acción / Simulación" },
-  { id: "lego-the-incredibles-xbox-one", title: "LEGO The Incredibles", studio: "TT Games", genre: "Acción / Aventura" },
-  { id: "halo-the-master-chief-collection-xbox-one", title: "Halo: The Master Chief Collection", studio: "343 Industries", genre: "Acción / Shooter" },
-  { id: "rocket-league-xbox-one", title: "Rocket League", studio: "Psyonix", genre: "Deportes / Carreras" },
-  { id: "call-of-duty-black-ops-7-xbox-one", title: "Call of Duty: Black Ops 7", studio: "Treyarch / Raven Software", genre: "Acción / Shooter" },
-  { id: "ea-sports-fc-25-xbox-one", title: "EA SPORTS FC 25", studio: "EA Sports", genre: "Deportes / Fútbol" },
-  { id: "gang-beasts-xbox-one", title: "Gang Beasts", studio: "Boneloaf", genre: "Lucha / Fiesta" },
-  { id: "gears-of-war-3-xbox-one", title: "Gears of War 3", studio: "Epic Games", genre: "Acción / Shooter" },
-  { id: "gears-of-war-4-xbox-one", title: "Gears of War 4", studio: "The Coalition", genre: "Acción / Shooter" },
-  { id: "gears-of-war-2-xbox-one", title: "Gears of War 2", studio: "Epic Games", genre: "Acción / Shooter" },
-  { id: "gears-of-war-ultimate-edition-xbox-one", title: "Gears of War: Ultimate Edition", studio: "The Coalition", genre: "Acción / Shooter" },
-  { id: "ufc-4-xbox-one", title: "EA Sports UFC 4", studio: "EA Vancouver", genre: "Deportes / Lucha" },
-  { id: "grand-theft-auto-v-xbox-one", title: "Grand Theft Auto V", studio: "Rockstar North", genre: "Acción / Mundo abierto" },
-  { id: "skate-3-xbox-one", title: "Skate 3", studio: "EA Black Box", genre: "Deportes / Skate" },
-  { id: "assassins-creed-iv-black-flag-xbox-one", title: "Assassin's Creed IV: Black Flag", studio: "Ubisoft Montreal", genre: "Acción / Aventura" },
-  { id: "rayman-legends-xbox-one", title: "Rayman Legends", studio: "Ubisoft Montpellier", genre: "Plataformas" },
-  { id: "forza-horizon-5-xbox-one", title: "Forza Horizon 5", studio: "Playground Games", genre: "Carreras" }
+  { id: "call-of-duty-modern-warfare-xbox-one", title: "Call of Duty: Modern Warfare", search: "Call of Duty Modern Warfare 2019", studio: "Infinity Ward", genre: "Acción / Shooter", coverUrl: "https://1.bp.blogspot.com/-FWB2-zvA_PY/XbSz7ZdGxQI/AAAAAAADPRI/-bXETqRHDwkml3O2VvkDbPVsA80Ktvv3QCLcBGAsYHQ/s1600/call-of-duty-modern-warfare-2019-game-cover-xbox-one.jpg" },
+  { id: "star-wars-squadrons-xbox-one", title: "Star Wars: Squadrons", studio: "Motive Studios", genre: "Acción / Simulación", coverUrl: "https://www.thegamecollection.net/cdn/shop/files/BC_Upload_e9d12842-a9d6-4ab1-9780-4b1c1dff2ee8.png?v=1754318223&width=1500" },
+  { id: "lego-the-incredibles-xbox-one", title: "LEGO The Incredibles", studio: "TT Games", genre: "Acción / Aventura", coverUrl: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6234/6234440_sd.jpg" },
+  { id: "halo-the-master-chief-collection-xbox-one", title: "Halo: The Master Chief Collection", studio: "343 Industries", genre: "Acción / Shooter", coverUrl: "https://i5.walmartimages.com/seo/Halo-The-Master-Chief-Collection-Standard-Edition-Xbox-One-Xbox-Series-X_fcf4bc32-6b37-4a52-8385-7c84d8687a44.d0816c8cf693058300b5bb91861e2173.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768" },
+  { id: "rocket-league-xbox-one", title: "Rocket League", studio: "Psyonix", genre: "Deportes / Carreras", coverUrl: "https://cdn.awsli.com.br/2500x2500/1417/1417526/produto/56321219/fef733b8f7.jpg" },
+  { id: "call-of-duty-black-ops-7-xbox-one", title: "Call of Duty: Black Ops 7", studio: "Treyarch / Raven Software", genre: "Acción / Shooter", coverUrl: "https://www.ace.co.uk/images/imgzoom/72/72422369_xxl.jpg" },
+  { id: "ea-sports-fc-25-xbox-one", title: "EA SPORTS FC 25", studio: "EA Sports", genre: "Deportes / Fútbol", coverUrl: "https://www.game.co.uk/images/imgzoom/92/92832772_xxl.jpg" },
+  { id: "gang-beasts-xbox-one", title: "Gang Beasts", studio: "Boneloaf", genre: "Lucha / Fiesta", coverUrl: "https://videogamesplus.ca/cdn/shop/files/71sJfzmziUL._SL1425_1200x1385.jpg?v=1757956002" },
+  { id: "gears-of-war-3-xbox-one", title: "Gears of War 3", studio: "Epic Games", genre: "Acción / Shooter", coverUrl: "https://i5.walmartimages.com/seo/Restored-Gears-of-War-3-Xbox-360-Refurbished_8fca61f5-b97c-44ae-b0ad-8bde87184f8f.4f755e37351de1eef80b3519eaaae918.jpeg?odnBg=FFFFFF&odnHeight=580&odnWidth=580" },
+  { id: "gears-of-war-4-xbox-one", title: "Gears of War 4", studio: "The Coalition", genre: "Acción / Shooter", coverUrl: "https://media.gamestop.com/i/gamestop/10129006?fmt=auto&h=768&w=768" },
+  { id: "gears-of-war-2-xbox-one", title: "Gears of War 2", studio: "Epic Games", genre: "Acción / Shooter", coverUrl: "https://cdn.awsli.com.br/800x800/1919/1919257/produto/295579204/gearsofwar2-1-v1wqnb8jtv.jpg" },
+  { id: "gears-of-war-ultimate-edition-xbox-one", title: "Gears of War: Ultimate Edition", studio: "The Coalition", genre: "Acción / Shooter", coverUrl: "https://cdn.awsli.com.br/2500x2500/53/53761/produto/59206422/6386287432.jpg" },
+  { id: "ufc-4-xbox-one", title: "EA Sports UFC 4", studio: "EA Vancouver", genre: "Deportes / Lucha", coverUrl: "https://d25-a.sdn.cz/d_25/c_img_gS_P/Nc3ukf.jpeg" },
+  { id: "grand-theft-auto-v-xbox-one", title: "Grand Theft Auto V", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://levelup-spill.no/cdn/shop/files/20250511_001828-Photoroom.png?v=1749137125" },
+  { id: "skate-3-xbox-one", title: "Skate 3", studio: "EA Black Box", genre: "Deportes / Skate", coverUrl: "https://i5.walmartimages.ca/images/Enlarge/__8/408/8408.jpg?odnBg=FFFFFF&odnHeight=612&odnWidth=612" },
+  { id: "assassins-creed-iv-black-flag-xbox-one", title: "Assassin's Creed IV: Black Flag", studio: "Ubisoft Montreal", genre: "Acción / Aventura", coverUrl: "https://image.ceneostatic.pl/data/products/24733426/i-assassins-creed-iv-black-flag-gra-xbox-one.jpg" },
+  { id: "rayman-legends-xbox-one", title: "Rayman Legends", studio: "Ubisoft Montpellier", genre: "Plataformas", coverUrl: "https://www.trueachievements.com/customimages/024902.jpg" },
+  { id: "forza-horizon-5-xbox-one", title: "Forza Horizon 5", studio: "Playground Games", genre: "Carreras", coverUrl: "https://i5.walmartimages.com/seo/Forza-Horizon-5-Xbox-One_116bd629-083d-46f8-af09-6d67aceeb09d.7c59d1309cef6d0d29008b31d4be34f8.jpeg" }
 ];
 
-function imageFiles(dir) {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) return imageFiles(path);
-    return [".png", ".jpg", ".jpeg", ".webp"].includes(extname(entry.name).toLowerCase())
-      ? [{ path, size: statSync(path).size }] : [];
-  }).sort((a, b) => b.size - a.size);
-}
-
-async function getFetchartCommand() {
-  if (process.platform !== "win32") return "fetchart";
-  const executable = join(tmpdir(), "gamestation-fetchart-v1.6.0.exe");
-  if (!existsSync(executable)) {
-    console.log("Preparando el buscador de carátulas (solo la primera vez)...");
-    const response = await fetch("https://github.com/SamuelArther/fetchart/releases/download/v1.6.0/fetchart-windows.exe");
-    if (!response.ok) throw new Error("No se pudo descargar fetchart desde GitHub (HTTP " + response.status + ").");
-    const bytes = Buffer.from(await response.arrayBuffer());
-    const checksum = createHash("sha256").update(bytes).digest("hex");
-    const expected = "ae5b1660ac687b5f1a78afea0d047739f03909a3ff1c34a8f580c9596f573a99";
-    if (checksum !== expected) throw new Error("La verificación de seguridad de fetchart falló. No se ejecutó el archivo.");
-    writeFileSync(executable, bytes);
-  }
-  return executable;
-}
-
 async function downloadCover(game) {
-  const folder = mkdtempSync(join(tmpdir(), "gamestation-xboxone-"));
-  try {
-    const command = await getFetchartCommand();
-    const args = [game.search || game.title, "xboxone", "-t", "box", "-y", "-o", folder];
-    const result = spawnSync(command, args, { encoding: "utf8", windowsHide: true });
-    if (result.error) throw new Error("No se pudo iniciar fetchart: " + result.error.message);
-    if (result.status !== 0) throw new Error("fetchart no pudo obtener la portada de " + game.title + ": " + (result.stderr || result.stdout || "").trim());
-    const files = imageFiles(folder);
-    if (!files.length) throw new Error("fetchart no devolvió imagen para " + game.title + ".");
-    const bytes = readFileSync(files[0].path);
-    if (!bytes.length || bytes.length > maxBytes) throw new Error("Tamaño de imagen no válido para " + game.title + ".");
-    const metadata = await sharp(bytes, { failOn: "none" }).metadata();
-    if (!metadata.width || !metadata.height || metadata.height <= metadata.width) {
-      throw new Error("La portada de " + game.title + " no es vertical (" + metadata.width + "x" + metadata.height + ").");
-    }
-    const output = await sharp(bytes, { failOn: "none" }).rotate()
-      .resize({ width: 600, height: 900, fit: "inside", withoutEnlargement: true })
-      .webp({ quality: 86, effort: 5, smartSubsample: true }).toBuffer();
-    return { game, output, width: metadata.width, height: metadata.height };
-  } finally {
-    rmSync(folder, { recursive: true, force: true });
-  }
+  if (!game.coverUrl) throw new Error("No hay una fuente de carátula para " + game.title + ".");
+  const response = await fetch(game.coverUrl, {
+    headers: { "User-Agent": "Mozilla/5.0 GameStation cover importer" },
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!response.ok) throw new Error("No se pudo descargar la carátula de " + game.title + " (HTTP " + response.status + ").");
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (!bytes.length || bytes.length > maxBytes) throw new Error("Tamaño de imagen no válido para " + game.title + ".");
+  const metadata = await sharp(bytes, { failOn: "none" }).metadata();
+  if (!metadata.width || !metadata.height) throw new Error("El archivo descargado no es una imagen válida para " + game.title + ".");
+  const output = await sharp(bytes, { failOn: "none" }).rotate()
+    .resize({ width: 600, height: 900, fit: "contain", background: "#F2F4F2", withoutEnlargement: true })
+    .webp({ quality: 88, effort: 5, smartSubsample: true }).toBuffer();
+  return { game, output, width: metadata.width, height: metadata.height };
 }
 
 async function getPendingGames() {
