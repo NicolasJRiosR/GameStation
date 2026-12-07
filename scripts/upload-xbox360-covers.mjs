@@ -160,10 +160,10 @@ try {
     throw new Error(`La verificación final no encontró los ${games.length} juegos con carátula.`);
   }
 
-  console.log(`\\nCarga completada: ${games.length} juegos y ${games.length} carátulas verificadas en Supabase.`);
+  console.log(`\nCarga completada: ${games.length} juegos y ${games.length} carátulas verificadas en Supabase.`);
   for (const row of verified) console.log(`OK: ${row.title} — ${row.cover_image}`);
 } catch (error) {
-  console.error("\\nFalló la carga. Limpiando únicamente los registros y archivos creados por esta ejecución.");
+  console.error("\nFalló la carga. Limpiando únicamente los registros y archivos creados por esta ejecución.");
   if (insertedIds.length) {
     await supabase.from("game_platforms").delete().in("game_id", insertedIds);
     await supabase.from("games").delete().in("id", insertedIds);
