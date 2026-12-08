@@ -26,7 +26,7 @@ const refreshExisting = process.argv.includes("--refresh-covers");
 
 // Lista exclusiva de Xbox One. Los títulos que existan en otra consola usan IDs independientes.
 const games = [
-  { id: "call-of-duty-modern-warfare-xbox-one", title: "Call of Duty: Modern Warfare", search: "Call of Duty Modern Warfare 2019", studio: "Infinity Ward", genre: "Acción / Shooter", coverUrl: "https://static.wikia.nocookie.net/callofduty/images/1/15/ModernWarfare_Artwork_MW.jpg/revision/latest?cb=20190530170954" },
+  { id: "call-of-duty-modern-warfare-xbox-one", title: "Call of Duty: Modern Warfare", search: "Call of Duty Modern Warfare 2019", studio: "Infinity Ward", genre: "Acción / Shooter", coverUrl: "https://images.launchbox-app.com/r2_424c1e13-0cf3-493b-879c-dd587e20d71e.jpg" },
   { id: "star-wars-squadrons-xbox-one", title: "Star Wars: Squadrons", studio: "Motive Studios", genre: "Acción / Simulación", coverUrl: "https://store-images.s-microsoft.com/image/apps.51514.71371953440216666.508e0708-a814-4f11-8420-5f620fd8ce09.59f15fb1-fb46-4166-b1ec-e8bb8d2b3350" },
   { id: "lego-the-incredibles-xbox-one", title: "LEGO The Incredibles", studio: "TT Games", genre: "Acción / Aventura", coverUrl: "https://vignette.wikia.nocookie.net/lego/images/7/75/Legoincrediblescoverart.jpeg/revision/latest?cb=20180328181052" },
   { id: "halo-the-master-chief-collection-xbox-one", title: "Halo: The Master Chief Collection", studio: "343 Industries", genre: "Acción / Shooter", coverUrl: "https://m.media-amazon.com/images/M/MV5BODQ0NTRiYTYtNDY0NC00NTNiLWEyNjUtOWUzOTUxOTM3NTY2XkEyXkFqcGc%40._V1_.jpg" },
