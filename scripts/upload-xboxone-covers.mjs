@@ -57,13 +57,23 @@ async function downloadCover(game) {
   if (!bytes.length || bytes.length > maxBytes) throw new Error("Tamaño de imagen no válido para " + game.title + ".");
   const metadata = await sharp(bytes, { failOn: "none" }).metadata();
   if (!metadata.width || !metadata.height) throw new Error("El archivo descargado no es una imagen válida para " + game.title + ".");
-  // Algunas fuentes entregan un lienzo cuadrado con la carátula pequeña en el centro.
-  // Recorta únicamente márgenes blancos en imágenes casi cuadradas antes de normalizar.
+  // Algunas fuentes entregan un lienzo casi cuadrado con la carátula vertical pequeña en el centro.
+  // Solo intentamos quitar el marco blanco en ese tipo de archivos; no recortamos portadas verticales.
   let source = sharp(bytes, { failOn: "none" }).rotate();
   const ratio = metadata.width / metadata.height;
-  source = source.trim({ background: { r: 255, g: 255, b: 255 }, threshold: 80 });
+  if (ratio >= 0.82 && ratio <= 1.22) {
+    source = source.trim({ background: { r: 255, g: 255, b: 255 }, threshold: 40 });
+  }
+
+  // "contain" conserva la portada completa y evita cortar textos, logos o personajes en los bordes.
   const output = await source
-    .resize({ width: 600, height: 900, fit: "cover", position: "attention", withoutEnlargement: false })
+    .resize({
+      width: 600,
+      height: 900,
+      fit: "contain",
+      background: { r: 255, g: 255, b: 255, alpha: 1 },
+      withoutEnlargement: false
+    })
     .webp({ quality: 90, effort: 6, smartSubsample: true }).toBuffer();
   return { game, output, width: metadata.width, height: metadata.height };
 }
