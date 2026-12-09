@@ -25,9 +25,9 @@ const maxBytes = 20 * 1024 * 1024;
 const refreshExisting = process.argv.includes("--refresh-covers");
 
 // Lista exclusiva de Xbox One. Los títulos que existan en otra consola usan IDs independientes.
-const games = [
+const allGames = [
   { id: "call-of-duty-modern-warfare-xbox-one", title: "Call of Duty: Modern Warfare", search: "Call of Duty Modern Warfare 2019", studio: "Infinity Ward", genre: "Acción / Shooter", coverUrl: "https://cdn2.steamgriddb.com/grid/3dd8c380b8591b874418e08d96791ad4.png" },
-  { id: "star-wars-squadrons-xbox-one", title: "Star Wars: Squadrons", studio: "Motive Studios", genre: "Acción / Simulación", coverUrl: "https://store-images.s-microsoft.com/image/apps.51514.71371953440216666.508e0708-a814-4f11-8420-5f620fd8ce09.59f15fb1-fb46-4166-b1ec-e8bb8d2b3350" },
+  { id: "star-wars-squadrons-xbox-one", title: "Star Wars: Squadrons", studio: "Motive Studios", genre: "Acción / Simulación", coverUrl: "https://www.thegamecollection.net/cdn/shop/files/BC_Upload_e9d12842-a9d6-4ab1-9780-4b1c1dff2ee8.png?v=1754318223&width=1500" },
   { id: "lego-the-incredibles-xbox-one", title: "LEGO The Incredibles", studio: "TT Games", genre: "Acción / Aventura", coverUrl: "https://cdn.mobygames.com/d74880f2-ab5e-11ed-b6d6-02420a000150.png" },
   { id: "halo-the-master-chief-collection-xbox-one", title: "Halo: The Master Chief Collection", studio: "343 Industries", genre: "Acción / Shooter", coverUrl: "https://m.media-amazon.com/images/M/MV5BODQ0NTRiYTYtNDY0NC00NTNiLWEyNjUtOWUzOTUxOTM3NTY2XkEyXkFqcGc%40._V1_.jpg" },
   { id: "rocket-league-xbox-one", title: "Rocket League", studio: "Psyonix", genre: "Deportes / Carreras", coverUrl: "https://media.senscritique.com/media/000019772096/source_big/Rocket_League.jpg" },
@@ -40,11 +40,25 @@ const games = [
   { id: "gears-of-war-ultimate-edition-xbox-one", title: "Gears of War: Ultimate Edition", studio: "The Coalition", genre: "Acción / Shooter", coverUrl: "https://img.opencritic.com/game/1502/o/uMRFhIn1.jpg" },
   { id: "ufc-4-xbox-one", title: "EA Sports UFC 4", studio: "EA Vancouver", genre: "Deportes / Lucha", coverUrl: "https://image.api.playstation.com/vulcan/ap/rnd/202304/1709/d7cdecd137b89048c25f8a08c9a537792be5d3afec03002a.png" },
   { id: "grand-theft-auto-v-xbox-one", title: "Grand Theft Auto V", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://cdn.awsli.com.br/2500x2500/1563/1563902/produto/231807038/gta-5-premium-edition-pc-steam-offline-1efnojx6ns.jpg" },
-  { id: "skate-3-xbox-one", title: "Skate 3", studio: "EA Black Box", genre: "Deportes / Skate", coverUrl: "https://storage.googleapis.com/images.pricecharting.com/cvikucyt654xfgdc/1600.jpg" },
+  { id: "skate-3-xbox-one", title: "Skate 3", studio: "EA Black Box", genre: "Deportes / Skate", coverUrl: "https://images.tcdn.com.br/img/img_prod/1087887/jogo_skate_3_xbox_360_midia_fisica_usado_845_1_540a8f4ce4a23260d18a98f3a9d29e03.jpg" },
   { id: "assassins-creed-iv-black-flag-xbox-one", title: "Assassin's Creed IV: Black Flag", studio: "Ubisoft Montreal", genre: "Acción / Aventura", coverUrl: "https://cdn.awsli.com.br/2500x2500/53/53761/produto/12949063/8f0715965c.jpg" },
   { id: "rayman-legends-xbox-one", title: "Rayman Legends", studio: "Ubisoft Montpellier", genre: "Plataformas", coverUrl: "https://assetsio.gnwcdn.com/co3ma8.jpg?auto=webp&fit=bounds&format=jpg&height=2048&quality=85&width=2048" },
   { id: "forza-horizon-5-xbox-one", title: "Forza Horizon 5", studio: "Playground Games", genre: "Carreras", coverUrl: "https://cdn2.steamgriddb.com/grid/d13f4b6ec63ad5d93e45632e59967beb.jpg" }
 ];
+
+const onlyArg = process.argv.find((arg) => arg.startsWith("--only="));
+const onlyIds = onlyArg
+  ? onlyArg.slice("--only=".length).split(",").map((id) => id.trim()).filter(Boolean)
+  : null;
+if (onlyIds) {
+  const unknownIds = onlyIds.filter((id) => !allGames.some((game) => game.id === id));
+  if (unknownIds.length) {
+    console.error("IDs no reconocidos en --only: " + unknownIds.join(", "));
+    process.exit(1);
+  }
+}
+const games = onlyIds ? allGames.filter((game) => onlyIds.includes(game.id)) : allGames;
+if (onlyIds) console.log("Modo selectivo: solo se procesarán " + games.map((game) => game.title).join(", "));
 
 async function downloadCover(game) {
   if (!game.coverUrl) throw new Error("No hay una fuente de carátula para " + game.title + ".");
