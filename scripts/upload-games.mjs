@@ -62,14 +62,14 @@ const ps2Preset = {
 const ps5Preset = {
   platform: { slug: "playstation-5", folder: "playstation-5" },
   games: [
-    { id: "grand-theft-auto-vi", title: "Grand Theft Auto VI", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://cdn.awsli.com.br/11/11317/produto/350457205/img_4025-lg9u698xko.webp" },
+    { id: "grand-theft-auto-vi", title: "Grand Theft Auto VI", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://www.gtavice.net/images/grand-theft-auto-vi-official-cover-art-hi-res.jpg", fallbackUrls: ["https://www.igrandtheftauto.com/gta6/images/gta-6-official-cover-art-portrait"] },
     { id: "ea-sports-fc-27", title: "EA SPORTS FC 27", studio: "EA Vancouver / EA Romania", genre: "Deportes / Fútbol", coverUrl: "https://i.ebayimg.com/images/g/Y6cAAeSw2G9qmviA/s-l500.png" },
-    { id: "assassins-creed-shadows", title: "Assassin's Creed Shadows", studio: "Ubisoft Quebec", genre: "Acción / Aventura", coverUrl: "https://cdn.mobygames.com/covers/20579897-assassins-creed-shadows-playstation-5-front-cover.jpg" },
-    { id: "battlefield-6", title: "Battlefield 6", studio: "DICE", genre: "Acción / Shooter", coverUrl: "https://assets.pawnamerica.com/ProductImages/25223057659/886ab769-c21d-4dea-9a1f-cfbef6bc5dae.jpg" },
-    { id: "dragon-ball-sparking-zero", title: "Dragon Ball: Sparking! ZERO", studio: "Spike Chunsoft", genre: "Lucha", coverUrl: "https://image.coolblue.nl/max/700xauto/products/2074526" },
-    { id: "sekiro-shadows-die-twice", title: "Sekiro: Shadows Die Twice", studio: "FromSoftware", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://i.ebayimg.com/images/g/95oAAeSw-6hnx9-P/s-l1600.jpg" },
-    { id: "red-dead-redemption-2", title: "Red Dead Redemption 2", studio: "Rockstar Games", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://i.ebayimg.com/images/g/uDoAAOSwDgtn6Znt/s-l1600.jpg" },
-    { id: "fortnite", title: "Fortnite", studio: "Epic Games", genre: "Battle Royale / Acción", coverUrl: "https://static.thcdn.com/productimg/1600/1600/11492348-1814494124940574.jpg" }
+    { id: "assassins-creed-shadows", title: "Assassin's Creed Shadows", studio: "Ubisoft Quebec", genre: "Acción / Aventura", coverUrl: "https://ggforums.com/api/community/media/b2c89aa1-803f-421b-8d05-62ecad9e2065.webp?download=1" },
+    { id: "battlefield-6", title: "Battlefield 6", studio: "DICE", genre: "Acción / Shooter", coverUrl: "https://4kwallpapers.com/images/wallpapers/battlefield-6-1080x1920-25716.jpg", fallbackUrls: ["https://www.gamewallpapers.com/viewwallpaper.php?mobiletall=1&nummer=01&titel=Battlefield+6&wallpaper=wallpaper_battlefield_6_01"] },
+    { id: "dragon-ball-sparking-zero", title: "Dragon Ball: Sparking! ZERO", studio: "Spike Chunsoft", genre: "Lucha", coverUrl: "https://static.zerochan.net/Dragon.Ball%3A.Sparking%21.ZERO.full.4358662.jpg" },
+    { id: "sekiro-shadows-die-twice", title: "Sekiro: Shadows Die Twice", studio: "FromSoftware", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://www.ixpap.com/images/2024/03/Sekiro-Wallpaper-8.jpg" },
+    { id: "red-dead-redemption-2", title: "Red Dead Redemption 2", studio: "Rockstar Games", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://www.ireddead.com/content/images/red-dead-redemption-2-box-art-1280x1580.jpg" },
+    { id: "fortnite", title: "Fortnite", studio: "Epic Games", genre: "Battle Royale / Acción", coverUrl: "https://www.mordeo.org/files/uploads/2018/04/Fortnite-Battle-Royale-HD-Mobile-Wallpaper.jpg", fallbackUrls: ["https://www.ixpap.com/images/2024/03/Fortnite-Wallpaper-1.jpg"] }
   ]
 };
 
@@ -153,17 +153,35 @@ function validateManifest(manifest) {
 }
 
 async function prepareCover(game, platformSlug) {
-  const response = await fetch(game.coverUrl, {
-    headers: { "User-Agent": "GameStation-cover-uploader/2.0", ...(game.referer ? { Referer: game.referer } : {}) },
-    signal: AbortSignal.timeout(30000)
-  });
-  if (!response.ok) throw new Error("Descarga fallida para " + game.title + ": HTTP " + response.status);
-  const input = Buffer.from(await response.arrayBuffer());
-  if (!input.length || input.length > maxBytes) throw new Error("Tamaño de imagen no válido para " + game.title);
-  const metadata = await sharp(input, { failOn: "none" }).metadata();
-  if (!metadata.width || !metadata.height) throw new Error("El archivo no es una imagen válida: " + game.title);
-
-  let source = sharp(input, { failOn: "none" }).rotate();
+  const candidates = [game.coverUrl, ...(game.fallbackUrls || [])].filter(Boolean);
+  const failures = [];
+  let input;
+  let metadata;
+  let selectedUrl;
+  for (const url of candidates) {
+    try {
+      const response = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0 GameStation-cover-uploader/3.0", ...(game.referer ? { Referer: game.referer } : {}) },
+        signal: AbortSignal.timeout(30000)
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const candidate = Buffer.from(await response.arrayBuffer());
+      if (!candidate.length || candidate.length > maxBytes) throw new Error("tamaño de archivo no válido");
+      const candidateMeta = await sharp(candidate, { failOn: "none" }).metadata();
+      if (!candidateMeta.width || !candidateMeta.height) throw new Error("el archivo no es una imagen válida");
+      const portraitRatio = candidateMeta.width / candidateMeta.height;
+      if (portraitRatio >= 0.98) throw new Error("la imagen no es vertical (" + candidateMeta.width + "x" + candidateMeta.height + ")");
+      input = candidate;
+      metadata = candidateMeta;
+      selectedUrl = url;
+      break;
+    } catch (error) {
+      failures.push(url + " → " + error.message);
+    }
+  }
+  if (!input) throw new Error("No se pudo descargar una imagen vertical para " + game.title + ". Fuentes probadas: " + failures.join(" | "));
+  console.log("Fuente elegida: " + selectedUrl);
+  
 
   // Recorta únicamente los márgenes blancos conectados al borde de la imagen.
   // Se aplica también a fuentes verticales: antes solo se intentaba con imágenes casi cuadradas.
