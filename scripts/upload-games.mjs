@@ -39,21 +39,21 @@ const supabase = createClient(supabaseUrl, secretKey, {
 const ps2Preset = {
   platform: { slug: "playstation-2", folder: "playstation-2" },
   games: [
-    { id: "metal-slug-anthology", title: "Metal Slug Anthology", studio: "SNK", genre: "Acción / Run and gun", coverUrl: "https://retronorthgames.com/cdn/shop/files/MetalSlugAnthology_PS2.jpg?v=1718990895" },
+    { id: "metal-slug-anthology", title: "Metal Slug Anthology", studio: "SNK", genre: "Acción / Run and gun", coverUrl: "https://images.launchbox-app.com/c3fdf0f7-9325-4683-b06e-341e42f00acd.jpg" },
     { id: "metal-gear-solid-3", title: "Metal Gear Solid 3: Snake Eater", studio: "Konami", genre: "Acción / Sigilo", coverUrl: "https://down-br.img.susercontent.com/file/d8f8cf71801a78f1c0cb754a0ba1c877" },
     { id: "silent-hill-3", title: "Silent Hill 3", studio: "Konami Computer Entertainment Tokyo", genre: "Survival horror", coverUrl: "https://images.launchbox-app.com/e33b99b5-520d-420a-9ae5-5d17e327b31c.png" },
     { id: "shadow-of-the-colossus", title: "Shadow of the Colossus", studio: "Team Ico", genre: "Aventura / Acción", coverUrl: "https://down-br.img.susercontent.com/file/318966b21cdc4772a0b0702100c5e3e7" },
-    { id: "naruto-ultimate-ninja-4", title: "Naruto Shippuden: Ultimate Ninja 4", studio: "CyberConnect2", genre: "Lucha", coverUrl: "https://www.seconddisc.fi/content/uploads/2025/08/IMG_5931-scaled.jpeg" },
-    { id: "black", title: "Black", studio: "Criterion Games", genre: "Disparos en primera persona", coverUrl: "https://i.ebayimg.com/images/g/VqUAAOSwBnVoLwZT/s-l500.jpg" },
-    { id: "guitar-hero-iii", title: "Guitar Hero III: Legends of Rock", studio: "Neversoft", genre: "Música", coverUrl: "https://i.ebayimg.com/images/g/5MYAAOSwk5tnDJJY/s-l500.jpg" },
+    { id: "naruto-ultimate-ninja-4", title: "Naruto Shippuden: Ultimate Ninja 4", studio: "CyberConnect2", genre: "Lucha", coverUrl: "https://images.launchbox-app.com/f86e736b-666c-4065-82ec-4b9428c7c82a.jpg" },
+    { id: "black", title: "Black", studio: "Criterion Games", genre: "Disparos en primera persona", coverUrl: "https://images.launchbox-app.com/8f6d5b2a-438e-4318-b983-62ec58e8208c.jpg" },
+    { id: "guitar-hero-iii", title: "Guitar Hero III: Legends of Rock", studio: "Neversoft", genre: "Música", coverUrl: "https://images.launchbox-app.com/eeb2d4fc-0eef-4138-8714-0e236e317052.jpg" },
     { id: "lego-batman", title: "LEGO Batman: The Videogame", studio: "Traveller's Tales", genre: "Acción / Aventura", coverUrl: "https://i5.walmartimages.com/asr/17c1cdc6-20ee-49a3-b765-28833dd13a3a.8e32c6ed763abfdba37d06b7dda1f361.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768" },
     { id: "god-of-war-ii", title: "God of War II", studio: "Santa Monica Studio", genre: "Acción / Aventura", coverUrl: "https://www.konzolko.si/image/catalog/f/god-of-war-2-ps2-rabljeno.jpg" },
     { id: "grand-theft-auto-san-andreas", title: "Grand Theft Auto: San Andreas", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://images.tcdn.com.br/img/img_prod/684553/grand_theft_auto_san_andreas_gta_san_andreas_ps2_8727_1_c8bf44b370cfee984431bf6ca67a4d8f.jpg" },
     { id: "crash-mind-over-mutant", title: "Crash: Mind Over Mutant", studio: "Radical Entertainment", genre: "Plataformas / Acción", coverUrl: "https://i5.walmartimages.com/seo/Crash-Bandicoot-Mind-Over-Mutant-PlayStation-2_8e7aade9-711c-4a59-a6c1-cb8d8d6a32f6.a68124406f0abfd72c1b5feb9d5b2442.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768" },
-    { id: "wolfenstein-operation-resurrection", title: "Wolfenstein: Operation Resurrection", studio: "Nerve Software", genre: "Disparos en primera persona", coverUrl: "https://retronorthgames.com/cdn/shop/files/img-0810-1.jpg?v=1755621710" },
-    { id: "prince-of-persia-sands-of-time", title: "Prince of Persia: The Sands of Time", studio: "Ubisoft Montreal", genre: "Acción / Aventura", coverUrl: "https://i.ebayimg.com/images/g/peEAAOSwLypnSG4q/s-l1200.jpg" },
-    { id: "tekken-5", title: "Tekken 5", studio: "Namco", genre: "Lucha", coverUrl: "https://i.ebayimg.com/images/g/vVYAAOSw4p1nDJKB/s-l1200.webp" },
-    { id: "mafia", title: "Mafia", studio: "Illusion Softworks", genre: "Acción / Aventura", coverUrl: "https://www.videogamechamps.com/cdn/shop/files/4526-2.jpg?v=1756762201&width=1445" }
+    { id: "wolfenstein-operation-resurrection", title: "Wolfenstein: Operation Resurrection", studio: "Nerve Software", genre: "Disparos en primera persona", coverUrl: "https://images.launchbox-app.com/r2_9b6a4f46-9008-4205-a4b9-9fa03ed9f87a.png" },
+    { id: "prince-of-persia-sands-of-time", title: "Prince of Persia: The Sands of Time", studio: "Ubisoft Montreal", genre: "Acción / Aventura", coverUrl: "https://images.launchbox-app.com/dc45e88c-da7d-452b-9748-94801a9b3801.jpg" },
+    { id: "tekken-5", title: "Tekken 5", studio: "Namco", genre: "Lucha", coverUrl: "https://images.launchbox-app.com/0530914b-47de-4417-98ec-38c42ec111e9.jpg" },
+    { id: "mafia", title: "Mafia", studio: "Illusion Softworks", genre: "Acción / Aventura", coverUrl: "https://images.launchbox-app.com/b09fefce-1536-4f09-86a2-ea18c7ad7aeb.jpg" }
   ]
 };
 
