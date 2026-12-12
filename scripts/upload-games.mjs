@@ -12,6 +12,7 @@ const argValue = (name) => args.find((arg) => arg.startsWith(name + "="))?.slice
 const manifestPath = argValue("--manifest");
 const refreshExisting = args.includes("--refresh-covers");
 const dryRun = args.includes("--dry-run");
+const onlyIds = argValue("--only")?.split(",").map((id) => id.trim()).filter(Boolean);
 
 function loadLocalEnv() {
   const file = resolve(".env.local");
@@ -173,6 +174,12 @@ async function prepareCover(game) {
 
 async function main() {
   const manifest = await collectManifest();
+  if (onlyIds?.length) {
+    const availableIds = new Set(manifest.games.map((game) => game.id));
+    const missingIds = onlyIds.filter((id) => !availableIds.has(id));
+    if (missingIds.length) throw new Error("IDs no encontrados en el manifiesto: " + missingIds.join(", "));
+    manifest.games = manifest.games.filter((game) => onlyIds.includes(game.id));
+  }
   validateManifest(manifest);
   const platformSlug = String(manifest.platform.slug).trim();
   const platformFolder = String(manifest.platform.folder || platformSlug).trim();
