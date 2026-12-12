@@ -147,14 +147,23 @@ async function prepareCover(game) {
   if (!metadata.width || !metadata.height) throw new Error("El archivo no es una imagen válida: " + game.title);
 
   let source = sharp(input, { failOn: "none" }).rotate();
-  const ratio = metadata.width / metadata.height;
-  if (ratio >= 0.82 && ratio <= 1.22 && game.trimWhite !== false) {
-    source = source.trim({ background: { r: 255, g: 255, b: 255 }, threshold: 35 });
+
+  // Recorta únicamente los márgenes blancos conectados al borde de la imagen.
+  // Se aplica también a fuentes verticales: antes solo se intentaba con imágenes casi cuadradas.
+  if (game.trimWhite !== false) {
+    source = source.trim({
+      background: { r: 255, g: 255, b: 255 },
+      threshold: 22,
+      lineArt: false
+    });
   }
+
+  // Mantiene la proporción de la carátula y sustituye las bandas sobrantes
+  // por el azul marino de PlayStation 2, nunca por blanco.
   const output = await source.resize({
     width: 600, height: 900, fit: "contain",
-    background: { r: 255, g: 255, b: 255, alpha: 1 }
-  }).webp({ quality: 88, effort: 6, smartSubsample: true }).toBuffer();
+    background: { r: 16, g: 30, b: 70, alpha: 1 }
+  }).webp({ quality: 90, effort: 6, smartSubsample: true }).toBuffer();
   const resultMeta = await sharp(output).metadata();
   if (resultMeta.format !== "webp" || resultMeta.width !== 600 || resultMeta.height !== 900) {
     throw new Error("La conversión WebP no produjo el formato esperado: " + game.title);
