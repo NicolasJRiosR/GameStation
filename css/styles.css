@@ -4432,3 +4432,22 @@ body.catalog-mode .ambient { opacity: .025; }
   .game-card-ps5 .game-cover { aspect-ratio: 3 / 4 !important; }
   .game-card-ps5 .game-card-body { padding: 10px !important; }
 }
+
+
+/* PS5: proporción uniforme de carátulas sin alterar el diseño de las tarjetas. */
+.game-card-ps5 .game-cover {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  max-height: none !important;
+}
+.game-card-ps5 .game-cover img {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 2 / 3 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
