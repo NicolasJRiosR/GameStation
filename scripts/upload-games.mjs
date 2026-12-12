@@ -175,11 +175,15 @@ async function prepareCover(game, platformSlug) {
     });
   }
 
-  // Mantiene la proporción de la carátula y sustituye las bandas sobrantes
-  // por el azul marino de PlayStation 2, nunca por blanco.
+  // Mantiene la proporción de cada carátula y usa el fondo propio de la consola.
+  // PS5: blanco frío para evitar bandas azules; PS2: azul marino.
+  const isPS5 = String(platformSlug).toLowerCase().includes("playstation-5");
+  const coverBackground = isPS5
+    ? { r: 244, g: 248, b: 255, alpha: 1 }
+    : { r: 16, g: 30, b: 70, alpha: 1 };
   const output = await source.resize({
     width: 600, height: 900, fit: "contain",
-    background: { r: 16, g: 30, b: 70, alpha: 1 }
+    background: coverBackground
   }).webp({ quality: 90, effort: 6, smartSubsample: true }).toBuffer();
   const resultMeta = await sharp(output).metadata();
   if (resultMeta.format !== "webp" || resultMeta.width !== 600 || resultMeta.height !== 900) {
