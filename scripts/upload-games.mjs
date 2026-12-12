@@ -181,7 +181,7 @@ async function prepareCover(game, platformSlug) {
   }
   if (!input) throw new Error("No se pudo descargar una imagen vertical para " + game.title + ". Fuentes probadas: " + failures.join(" | "));
   console.log("Fuente elegida: " + selectedUrl);
-  
+  let source = sharp(input, { failOn: "none" }).rotate();
 
   // Recorta únicamente los márgenes blancos conectados al borde de la imagen.
   // Se aplica también a fuentes verticales: antes solo se intentaba con imágenes casi cuadradas.
