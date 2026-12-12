@@ -1,5 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createInterface } from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 
@@ -26,28 +28,90 @@ loadLocalEnv();
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const secretKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!supabaseUrl || !secretKey) throw new Error("Faltan SUPABASE_URL y SUPABASE_SECRET_KEY en .env.local.");
-if (!manifestPath) throw new Error("Uso: node scripts/upload-games.mjs --manifest=./games-manifest.json [--dry-run] [--refresh-covers]");
-const manifest = JSON.parse(readFileSync(resolve(manifestPath), "utf8"));
-if (!manifest.platform?.slug || !Array.isArray(manifest.games) || !manifest.games.length) {
-  throw new Error("El manifiesto debe incluir platform.slug y un array games con al menos un juego.");
-}
-const platformSlug = String(manifest.platform.slug).trim();
-const platformFolder = String(manifest.platform.folder || platformSlug).trim();
-const games = manifest.games;
-const ids = new Set();
-for (const game of games) {
-  for (const key of ["id", "title", "studio", "genre", "coverUrl"]) {
-    if (!game[key] || typeof game[key] !== "string") throw new Error("Cada juego requiere id, title, studio, genre y coverUrl. Error en: " + (game.title || game.id || "juego sin nombre"));
-  }
-  if (ids.has(game.id)) throw new Error("ID repetido en el manifiesto: " + game.id);
-  ids.add(game.id);
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(game.id)) throw new Error("ID no válido: " + game.id + ". Usa minúsculas, números y guiones.");
-  const url = new URL(game.coverUrl);
-  if (url.protocol !== "https:") throw new Error("La carátula debe usar HTTPS: " + game.title);
+if (!supabaseUrl || !secretKey) {
+  throw new Error("Faltan SUPABASE_URL y SUPABASE_SECRET_KEY en .env.local. No se realizó ningún cambio.");
 }
 
-const supabase = createClient(supabaseUrl, secretKey, { auth: { persistSession: false, autoRefreshToken: false } });
+const supabase = createClient(supabaseUrl, secretKey, {
+  auth: { persistSession: false, autoRefreshToken: false }
+});
+
+async function collectManifest() {
+  if (manifestPath) {
+    const absolutePath = resolve(manifestPath);
+    if (!existsSync(absolutePath)) {
+      throw new Error("No existe el archivo indicado: " + absolutePath + ". Ejecuta 'npm run upload:games' para usar el modo interactivo.");
+    }
+    return JSON.parse(readFileSync(absolutePath, "utf8"));
+  }
+
+  const { data: platforms, error } = await supabase.from("platforms")
+    .select("id,name,slug").order("name");
+  if (error) throw error;
+  if (!platforms?.length) throw new Error("No se encontraron consolas en la tabla platforms.");
+
+  const rl = createInterface({ input, output });
+  const ask = async (question) => (await rl.question(question)).trim();
+  try {
+    console.log("\n=== GameStation | Carga de juegos ===");
+    console.log("Selecciona la consola:");
+    platforms.forEach((platform, index) => {
+      console.log(`  ${index + 1}. ${platform.name}`);
+    });
+
+    const choice = Number(await ask("\nNúmero de consola: "));
+    if (!Number.isInteger(choice) || choice < 1 || choice > platforms.length) {
+      throw new Error("Selección de consola no válida.");
+    }
+    const platform = platforms[choice - 1];
+    const games = [];
+
+    while (true) {
+      console.log(`\n--- Juego ${games.length + 1} | ${platform.name} ---`);
+      const title = await ask("Nombre del juego: ");
+      if (!title) {
+        if (!games.length) throw new Error("Debes introducir al menos un juego.");
+        break;
+      }
+      const idInput = await ask("ID (Enter para generarlo automáticamente): ");
+      const id = idInput || title.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const studio = await ask("Estudio/desarrollador: ");
+      const genre = await ask("Género: ");
+      const coverUrl = await ask("URL HTTPS de la carátula: ");
+      games.push({ id, title, studio, genre, coverUrl });
+
+      const another = (await ask("\n¿Agregar otro juego? (s/n): ")).toLowerCase();
+      if (!["s", "si", "sí", "y", "yes"].includes(another)) break;
+    }
+
+    return { platform: { slug: platform.slug, folder: platform.slug }, games };
+  } finally {
+    rl.close();
+  }
+}
+
+function validateManifest(manifest) {
+  if (!manifest.platform?.slug || !Array.isArray(manifest.games) || !manifest.games.length) {
+    throw new Error("Debes seleccionar una consola e introducir al menos un juego.");
+  }
+  const ids = new Set();
+  for (const game of manifest.games) {
+    for (const key of ["id", "title", "studio", "genre", "coverUrl"]) {
+      if (!game[key] || typeof game[key] !== "string") {
+        throw new Error("Cada juego requiere id, title, studio, genre y coverUrl. Revisa: " + (game.title || game.id || "juego sin nombre"));
+      }
+    }
+    if (ids.has(game.id)) throw new Error("ID repetido: " + game.id);
+    ids.add(game.id);
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(game.id)) {
+      throw new Error("ID no válido: " + game.id + ". Usa minúsculas, números y guiones.");
+    }
+    let url;
+    try { url = new URL(game.coverUrl); } catch { throw new Error("URL de carátula no válida: " + game.title); }
+    if (url.protocol !== "https:") throw new Error("La carátula debe usar HTTPS: " + game.title);
+  }
+}
 
 async function prepareCover(game) {
   const response = await fetch(game.coverUrl, {
@@ -77,6 +141,12 @@ async function prepareCover(game) {
 }
 
 async function main() {
+  const manifest = await collectManifest();
+  validateManifest(manifest);
+  const platformSlug = String(manifest.platform.slug).trim();
+  const platformFolder = String(manifest.platform.folder || platformSlug).trim();
+  const games = manifest.games;
+
   const { data: platform, error: platformError } = await supabase.from("platforms")
     .select("id,name,slug").eq("slug", platformSlug).maybeSingle();
   if (platformError) throw platformError;
