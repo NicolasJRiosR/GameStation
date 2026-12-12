@@ -62,14 +62,14 @@ const ps2Preset = {
 const ps5Preset = {
   platform: { slug: "playstation-5", folder: "playstation-5" },
   games: [
-    { id: "grand-theft-auto-vi", title: "Grand Theft Auto VI", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://www.gtavice.net/content/images/grand-theft-auto-vi-official-cover-art-hi-res.jpg" },
-    { id: "ea-sports-fc-27", title: "EA SPORTS FC 27", studio: "EA Vancouver / EA Romania", genre: "Deportes / Fútbol", coverUrl: "https://i.ebayimg.com/images/g/Y6cAAeSw2G9qmviA/s-l500.png" },
-    { id: "assassins-creed-shadows", title: "Assassin's Creed Shadows", studio: "Ubisoft Quebec", genre: "Acción / Aventura", coverUrl: "https://ggforums.com/api/community/media/b2c89aa1-803f-421b-8d05-62ecad9e2065.webp?download=1" },
-    { id: "battlefield-6", title: "Battlefield 6", studio: "DICE", genre: "Acción / Shooter", coverUrl: "https://4kwallpapers.com/images/wallpapers/battlefield-6-1080x1920-25716.jpg" },
-    { id: "dragon-ball-sparking-zero", title: "Dragon Ball: Sparking! ZERO", studio: "Spike Chunsoft", genre: "Lucha", coverUrl: "https://static.zerochan.net/Dragon.Ball%3A.Sparking%21.ZERO.full.4358662.jpg" },
-    { id: "sekiro-shadows-die-twice", title: "Sekiro: Shadows Die Twice", studio: "FromSoftware", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://www.ixpap.com/images/2024/03/Sekiro-Wallpaper-8.jpg" },
-    { id: "red-dead-redemption-2", title: "Red Dead Redemption 2", studio: "Rockstar Games", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://www.ireddead.com/content/images/red-dead-redemption-2-box-art-1280x1580.jpg" },
-    { id: "fortnite", title: "Fortnite", studio: "Epic Games", genre: "Battle Royale / Acción", coverUrl: "https://www.mordeo.org/files/uploads/2018/04/Fortnite-Battle-Royale-HD-Mobile-Wallpaper.jpg" }
+    { id: "grand-theft-auto-vi", title: "Grand Theft Auto VI", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://images.launchbox-app.com//2670767f-4d1a-4c2e-9040-fed960415a04.jpg" },
+    { id: "ea-sports-fc-27", title: "EA SPORTS FC 27", studio: "EA Vancouver / EA Romania", genre: "Deportes / Fútbol", coverUrl: "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coclf3.jpg" },
+    { id: "assassins-creed-shadows", title: "Assassin's Creed Shadows", studio: "Ubisoft Quebec", genre: "Acción / Aventura", coverUrl: "https://images.launchbox-app.com//3db8b685-aefa-4a0f-867a-8c1273b605a7.jpg" },
+    { id: "battlefield-6", title: "Battlefield 6", studio: "DICE", genre: "Acción / Shooter", coverUrl: "https://gamesdb-images.launchbox-app.com/r2_5c6cf626-7dc1-45c1-aaa0-3b0130da1a81.jpg" },
+    { id: "dragon-ball-sparking-zero", title: "Dragon Ball: Sparking! ZERO", studio: "Spike Chunsoft", genre: "Lucha", coverUrl: "https://images.launchbox-app.com//bb78c6c8-4f29-4c8d-bd86-25970641841d.jpg" },
+    { id: "sekiro-shadows-die-twice", title: "Sekiro: Shadows Die Twice", studio: "FromSoftware", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://images.launchbox-app.com//345a78a7-d046-46ae-9d29-83d9eb356a70.png" },
+    { id: "red-dead-redemption-2", title: "Red Dead Redemption 2", studio: "Rockstar Games", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://images.launchbox-app.com//2db19c87-fcde-41ee-aeb9-2da95de95010.jpg" },
+    { id: "fortnite", title: "Fortnite", studio: "Epic Games", genre: "Battle Royale / Acción", coverUrl: "https://gamesdb-images.launchbox-app.com/r2_40ac26f3-4c29-413e-85e1-26083e2ce470.jpg" }
   ]
 };
 
