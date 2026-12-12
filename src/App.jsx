@@ -145,6 +145,22 @@ async function extractGamePalette(game) {
   throw new Error("No se encontró una imagen local válida para analizar sus colores.");
 }
 
+function youtubeEmbedUrl(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  try {
+    const url = new URL(value.trim());
+    let id = "";
+    if (url.hostname === "youtu.be") id = url.pathname.slice(1);
+    else if (url.hostname.endsWith("youtube.com")) {
+      if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
+      else if (url.pathname.startsWith("/embed/") || url.pathname.startsWith("/shorts/")) id = url.pathname.split("/")[2] || "";
+    }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : "";
+  } catch {
+    return "";
+  }
+}
+
 function platformLabel(platform) {
   return platform || "SIN CONSOLA ASIGNADA";
 }
@@ -227,7 +243,7 @@ function App() {
       const [gamesResult, platformsResult] = await Promise.all([
         supabase
           .from("games")
-          .select("id, title, display_title, studio, platform, genre, status, tag, description, cover_image, backdrop, gallery, is_recommended, game_platforms(platforms(id, name, slug))")
+          .select("id, title, display_title, studio, platform, genre, status, tag, description, cover_image, backdrop, gallery, video_url, is_recommended, game_platforms(platforms(id, name, slug))")
           .order("title", { ascending: true }),
         supabase.from("platforms").select("id, name, slug").order("name", { ascending: true }),
       ]);
@@ -579,7 +595,7 @@ function App() {
       <button className="dialog-close" type="button" aria-label="Cerrar detalles" onClick={() => setDetailsGame(null)}>×</button>
       {detailsGame && <>
         <div className="dialog-art">{safeImage(detailsGame.backdrop || detailsGame.coverImage) && <img src={detailsGame.backdrop || detailsGame.coverImage} alt={detailsGame.title} />}<div className="dialog-art-shade" /></div>
-        <div className="dialog-content"><span className="eyebrow">DETALLES DEL JUEGO</span><h2>{detailsGame.title}</h2><p className="dialog-description">{detailsGame.description || "No hay una descripción disponible para este videojuego todavía."}</p><div className="dialog-facts">{[detailsGame.studio, detailsGame.platform, detailsGame.genre, detailsGame.status].filter(Boolean).map((fact) => <span className="meta-pill" key={fact}>{fact}</span>)}</div><div className="dialog-gallery">{[detailsGame.backdrop, ...(Array.isArray(detailsGame.gallery) ? detailsGame.gallery : [])].filter(safeImage).slice(0, 3).map((src) => <img key={src} src={src} alt={`Imagen de ${detailsGame.title}`} loading="lazy" />)}</div></div>
+        <div className="dialog-content"><span className="eyebrow">DETALLES DEL JUEGO</span><h2>{detailsGame.title}</h2><p className="dialog-description">{detailsGame.description || "No hay una descripción disponible para este videojuego todavía."}</p><div className="dialog-facts">{[detailsGame.studio, detailsGame.platform, detailsGame.genre, detailsGame.status].filter(Boolean).map((fact) => <span className="meta-pill" key={fact}>{fact}</span>)}</div>{youtubeEmbedUrl(detailsGame.video_url) && <div className="dialog-video"><iframe src={youtubeEmbedUrl(detailsGame.video_url)} title={`Gameplay de ${detailsGame.title}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>}<div className="dialog-gallery">{(Array.isArray(detailsGame.gallery) ? detailsGame.gallery : []).filter(safeImage).slice(0, 8).map((src) => <img key={src} src={src} alt={`Gameplay de ${detailsGame.title}`} loading="lazy" />)}</div></div>
       </>}
     </dialog>
   </>;
