@@ -190,7 +190,7 @@ const GameCard = memo(function GameCard({ game, onSelect, selected = false }) {
   const isXbox360 = platformNames.some((name) => name === "Xbox 360");
   const isXboxOne = platformNames.some((name) => name === "Xbox One");
   const isDonkeyKongCountrySNES = game.title === "Donkey Kong Country" && platformNames.includes("Super Nintendo");
-  return <button className={`game-card ${isRetroVertical || isPS5 ? "game-card-vertical" : "game-card-horizontal"} ${isDonkeyKongCountrySNES ? "game-card-dkc-snes" : ""} ${isWiiU ? "game-card-wiiu" : ""} ${isPS2 ? "game-card-ps2" : ""} ${isPS5 ? "game-card-ps5" : ""} ${isSwitch ? "game-card-switch" : ""} ${isXbox360 ? "game-card-xbox360" : ""} ${isXboxOne ? "game-card-xboxone" : ""} ${selected ? "is-selected" : ""}`} type="button"
+  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : "game-card-horizontal"} ${isDonkeyKongCountrySNES ? "game-card-dkc-snes" : ""} ${isWiiU ? "game-card-wiiu" : ""} ${isPS2 ? "game-card-ps2" : ""} ${isPS5 ? "game-card-ps5" : ""} ${isSwitch ? "game-card-switch" : ""} ${isXbox360 ? "game-card-xbox360" : ""} ${isXboxOne ? "game-card-xboxone" : ""} ${selected ? "is-selected" : ""}`} type="button"
     onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
     <GameCover game={game} />
     <div className="game-card-body">
