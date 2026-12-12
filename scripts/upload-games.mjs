@@ -1,0 +1,193 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { createClient } from "@supabase/supabase-js";
+import sharp from "sharp";
+
+const bucket = "game-images";
+const maxBytes = 20 * 1024 * 1024;
+const args = process.argv.slice(2);
+const argValue = (name) => args.find((arg) => arg.startsWith(name + "="))?.slice(name.length + 1);
+const manifestPath = argValue("--manifest");
+const refreshExisting = args.includes("--refresh-covers");
+const dryRun = args.includes("--dry-run");
+
+function loadLocalEnv() {
+  const file = resolve(".env.local");
+  if (!existsSync(file)) return;
+  for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
+    const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+    if (!match || process.env[match[1]]) continue;
+    let value = match[2].trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
+    process.env[match[1]] = value;
+  }
+}
+loadLocalEnv();
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const secretKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!supabaseUrl || !secretKey) throw new Error("Faltan SUPABASE_URL y SUPABASE_SECRET_KEY en .env.local.");
+if (!manifestPath) throw new Error("Uso: node scripts/upload-games.mjs --manifest=./games-manifest.json [--dry-run] [--refresh-covers]");
+const manifest = JSON.parse(readFileSync(resolve(manifestPath), "utf8"));
+if (!manifest.platform?.slug || !Array.isArray(manifest.games) || !manifest.games.length) {
+  throw new Error("El manifiesto debe incluir platform.slug y un array games con al menos un juego.");
+}
+const platformSlug = String(manifest.platform.slug).trim();
+const platformFolder = String(manifest.platform.folder || platformSlug).trim();
+const games = manifest.games;
+const ids = new Set();
+for (const game of games) {
+  for (const key of ["id", "title", "studio", "genre", "coverUrl"]) {
+    if (!game[key] || typeof game[key] !== "string") throw new Error("Cada juego requiere id, title, studio, genre y coverUrl. Error en: " + (game.title || game.id || "juego sin nombre"));
+  }
+  if (ids.has(game.id)) throw new Error("ID repetido en el manifiesto: " + game.id);
+  ids.add(game.id);
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(game.id)) throw new Error("ID no válido: " + game.id + ". Usa minúsculas, números y guiones.");
+  const url = new URL(game.coverUrl);
+  if (url.protocol !== "https:") throw new Error("La carátula debe usar HTTPS: " + game.title);
+}
+
+const supabase = createClient(supabaseUrl, secretKey, { auth: { persistSession: false, autoRefreshToken: false } });
+
+async function prepareCover(game) {
+  const response = await fetch(game.coverUrl, {
+    headers: { "User-Agent": "GameStation-cover-uploader/2.0", ...(game.referer ? { Referer: game.referer } : {}) },
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!response.ok) throw new Error("Descarga fallida para " + game.title + ": HTTP " + response.status);
+  const input = Buffer.from(await response.arrayBuffer());
+  if (!input.length || input.length > maxBytes) throw new Error("Tamaño de imagen no válido para " + game.title);
+  const metadata = await sharp(input, { failOn: "none" }).metadata();
+  if (!metadata.width || !metadata.height) throw new Error("El archivo no es una imagen válida: " + game.title);
+
+  let source = sharp(input, { failOn: "none" }).rotate();
+  const ratio = metadata.width / metadata.height;
+  if (ratio >= 0.82 && ratio <= 1.22 && game.trimWhite !== false) {
+    source = source.trim({ background: { r: 255, g: 255, b: 255 }, threshold: 35 });
+  }
+  const output = await source.resize({
+    width: 600, height: 900, fit: "contain",
+    background: { r: 255, g: 255, b: 255, alpha: 1 }
+  }).webp({ quality: 88, effort: 6, smartSubsample: true }).toBuffer();
+  const resultMeta = await sharp(output).metadata();
+  if (resultMeta.format !== "webp" || resultMeta.width !== 600 || resultMeta.height !== 900) {
+    throw new Error("La conversión WebP no produjo el formato esperado: " + game.title);
+  }
+  return { game, output, width: metadata.width, height: metadata.height };
+}
+
+async function main() {
+  const { data: platform, error: platformError } = await supabase.from("platforms")
+    .select("id,name,slug").eq("slug", platformSlug).maybeSingle();
+  if (platformError) throw platformError;
+  if (!platform) throw new Error("No existe la consola con slug: " + platformSlug);
+
+  const gameIds = games.map((game) => game.id);
+  const titles = games.map((game) => game.title);
+  const [{ data: byId, error: idError }, { data: byTitle, error: titleError }] = await Promise.all([
+    supabase.from("games").select("id,title,platform,cover_image").in("id", gameIds),
+    supabase.from("games").select("id,title,platform,cover_image").in("title", titles)
+  ]);
+  if (idError) throw idError;
+  if (titleError) throw titleError;
+  const { data: relations, error: relationError } = await supabase.from("game_platforms")
+    .select("game_id,platform_id").in("game_id", gameIds);
+  if (relationError) throw relationError;
+
+  const existingById = new Map((byId || []).map((row) => [row.id, row]));
+  const linkedIds = new Set((relations || []).filter((row) => row.platform_id === platform.id).map((row) => row.game_id));
+  const pending = [];
+  for (const game of games) {
+    const row = existingById.get(game.id);
+    const duplicateTitle = (byTitle || []).find((item) => item.title === game.title && item.id !== game.id);
+    if (duplicateTitle) throw new Error("Ya existe otro registro con el título '" + game.title + "' (" + duplicateTitle.id + ").");
+    if (row) {
+      if (row.title !== game.title || row.platform !== platform.name || !linkedIds.has(game.id)) {
+        throw new Error("El registro existente no coincide con la consola o está incompleto: " + game.id);
+      }
+      if (refreshExisting) pending.push(game);
+      else console.log("OMITIDO (ya existe): " + game.title);
+    } else {
+      pending.push(game);
+    }
+  }
+  if (!pending.length) {
+    console.log("No hay juegos pendientes. No se modificó Supabase.");
+    return;
+  }
+
+  console.log("Consola: " + platform.name + " | Juegos por procesar: " + pending.length);
+  const prepared = [];
+  for (const game of pending) {
+    console.log("Validando carátula: " + game.title);
+    const item = await prepareCover(game);
+    prepared.push(item);
+    console.log("OK " + item.width + "x" + item.height + " → " + (item.output.length / 1024).toFixed(0) + " KB WebP");
+  }
+  if (dryRun) {
+    console.log("DRY RUN: validación terminada. No se subió nada ni se modificó la base de datos.");
+    return;
+  }
+
+  const uploadedPaths = [];
+  const insertedIds = [];
+  const previousUrls = new Map((byId || []).filter((row) => pending.some((game) => game.id === row.id)).map((row) => [row.id, row.cover_image]));
+  try {
+    for (const item of prepared) {
+      const suffix = refreshExisting ? "-r" + Date.now() : "";
+      const path = platformFolder + "/" + item.game.id + suffix + ".webp";
+      const { error } = await supabase.storage.from(bucket).upload(path, item.output, {
+        contentType: "image/webp", cacheControl: "31536000", upsert: false
+      });
+      if (error) throw error;
+      uploadedPaths.push(path);
+      item.publicUrl = supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+      console.log("Storage OK: " + path);
+    }
+
+    for (const item of prepared) {
+      const { game, publicUrl } = item;
+      if (existingById.has(game.id)) {
+        const { error } = await supabase.from("games").update({ cover_image: publicUrl }).eq("id", game.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.from("games").insert({
+          id: game.id, title: game.title, studio: game.studio, platform: platform.name,
+          genre: game.genre, cover_image: publicUrl, is_recommended: false
+        });
+        if (error) throw error;
+        insertedIds.push(game.id);
+        const { error: linkError } = await supabase.from("game_platforms").insert({ game_id: game.id, platform_id: platform.id });
+        if (linkError) throw linkError;
+      }
+    }
+
+    const { data: verified, error: verifyError } = await supabase.from("games")
+      .select("id,title,cover_image").in("id", pending.map((game) => game.id));
+    if (verifyError) throw verifyError;
+    if (verified?.length !== pending.length || verified.some((row) => !row.cover_image)) {
+      throw new Error("La verificación final no encontró todos los juegos con carátula.");
+    }
+    console.log("Carga verificada: " + pending.length + " juegos procesados en " + platform.name + ".");
+    for (const row of verified) console.log("OK: " + row.title);
+  } catch (error) {
+    console.error("Falló la operación. Revirtiendo solo los cambios de esta ejecución.");
+    for (const [id, cover_image] of previousUrls) {
+      const { error: restoreError } = await supabase.from("games").update({ cover_image }).eq("id", id);
+      if (restoreError) console.error("No se pudo restaurar " + id + ": " + restoreError.message);
+    }
+    if (insertedIds.length) {
+      await supabase.from("game_platforms").delete().in("game_id", insertedIds);
+      await supabase.from("games").delete().in("id", insertedIds);
+    }
+    if (uploadedPaths.length) {
+      const { error: cleanupError } = await supabase.storage.from(bucket).remove(uploadedPaths);
+      if (cleanupError) console.error("Error limpiando Storage: " + cleanupError.message);
+    }
+    throw error;
+  }
+}
+main().catch((error) => {
+  console.error("ERROR:", error.message);
+  process.exitCode = 1;
+});
