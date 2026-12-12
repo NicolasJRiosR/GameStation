@@ -178,7 +178,7 @@ main { max-width: 1440px; margin: auto; padding: 0 6.2%; }
 .dialog-content h2 { margin: 5px 0 10px; font: 700 32px var(--font-display); }
 .dialog-description { max-width: 650px; color: #a5a8ba; font-size: 13px; line-height: 1.8; }
 .dialog-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.dialog-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 20px; }
+.dialog-video { width: 100%; aspect-ratio: 16/9; margin-top: 20px; overflow: hidden; border-radius: 10px; background: #080a12; }\n.dialog-video iframe { display: block; width: 100%; height: 100%; border: 0; }\n.dialog-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 20px; }
 .dialog-gallery img { width: 100%; aspect-ratio: 16/9; border-radius: 8px; object-fit: cover; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 1200px) { .category-track { grid-auto-columns: 205px; } }
