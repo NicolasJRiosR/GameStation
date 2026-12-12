@@ -58,6 +58,7 @@ const ps2Preset = {
 };
 
 async function collectManifest() {
+  if (args.includes("--ps2")) return ps2Preset;
   if (manifestPath) {
     const absolutePath = resolve(manifestPath);
     if (!existsSync(absolutePath)) {
