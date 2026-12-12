@@ -62,7 +62,7 @@ const ps2Preset = {
 const ps5Preset = {
   platform: { slug: "playstation-5", folder: "playstation-5" },
   games: [
-    { id: "grand-theft-auto-vi", title: "Grand Theft Auto VI", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://www.gtavice.net/images/grand-theft-auto-vi-official-cover-art-hi-res.jpg" },
+    { id: "grand-theft-auto-vi", title: "Grand Theft Auto VI", studio: "Rockstar North", genre: "Acción / Mundo abierto", coverUrl: "https://www.gtavice.net/content/images/grand-theft-auto-vi-official-cover-art-hi-res.jpg" },
     { id: "ea-sports-fc-27", title: "EA SPORTS FC 27", studio: "EA Vancouver / EA Romania", genre: "Deportes / Fútbol", coverUrl: "https://i.ebayimg.com/images/g/Y6cAAeSw2G9qmviA/s-l500.png" },
     { id: "assassins-creed-shadows", title: "Assassin's Creed Shadows", studio: "Ubisoft Quebec", genre: "Acción / Aventura", coverUrl: "https://ggforums.com/api/community/media/b2c89aa1-803f-421b-8d05-62ecad9e2065.webp?download=1" },
     { id: "battlefield-6", title: "Battlefield 6", studio: "DICE", genre: "Acción / Shooter", coverUrl: "https://4kwallpapers.com/images/wallpapers/battlefield-6-1080x1920-25716.jpg" },
