@@ -7,16 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "upload:snes-covers": "node scripts/upload-snes-covers.mjs",
-    "upload:gamecube-covers": "node scripts/upload-gamecube-covers.mjs",
-    "optimize:covers": "node scripts/optimize-covers.mjs",
-    "upload:wiiu-covers": "node scripts/upload-wiiu-covers.mjs",
-    "upload:wiiu-backdrops": "node scripts/upload-wiiu-backdrops.mjs",
-    "upload:wiiu-selected-covers": "node scripts/upload-selected-wiiu-covers.mjs",
-    "upload:switch-covers": "node scripts/upload-switch-covers.mjs",
-    "upload:xbox360-covers": "node scripts/upload-xbox360-covers.mjs",
-    "upload:xboxone-covers": "node scripts/upload-xboxone-covers.mjs",
-    "refresh:xboxone-covers": "node scripts/upload-xboxone-covers.mjs --refresh-covers"
+    "upload:games": "node scripts/upload-games.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",
