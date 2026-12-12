@@ -185,11 +185,12 @@ const GameCard = memo(function GameCard({ game, onSelect, selected = false }) {
   const isRetroVertical = platformNames.some((name) => ["Nintendo 64", "Nintendo GameCube", "Super Nintendo"].includes(name));
   const isWiiU = platformNames.some((name) => name.toLowerCase().includes("wii u"));
   const isPS2 = platformNames.some((name) => name.toLowerCase().includes("playstation 2") || name.toLowerCase() === "ps2");
+  const isPS5 = platformNames.some((name) => name.toLowerCase().includes("playstation 5") || name.toLowerCase() === "ps5");
   const isSwitch = platformNames.some((name) => name === "Nintendo Switch" || name === "Nintendo Switch 2");
   const isXbox360 = platformNames.some((name) => name === "Xbox 360");
   const isXboxOne = platformNames.some((name) => name === "Xbox One");
   const isDonkeyKongCountrySNES = game.title === "Donkey Kong Country" && platformNames.includes("Super Nintendo");
-  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : "game-card-horizontal"} ${isDonkeyKongCountrySNES ? "game-card-dkc-snes" : ""} ${isWiiU ? "game-card-wiiu" : ""} ${isPS2 ? "game-card-ps2" : ""} ${isSwitch ? "game-card-switch" : ""} ${isXbox360 ? "game-card-xbox360" : ""} ${isXboxOne ? "game-card-xboxone" : ""} ${selected ? "is-selected" : ""}`} type="button"
+  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : "game-card-horizontal"} ${isDonkeyKongCountrySNES ? "game-card-dkc-snes" : ""} ${isWiiU ? "game-card-wiiu" : ""} ${isPS2 ? "game-card-ps2" : ""} ${isPS5 ? "game-card-ps5" : ""} ${isSwitch ? "game-card-switch" : ""} ${isXbox360 ? "game-card-xbox360" : ""} ${isXboxOne ? "game-card-xboxone" : ""} ${selected ? "is-selected" : ""}`} type="button"
     onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
     <GameCover game={game} />
     <div className="game-card-body">
