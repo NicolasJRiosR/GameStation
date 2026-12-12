@@ -69,7 +69,7 @@ const ps5Preset = {
     { id: "dragon-ball-sparking-zero", title: "Dragon Ball: Sparking! ZERO", studio: "Spike Chunsoft", genre: "Lucha", coverUrl: "https://gamestop.com.pk/cdn/shop/files/81QsM5cNn5L._AC_SL1500.jpg?v=1730045186" },
     { id: "sekiro-shadows-die-twice", title: "Sekiro: Shadows Die Twice", studio: "FromSoftware", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://m.media-amazon.com/images/M/MV5BN2M3NjUxOTAtYzExZC00ZTZjLWFkODItODI3ODkyMjU0OWYwXkEyXkFqcGc%40._V1_.jpg" },
     { id: "red-dead-redemption-2", title: "Red Dead Redemption 2", studio: "Rockstar Games", genre: "Acción / Aventura", description: "Versión de PlayStation 4 compatible con PlayStation 5 mediante retrocompatibilidad.", coverUrl: "https://img-cdn.heureka.group/v1/9df59d4e-60e7-5e04-9314-2a45669302a7.jpg" },
-    { id: "fortnite", title: "Fortnite", studio: "Epic Games", genre: "Battle Royale / Acción", coverUrl: "https://www.retroplaystationkopen.nl/assets/products/2013266.jpg" }
+    { id: "fortnite", title: "Fortnite", studio: "Epic Games", genre: "Battle Royale / Acción", coverUrl: "https://cdn.mobygames.com/covers/10923177-fortnite-playstation-4-front-cover.jpg" }
   ]
 };
 
