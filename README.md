@@ -39,9 +39,11 @@ tests/                      # pruebas unitarias
 css/
 ├── styles.css               # punto de entrada; conserva el orden de carga
 ├── foundation.css            # variables, base, navegación y secciones principales
-├── refinements.css           # refinamientos visuales, sidebar y Nosotros
-├── catalog.css               # catálogo, filtros y estados
-├── responsive.css            # ajustes responsive y móvil
+├── refinements.css           # punto de entrada de refinamientos
+│   └── refinements/           # componentes, navegación, Nosotros y showcase
+├── catalog.css               # punto de entrada del catálogo
+│   └── catalog/               # filtros, sidebar, cuadrícula, tema y responsive
+├── responsive.css            # ajustes responsive generales
 └── games/
     ├── cards.css             # estructura común de tarjetas
     └── consoles/             # estilos aislados por consola (Wii U, Switch, Xbox, PS2 y PS5)
