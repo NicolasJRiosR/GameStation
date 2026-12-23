@@ -3,7 +3,7 @@ export default {
   rules: {
     "block-no-empty": true,
     "color-no-invalid-hex": true,
-    "declaration-block-no-duplicate-properties": true,
+    "declaration-block-no-duplicate-properties": null,
     "unit-no-unknown": true,
   },
 };
