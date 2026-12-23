@@ -286,7 +286,7 @@ async function main() {
       });
       if (error) throw error;
       uploadedPaths.push(path);
-      item.publicUrl = supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+      item.publicUrl = supabase.storage.from(GAME_IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
       console.log("Storage OK: " + path);
     }
 
@@ -326,7 +326,7 @@ async function main() {
       await supabase.from("games").delete().in("id", insertedIds);
     }
     if (uploadedPaths.length) {
-      const { error: cleanupError } = await supabase.storage.from(bucket).remove(uploadedPaths);
+      const { error: cleanupError } = await supabase.storage.from(GAME_IMAGE_BUCKET).remove(uploadedPaths);
       if (cleanupError) console.error("Error limpiando Storage: " + cleanupError.message);
     }
     throw error;
