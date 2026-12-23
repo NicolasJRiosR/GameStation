@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 const GameDetailsDialog = lazy(() => import("./components/games/GameDetailsDialog.jsx"));
 import { GamePosterThumbnail } from "./components/games/index.js";
