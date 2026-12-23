@@ -57,7 +57,10 @@ function App() {
         if (platformError) console.warn("GameStation: no se pudieron cargar las plataformas.", platformError);
       } catch (error) {
         console.error("GameStation: error cargando los datos del catálogo.", error);
-        if (active) setGamesError("No se pudo cargar la biblioteca. Comprueba tu conexión e inténtalo de nuevo.");
+        if (active) {
+          setGamesError("No se pudo cargar la biblioteca. Comprueba tu conexión e inténtalo de nuevo.");
+          setCatalogLoading(false);
+        }
       } finally {
         if (active) setGamesLoading(false);
       }
