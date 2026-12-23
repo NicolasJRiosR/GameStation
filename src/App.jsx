@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GameCard, GamePosterThumbnail } from "./components/games/index.js";
-import { filterGames, paginateItems } from "./features/games/gameData.js";
+
 import { DEFAULT_POSTER_PALETTE, extractGamePalette } from "./lib/imagePalette.js";
 import { safeImage, youtubeEmbedUrl } from "./lib/media.js";
-import { fetchCatalogData } from "./services/games.service.js";
+import { fetchCatalogData, fetchCatalogPage } from "./services/games.service.js";
 
 const ALL_PLATFORMS_LABEL = "Todas";
 const GENRES = ["Todas", "Acción", "Aventura", "Deportes", "RPG", "Familia", "Carreras", "Disparos", "Lucha", "Estrategia"];
@@ -12,15 +12,26 @@ function platformLabel(platform) {
   return platform || "SIN CONSOLA ASIGNADA";
 }
 
+function getVisiblePages(totalPages, currentPage) {
+  return [...new Set([1, currentPage - 1, currentPage, currentPage + 1, totalPages]
+    .filter((page) => page >= 1 && page <= totalPages))].sort((a, b) => a - b);
+}
+
 function App() {
   const [activePlatform, setActivePlatform] = useState(ALL_PLATFORMS_LABEL);
   const [platforms, setPlatforms] = useState([]);
   const [activeGenre, setActiveGenre] = useState("Todas");
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [sort, setSort] = useState("featured");
   const [currentPage, setCurrentPage] = useState(1);
   const [games, setGames] = useState([]);
+  const [recommendedGames, setRecommendedGames] = useState([]);
+  const [totalGames, setTotalGames] = useState(0);
+  const [filteredTotal, setFilteredTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [gamesLoading, setGamesLoading] = useState(true);
+  const [catalogLoading, setCatalogLoading] = useState(true);
   const [gamesError, setGamesError] = useState("");
   const [activeGame, setActiveGame] = useState(null);
   const [detailsGame, setDetailsGame] = useState(null);
@@ -33,42 +44,63 @@ function App() {
 
   useEffect(() => {
     let active = true;
-    async function loadGames() {
+    async function loadCatalogMetadata() {
       try {
-        const { games: loadedGames, platforms: loadedPlatforms, platformError } = await fetchCatalogData();
+        const { platforms: loadedPlatforms, recommendedGames: loadedRecommended, totalGames: loadedTotal, platformError } = await fetchCatalogData();
         if (!active) return;
-        setGames(loadedGames);
         setPlatforms(loadedPlatforms);
-        setActiveGame(loadedGames.find((game) => game.is_recommended) || null);
+        setRecommendedGames(loadedRecommended);
+        setTotalGames(loadedTotal);
+        setActiveGame(loadedRecommended[0] || null);
         if (platformError) console.warn("GameStation: no se pudieron cargar las plataformas.", platformError);
       } catch (error) {
-        console.error("GameStation: error cargando el catálogo.", error);
+        console.error("GameStation: error cargando los datos del catálogo.", error);
         if (active) setGamesError("No se pudo cargar la biblioteca. Comprueba tu conexión e inténtalo de nuevo.");
       } finally {
         if (active) setGamesLoading(false);
       }
     }
-    loadGames();
+    loadCatalogMetadata();
     return () => { active = false; };
   }, []);
 
-  const recommendedGames = useMemo(() => games.filter((game) => game.is_recommended), [games]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedQuery(query), 250);
+    return () => window.clearTimeout(timer);
+  }, [query]);
 
-  const filteredGames = useMemo(
-    () => filterGames(games, { activePlatform, activeGenre, query, sort }),
-    [games, activePlatform, activeGenre, query, sort]
-  );
-
-  useEffect(() => { setCurrentPage(1); }, [activePlatform, activeGenre, query, sort]);
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activePlatform, activeGenre, query, sort]);
 
   const pageSize = 18;
-  const pageData = useMemo(
-    () => paginateItems(filteredGames, currentPage, pageSize),
-    [filteredGames, currentPage]
-  );
-  const totalPages = pageData.totalPages;
-  const visiblePage = pageData.currentPage;
-  const paginatedGames = pageData.items;
+  const visiblePage = currentPage;
+  const paginatedGames = games;
+
+  useEffect(() => {
+    if (gamesLoading || gamesError) return undefined;
+    let active = true;
+    setCatalogLoading(true);
+    setGamesError("");
+
+    fetchCatalogPage({ activePlatform, activeGenre, query: debouncedQuery, sort, page: currentPage, pageSize })
+      .then((result) => {
+        if (!active) return;
+        setGames(result.games);
+        setFilteredTotal(result.totalCount);
+        setTotalPages(result.totalPages);
+        if (result.currentPage !== currentPage) setCurrentPage(result.currentPage);
+      })
+      .catch((error) => {
+        console.error("GameStation: error consultando una página del catálogo.", error);
+        if (active) setGamesError("No se pudo consultar esta página. Comprueba tu conexión e inténtalo de nuevo.");
+      })
+      .finally(() => {
+        if (active) setCatalogLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [gamesLoading, gamesError, activePlatform, activeGenre, debouncedQuery, sort, currentPage]);
 
   useEffect(() => {
     document.title = "GameStation — Tu universo gamer";
@@ -311,7 +343,7 @@ function App() {
       </section>
 
       <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title">
-        <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{games.length}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
+        <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{totalGames}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
         <div className="mobile-catalog-filters" aria-label="Filtros del catálogo">
           <label className="mobile-catalog-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
           <label>Plataforma<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{[{ name: ALL_PLATFORMS_LABEL, slug: "todas" }, ...platforms].map((platform) => <option key={platform.slug} value={platform.name}>{platform.name}</option>)}</select></label>
@@ -319,23 +351,23 @@ function App() {
           <label>Ordenar<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
           <button type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
         </div>
-        <div className="catalog-status"><span>{filteredGames.length} {filteredGames.length === 1 ? "JUEGO ENCONTRADO" : "JUEGOS ENCONTRADOS"}</span><span className="status-line" /><span>GAMESTATION LIBRARY</span></div>
-        {gamesLoading
+        <div className="catalog-status"><span>{filteredTotal} {filteredTotal === 1 ? "JUEGO ENCONTRADO" : "JUEGOS ENCONTRADOS"}</span><span className="status-line" /><span>GAMESTATION LIBRARY</span></div>
+        {gamesLoading || catalogLoading
           ? <div className="grid"><div className="empty"><strong>Cargando videojuegos…</strong><p>Estamos consultando la biblioteca de GameStation.</p></div></div>
           : gamesError
             ? <div className="grid"><div className="empty"><strong>No se pudo cargar la biblioteca</strong><p>{gamesError}</p></div></div>
-            : games.length === 0
+            : totalGames === 0
               ? <div className="grid"><div className="empty"><strong>La biblioteca está vacía</strong><p>Agrega videojuegos desde tu base de datos de Supabase para mostrarlos aquí.</p></div></div>
-          : filteredGames.length === 0
+          : filteredTotal === 0
             ? <div className="grid"><div className="empty"><strong>No encontramos videojuegos</strong><p>Prueba con otra búsqueda o cambia los filtros seleccionados.</p></div></div>
             : <>
               <div className="grid">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={handleOpenDetails} selected={activeGame?.id === game.id} />)}</div>
               {totalPages > 1 && <nav className="catalog-pagination" aria-label="Paginación del catálogo">
                 <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={visiblePage === 1}>← <span>Anterior</span></button>
-                <div className="page-numbers">{Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => <button type="button" key={page} className={visiblePage === page ? "current" : ""} onClick={() => setCurrentPage(page)} aria-current={visiblePage === page ? "page" : undefined}>{page}</button>)}</div>
+                <div className="page-numbers">{getVisiblePages(totalPages, visiblePage).map((page, index, pages) => <React.Fragment key={page}>{index > 0 && page - pages[index - 1] > 1 && <span className="page-ellipsis" aria-hidden="true">…</span>}<button type="button" className={visiblePage === page ? "current" : ""} onClick={() => setCurrentPage(page)} aria-current={visiblePage === page ? "page" : undefined}>{page}</button></React.Fragment>)}</div>
                 <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={visiblePage === totalPages}><span>Siguiente</span> →</button>
               </nav>}
-              <div className="catalog-page-caption">Mostrando {Math.min((visiblePage - 1) * pageSize + 1, filteredGames.length)}–{Math.min(visiblePage * pageSize, filteredGames.length)} de {filteredGames.length} juegos</div>
+              <div className="catalog-page-caption">Mostrando {Math.min((visiblePage - 1) * pageSize + 1, filteredTotal)}–{Math.min(visiblePage * pageSize, filteredTotal)} de {filteredTotal} juegos</div>
             </>}      </section>
 
 
