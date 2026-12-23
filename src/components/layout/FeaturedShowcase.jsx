@@ -1,3 +1,4 @@
+import React from "react";
 import { GamePosterThumbnail } from "../games/index.js";
 import { platformLabel } from "../../features/games/catalogUtils.js";
 import { safeImage } from "../../lib/media.js";
