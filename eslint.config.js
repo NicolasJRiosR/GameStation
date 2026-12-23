@@ -43,7 +43,7 @@ export default [
       "no-dupe-keys": "error",
       "no-unreachable": "error",
       "no-constant-condition": ["error", { checkLoops: false }],
-      "no-unused-vars": ["warn", { args: "none", varsIgnorePattern: "^_" }],
+      "no-unused-vars": ["warn", { args: "none", varsIgnorePattern: "^[A-Z_]" }],
     },
   },
 ];
