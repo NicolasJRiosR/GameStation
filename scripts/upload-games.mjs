@@ -203,7 +203,7 @@ async function prepareCover(game, platformSlug) {
     background: coverBackground
   }).webp({ quality: COVER_OUTPUT.quality, effort: COVER_OUTPUT.effort, smartSubsample: true }).toBuffer();
   const resultMeta = await sharp(output).metadata();
-  if (resultMeta.format !== "webp" || resultMeta.width !== 600 || resultMeta.height !== 900) {
+  if (resultMeta.format !== COVER_OUTPUT.format || resultMeta.width !== COVER_OUTPUT.width || resultMeta.height !== COVER_OUTPUT.height) {
     throw new Error("La conversión WebP no produjo el formato esperado: " + game.title);
   }
   return { game, output, width: metadata.width, height: metadata.height };
