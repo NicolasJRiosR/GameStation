@@ -4,7 +4,7 @@ const GameDetailsDialog = lazy(() => import("./components/games/GameDetailsDialo
 import { GamePosterThumbnail } from "./components/games/index.js";
 import CatalogSection from "./components/catalog/CatalogSection.jsx";
 import CatalogSidebarFilters from "./components/catalog/CatalogSidebarFilters.jsx";
-import { ALL_PLATFORMS_LABEL, CATALOG_PAGE_SIZE } from "./config/catalog.js";
+import { ALL_GENRES, ALL_PLATFORMS_LABEL, CATALOG_PAGE_SIZE, CATALOG_SORT_OPTIONS } from "./config/catalog.js";
 import { platformLabel } from "./features/games/catalogUtils.js";
 import { DEFAULT_POSTER_PALETTE, extractGamePalette } from "./lib/imagePalette.js";
 import { safeImage } from "./lib/media.js";
@@ -13,10 +13,10 @@ import { fetchCatalogData, fetchCatalogPage } from "./services/games.service.js"
 function App() {
   const [activePlatform, setActivePlatform] = useState(ALL_PLATFORMS_LABEL);
   const [platforms, setPlatforms] = useState([]);
-  const [activeGenre, setActiveGenre] = useState("Todas");
+  const [activeGenre, setActiveGenre] = useState(ALL_GENRES[0]);
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [sort, setSort] = useState("featured");
+  const [sort, setSort] = useState(CATALOG_SORT_OPTIONS[0].value);
   const [currentPage, setCurrentPage] = useState(1);
   const [games, setGames] = useState([]);
   const [recommendedGames, setRecommendedGames] = useState([]);
