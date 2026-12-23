@@ -35,6 +35,8 @@ function App() {
   const [catalogReady, setCatalogReady] = useState(false);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [gamesError, setGamesError] = useState("");
+  const [metadataRetryCount, setMetadataRetryCount] = useState(0);
+  const [pageRetryCount, setPageRetryCount] = useState(0);
   const [activeGame, setActiveGame] = useState(null);
   const [detailsGame, setDetailsGame] = useState(null);
   const [activeNav, setActiveNav] = useState("nosotros");
@@ -46,6 +48,9 @@ function App() {
   useEffect(() => {
     let active = true;
     async function loadCatalogMetadata() {
+      setGamesLoading(true);
+      setCatalogLoading(true);
+      setGamesError("");
       try {
         const { platforms: loadedPlatforms, recommendedGames: loadedRecommended, totalGames: loadedTotal, platformError } = await fetchCatalogData();
         if (!active) return;
@@ -67,7 +72,7 @@ function App() {
     }
     loadCatalogMetadata();
     return () => { active = false; };
-  }, []);
+  }, [metadataRetryCount]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedQuery(query), 250);
@@ -76,7 +81,7 @@ function App() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [activePlatform, activeGenre, query, sort]);
+  }, [activePlatform, activeGenre, debouncedQuery, sort]);
 
   const pageSize = 18;
   const visiblePage = currentPage;
@@ -105,7 +110,7 @@ function App() {
       });
 
     return () => { active = false; };
-  }, [gamesLoading, catalogReady, activePlatform, activeGenre, debouncedQuery, sort, currentPage]);
+  }, [gamesLoading, catalogReady, activePlatform, activeGenre, debouncedQuery, sort, currentPage, pageRetryCount]);
 
   useEffect(() => {
     document.title = "GameStation — Tu universo gamer";
@@ -212,6 +217,10 @@ function App() {
 
   const handleOpenDetails = useCallback((game) => selectGame(game, true), [selectGame]);
   const closeDetails = useCallback(() => setDetailsGame(null), []);
+  const retryCatalog = useCallback(() => {
+    if (!catalogReady) setMetadataRetryCount((count) => count + 1);
+    else setPageRetryCount((count) => count + 1);
+  }, [catalogReady]);
 
   const featuredImage = safeImage(activeGame?.backdrop || activeGame?.coverImage);
 
@@ -346,21 +355,24 @@ function App() {
         </div>
         <div className="catalog-status"><span>{filteredTotal} {filteredTotal === 1 ? "JUEGO ENCONTRADO" : "JUEGOS ENCONTRADOS"}</span><span className="status-line" /><span>GAMESTATION LIBRARY</span></div>
         {gamesLoading || catalogLoading
-          ? <div className="grid"><div className="empty"><strong>Cargando videojuegos…</strong><p>Estamos consultando la biblioteca de GameStation.</p></div></div>
+          ? <div className="catalog-loading" role="status" aria-live="polite" aria-label="Cargando videojuegos">
+              <p>{gamesLoading ? "Preparando la biblioteca…" : "Actualizando resultados…"}</p>
+              <div className="grid catalog-skeleton-grid" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <div className="catalog-skeleton-card" key={index}><div className="catalog-skeleton-cover" /><div className="catalog-skeleton-line" /><div className="catalog-skeleton-line short" /></div>)}</div>
+            </div>
           : gamesError
-            ? <div className="grid"><div className="empty"><strong>No se pudo cargar la biblioteca</strong><p>{gamesError}</p></div></div>
+            ? <div className="grid"><div className="empty" role="alert"><strong>No se pudo cargar la biblioteca</strong><p>{gamesError}</p><button type="button" className="catalog-retry-button" onClick={retryCatalog}>Reintentar</button></div></div>
             : totalGames === 0
               ? <div className="grid"><div className="empty"><strong>La biblioteca está vacía</strong><p>Agrega videojuegos desde tu base de datos de Supabase para mostrarlos aquí.</p></div></div>
           : filteredTotal === 0
-            ? <div className="grid"><div className="empty"><strong>No encontramos videojuegos</strong><p>Prueba con otra búsqueda o cambia los filtros seleccionados.</p></div></div>
+            ? <div className="grid"><div className="empty"><strong>No encontramos videojuegos</strong><p>Prueba con otra búsqueda o cambia los filtros seleccionados.</p><button type="button" className="catalog-retry-button" onClick={() => { setActivePlatform(ALL_PLATFORMS_LABEL); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Ver todos los juegos</button></div></div>
             : <>
-              <div className="grid">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={handleOpenDetails} selected={activeGame?.id === game.id} />)}</div>
+              <div className="grid" aria-live="polite" aria-busy="false">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={handleOpenDetails} selected={activeGame?.id === game.id} />)}</div>
               {totalPages > 1 && <nav className="catalog-pagination" aria-label="Paginación del catálogo">
-                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={visiblePage === 1}>← <span>Anterior</span></button>
-                <div className="page-numbers">{getVisiblePages(totalPages, visiblePage).map((page, index, pages) => <React.Fragment key={page}>{index > 0 && page - pages[index - 1] > 1 && <span className="page-ellipsis" aria-hidden="true">…</span>}<button type="button" className={visiblePage === page ? "current" : ""} onClick={() => setCurrentPage(page)} aria-current={visiblePage === page ? "page" : undefined}>{page}</button></React.Fragment>)}</div>
-                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={visiblePage === totalPages}><span>Siguiente</span> →</button>
+                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={visiblePage === 1 || catalogLoading} aria-label="Página anterior">← <span>Anterior</span></button>
+                <div className="page-numbers" aria-label={`Página ${visiblePage} de ${totalPages}`}>{getVisiblePages(totalPages, visiblePage).map((page, index, pages) => <React.Fragment key={page}>{index > 0 && page - pages[index - 1] > 1 && <span className="page-ellipsis" aria-hidden="true">…</span>}<button type="button" className={visiblePage === page ? "current" : ""} onClick={() => setCurrentPage(page)} disabled={catalogLoading} aria-label={`Ir a la página ${page}`} aria-current={visiblePage === page ? "page" : undefined}>{page}</button></React.Fragment>)}</div>
+                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={visiblePage === totalPages || catalogLoading} aria-label="Página siguiente"><span>Siguiente</span> →</button>
               </nav>}
-              <div className="catalog-page-caption">Mostrando {Math.min((visiblePage - 1) * pageSize + 1, filteredTotal)}–{Math.min(visiblePage * pageSize, filteredTotal)} de {filteredTotal} juegos</div>
+              <div className="catalog-page-caption" aria-live="polite">Mostrando {Math.min((visiblePage - 1) * pageSize + 1, filteredTotal)}–{Math.min(visiblePage * pageSize, filteredTotal)} de {filteredTotal} juegos</div>
             </>}      </section>
 
 
