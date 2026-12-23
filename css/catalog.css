@@ -1,6 +1,6 @@
 /* Punto de entrada modular. Mantener el orden de imports para conservar la cascada original. */
-@import "./filters-and-shell.css";
-@import "./sidebar-filters.css";
-@import "./grid-and-layout.css";
-@import "./visual-theme.css";
-@import "./responsive.css";
+@import "./catalog/filters-and-shell.css";
+@import "./catalog/sidebar-filters.css";
+@import "./catalog/grid-and-layout.css";
+@import "./catalog/visual-theme.css";
+@import "./catalog/responsive.css";
