@@ -4,12 +4,13 @@ import { safeImage } from "../../lib/media.js";
 
 export default function FeaturedShowcase({
   activeGame,
-  featuredImage,
   posterPalette,
   recommendedGames,
   selectGame,
   setDetailsGame,
 }) {
+  const featuredImage = safeImage(activeGame?.backdrop || activeGame?.coverImage);
+
   return (
       <section className="featured-section game-showcase" id="populares" aria-label="Juegos recomendados" style={{ "--poster-accent": posterPalette.accent, "--poster-secondary": posterPalette.secondary, "--poster-base": posterPalette.base, "--poster-ink": posterPalette.ink }}>
         <div
