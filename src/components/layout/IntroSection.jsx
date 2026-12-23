@@ -1,3 +1,4 @@
+import React from "react";
 export default function IntroSection() {
   return (
       <div className="about-experience" id="nosotros">
