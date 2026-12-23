@@ -1,0 +1,160 @@
+/* Filtros integrados en la barra lateral expandida, sin panel flotante */
+@media (min-width: 641px) {
+  .sidebar {
+    transition: width .28s ease, box-shadow .28s ease;
+  }
+
+  .sidebar:has(.sidebar-catalog-filters) {
+    width: 306px;
+    align-items: stretch;
+    gap: 18px;
+    padding: 18px 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #211812f7;
+    border-right-color: #8a654b55;
+    box-shadow: 18px 0 48px #100a0680;
+  }
+
+  .sidebar:has(.sidebar-catalog-filters) .sidebar-brand {
+    align-self: center;
+  }
+
+  .sidebar:has(.sidebar-catalog-filters) .sidebar-nav {
+    flex: 0 0 auto;
+    width: 100%;
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .sidebar:has(.sidebar-catalog-filters) .sidebar-link {
+    flex-direction: row;
+    justify-content: flex-start;
+    min-height: 43px;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .sidebar:has(.sidebar-catalog-filters) .sidebar-icon {
+    width: 22px;
+    font-size: 19px;
+    text-align: center;
+  }
+
+  .sidebar-catalog-filters {
+    position: static;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    display: grid;
+    gap: 13px;
+    padding: 16px 12px;
+    transform: none;
+    animation: sidebar-filter-in .24s ease both;
+  }
+
+  .sidebar:has(.sidebar-catalog-filters) .sidebar-bottom {
+    display: none;
+  }
+
+  /* La barra se superpone; el main conserva siempre su margen base. */
+  main {
+    margin-left: 92px;
+    transition: none;
+  }
+
+  body:has(.sidebar-catalog-filters) .catalog-section {
+    padding-left: 214px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sidebar-catalog-filters {
+    position: fixed;
+    z-index: 50;
+    right: 12px;
+    bottom: 82px;
+    left: 12px;
+    width: auto;
+    max-height: min(65vh, 470px);
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    transform: none;
+    animation: mobile-filters-in .22s ease both;
+  }
+
+  .sidebar-catalog-filters .sidebar-filter-heading,
+  .sidebar-catalog-filters .sidebar-search,
+  .sidebar-catalog-filters .sidebar-clear-filters {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  main {
+    transition: none !important;
+  }
+}
+
+/* La barra expandida ocupa su espacio visual sin recalcular el ancho de la página. */
+@media (min-width: 641px) {
+  .sidebar:has(.sidebar-catalog-filters) {
+    position: fixed;
+    left: 0;
+    width: 306px;
+    z-index: 60;
+    flex: 0 0 306px;
+  }
+
+  body:has(.sidebar-catalog-filters) main {
+    margin-left: 92px !important;
+    transition: none !important;
+  }
+
+  body:has(.sidebar-catalog-filters) .catalog-section {
+    box-sizing: border-box;
+    padding-left: 214px;
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(.sidebar-catalog-filters) .catalog-section {
+    padding-left: 0;
+  }
+}
+
+
+/* Mantener el catálogo como sección activa aunque los filtros no encuentren juegos. */
+@media (min-width: 641px) {
+  .catalog-section {
+    min-height: max(680px, calc(100vh - 40px));
+    min-height: max(680px, calc(100svh - 40px));
+  }
+
+  .catalog-section .empty {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .catalog-section {
+    min-height: max(620px, calc(100svh - 100px));
+  }
+
+  .catalog-section .empty {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
