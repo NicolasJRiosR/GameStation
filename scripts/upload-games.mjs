@@ -4,9 +4,8 @@ import { createInterface } from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 import { createClient } from "@supabase/supabase-js";
 import sharp from "sharp";
+import { COVER_OUTPUT, GAME_IMAGE_BUCKET, MAX_SOURCE_IMAGE_BYTES } from "./upload-config.mjs";
 
-const bucket = "game-images";
-const maxBytes = 20 * 1024 * 1024;
 const args = process.argv.slice(2);
 const argValue = (name) => args.find((arg) => arg.startsWith(name + "="))?.slice(name.length + 1);
 const manifestPath = argValue("--manifest");
@@ -166,7 +165,7 @@ async function prepareCover(game, platformSlug) {
       });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const candidate = Buffer.from(await response.arrayBuffer());
-      if (!candidate.length || candidate.length > maxBytes) throw new Error("tamaño de archivo no válido");
+      if (!candidate.length || candidate.length > MAX_SOURCE_IMAGE_BYTES) throw new Error("tamaño de archivo no válido");
       const candidateMeta = await sharp(candidate, { failOn: "none" }).metadata();
       if (!candidateMeta.width || !candidateMeta.height) throw new Error("el archivo no es una imagen válida");
       const portraitRatio = candidateMeta.width / candidateMeta.height;
@@ -200,9 +199,9 @@ async function prepareCover(game, platformSlug) {
     ? { r: 244, g: 248, b: 255, alpha: 1 }
     : { r: 16, g: 30, b: 70, alpha: 1 };
   const output = await source.resize({
-    width: 600, height: 900, fit: "contain",
+    width: COVER_OUTPUT.width, height: COVER_OUTPUT.height, fit: "contain",
     background: coverBackground
-  }).webp({ quality: 90, effort: 6, smartSubsample: true }).toBuffer();
+  }).webp({ quality: COVER_OUTPUT.quality, effort: COVER_OUTPUT.effort, smartSubsample: true }).toBuffer();
   const resultMeta = await sharp(output).metadata();
   if (resultMeta.format !== "webp" || resultMeta.width !== 600 || resultMeta.height !== 900) {
     throw new Error("La conversión WebP no produjo el formato esperado: " + game.title);
@@ -282,8 +281,8 @@ async function main() {
     for (const item of prepared) {
       const suffix = refreshExisting ? "-r" + Date.now() : "";
       const path = platformFolder + "/" + item.game.id + suffix + ".webp";
-      const { error } = await supabase.storage.from(bucket).upload(path, item.output, {
-        contentType: "image/webp", cacheControl: "31536000", upsert: false
+      const { error } = await supabase.storage.from(GAME_IMAGE_BUCKET).upload(path, item.output, {
+        contentType: "image/webp", cacheControl: COVER_OUTPUT.cacheControl, upsert: false
       });
       if (error) throw error;
       uploadedPaths.push(path);
