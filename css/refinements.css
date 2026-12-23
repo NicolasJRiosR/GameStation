@@ -1,8 +1,8 @@
 /* Punto de entrada modular. Mantener el orden de imports para conservar la cascada original. */
-@import "./components.css";
-@import "./navigation.css";
-@import "./about.css";
-@import "./showcase.css";
-@import "./transitions.css";
-@import "./showcase-details.css";
-@import "./catalog-alignment.css";
+@import "./refinements/components.css";
+@import "./refinements/navigation.css";
+@import "./refinements/about.css";
+@import "./refinements/showcase.css";
+@import "./refinements/transitions.css";
+@import "./refinements/showcase-details.css";
+@import "./refinements/catalog-alignment.css";
