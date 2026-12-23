@@ -1,22 +1,14 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 const GameDetailsDialog = lazy(() => import("./components/games/GameDetailsDialog.jsx"));
-import { GameCard, GamePosterThumbnail } from "./components/games/index.js";
+import { GamePosterThumbnail } from "./components/games/index.js";
+import CatalogSection from "./components/catalog/CatalogSection.jsx";
+import CatalogSidebarFilters from "./components/catalog/CatalogSidebarFilters.jsx";
+import { ALL_PLATFORMS_LABEL, CATALOG_PAGE_SIZE } from "./config/catalog.js";
+import { platformLabel } from "./features/games/catalogUtils.js";
 import { DEFAULT_POSTER_PALETTE, extractGamePalette } from "./lib/imagePalette.js";
 import { safeImage } from "./lib/media.js";
 import { fetchCatalogData, fetchCatalogPage } from "./services/games.service.js";
-
-const ALL_PLATFORMS_LABEL = "Todas";
-const GENRES = ["Todas", "Acción", "Aventura", "Deportes", "RPG", "Familia", "Carreras", "Disparos", "Lucha", "Estrategia"];
-
-function platformLabel(platform) {
-  return platform || "SIN CONSOLA ASIGNADA";
-}
-
-function getVisiblePages(totalPages, currentPage) {
-  return [...new Set([1, currentPage - 1, currentPage, currentPage + 1, totalPages]
-    .filter((page) => page >= 1 && page <= totalPages))].sort((a, b) => a - b);
-}
 
 function App() {
   const [activePlatform, setActivePlatform] = useState(ALL_PLATFORMS_LABEL);
@@ -83,7 +75,7 @@ function App() {
     setCurrentPage(1);
   }, [activePlatform, activeGenre, debouncedQuery, sort]);
 
-  const pageSize = 18;
+  const pageSize = CATALOG_PAGE_SIZE;
   const visiblePage = currentPage;
   const paginatedGames = games;
 
@@ -248,14 +240,18 @@ function App() {
         <a className={`sidebar-link ${activeNav === "populares" ? "active" : ""}`} href="#populares"><span className="sidebar-icon" aria-hidden="true">★</span><span>Juegos recomendados</span></a>
         <a className={`sidebar-link ${activeNav === "catalogo" ? "active" : ""}`} href="#catalogo"><span className="sidebar-icon" aria-hidden="true">▦</span><span>Catálogo</span></a>
       </nav>
-      {activeNav === "catalogo" && <div className={`sidebar-catalog-filters ${showMobileFilters ? "is-open" : ""}`} aria-label="Filtros del catálogo">
-        <div className="sidebar-filter-heading"><span>EXPLORAR</span><strong>Filtros</strong></div>
-        <label className="sidebar-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
-        <label className="sidebar-filter-label">PLATAFORMA<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{[{ name: ALL_PLATFORMS_LABEL, slug: "todas" }, ...platforms].map((platform) => <option key={platform.slug} value={platform.name}>{platform.name}</option>)}</select></label>
-        <label className="sidebar-filter-label">GÉNERO<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
-        <label className="sidebar-filter-label">ORDENAR<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
-        <button className="sidebar-clear-filters" type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
-      </div>}
+      {activeNav === "catalogo" && <CatalogSidebarFilters
+        activePlatform={activePlatform}
+        activeGenre={activeGenre}
+        platforms={platforms}
+        query={query}
+        setActivePlatform={setActivePlatform}
+        setActiveGenre={setActiveGenre}
+        setQuery={setQuery}
+        sort={sort}
+        setSort={setSort}
+        showMobileFilters={showMobileFilters}
+      />}
       <div className="sidebar-social-links" aria-label="Redes sociales">
         <a href="https://www.facebook.com/share/1GhnN3LmMg/?mibextid=wwXIfr" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8.2h2.8l.42-3.2H13.5V7.56c0-.93.26-1.56 1.6-1.56h1.72V3.14C16.52 3.05 15.53 3 14.38 3c-2.7 0-4.55 1.65-4.55 4.68V9.6H7v3.2h2.83V21h3.67Z"/></svg>
@@ -344,37 +340,30 @@ function App() {
         </div>}
       </section>
 
-      <section className="catalog-section" id="catalogo" aria-labelledby="catalog-title">
-        <div className="section-heading catalog-heading"><div><span className="eyebrow">ENCUENTRA TU PARTIDA</span><h2 id="catalog-title">Explora el catálogo</h2><p className="section-description">Una biblioteca para cada tipo de jugador.</p></div><div className="catalog-total"><strong>{totalGames}</strong><span>JUEGOS<br />EN BIBLIOTECA</span></div></div>
-        <div className="mobile-catalog-filters" aria-label="Filtros del catálogo">
-          <label className="mobile-catalog-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
-          <label>Plataforma<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{[{ name: ALL_PLATFORMS_LABEL, slug: "todas" }, ...platforms].map((platform) => <option key={platform.slug} value={platform.name}>{platform.name}</option>)}</select></label>
-          <label>Género<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
-          <label>Ordenar<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
-          <button type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
-        </div>
-        <div className="catalog-status"><span>{filteredTotal} {filteredTotal === 1 ? "JUEGO ENCONTRADO" : "JUEGOS ENCONTRADOS"}</span><span className="status-line" /><span>GAMESTATION LIBRARY</span></div>
-        {gamesLoading || catalogLoading
-          ? <div className="catalog-loading" role="status" aria-live="polite" aria-label="Cargando videojuegos">
-              <p>{gamesLoading ? "Preparando la biblioteca…" : "Actualizando resultados…"}</p>
-              <div className="grid catalog-skeleton-grid" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <div className="catalog-skeleton-card" key={index}><div className="catalog-skeleton-cover" /><div className="catalog-skeleton-line" /><div className="catalog-skeleton-line short" /></div>)}</div>
-            </div>
-          : gamesError
-            ? <div className="grid"><div className="empty" role="alert"><strong>No se pudo cargar la biblioteca</strong><p>{gamesError}</p><button type="button" className="catalog-retry-button" onClick={retryCatalog}>Reintentar</button></div></div>
-            : totalGames === 0
-              ? <div className="grid"><div className="empty"><strong>La biblioteca está vacía</strong><p>Agrega videojuegos desde tu base de datos de Supabase para mostrarlos aquí.</p></div></div>
-          : filteredTotal === 0
-            ? <div className="grid"><div className="empty"><strong>No encontramos videojuegos</strong><p>Prueba con otra búsqueda o cambia los filtros seleccionados.</p><button type="button" className="catalog-retry-button" onClick={() => { setActivePlatform(ALL_PLATFORMS_LABEL); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Ver todos los juegos</button></div></div>
-            : <>
-              <div className="grid" aria-live="polite" aria-busy="false">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={handleOpenDetails} selected={activeGame?.id === game.id} />)}</div>
-              {totalPages > 1 && <nav className="catalog-pagination" aria-label="Paginación del catálogo">
-                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={visiblePage === 1 || catalogLoading} aria-label="Página anterior">← <span>Anterior</span></button>
-                <div className="page-numbers" aria-label={`Página ${visiblePage} de ${totalPages}`}>{getVisiblePages(totalPages, visiblePage).map((page, index, pages) => <React.Fragment key={page}>{index > 0 && page - pages[index - 1] > 1 && <span className="page-ellipsis" aria-hidden="true">…</span>}<button type="button" className={visiblePage === page ? "current" : ""} onClick={() => setCurrentPage(page)} disabled={catalogLoading} aria-label={`Ir a la página ${page}`} aria-current={visiblePage === page ? "page" : undefined}>{page}</button></React.Fragment>)}</div>
-                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={visiblePage === totalPages || catalogLoading} aria-label="Página siguiente"><span>Siguiente</span> →</button>
-              </nav>}
-              <div className="catalog-page-caption" aria-live="polite">Mostrando {Math.min((visiblePage - 1) * pageSize + 1, filteredTotal)}–{Math.min(visiblePage * pageSize, filteredTotal)} de {filteredTotal} juegos</div>
-            </>}      </section>
-
+      <CatalogSection
+        activePlatform={activePlatform}
+        activeGenre={activeGenre}
+        query={query}
+        sort={sort}
+        platforms={platforms}
+        setActivePlatform={setActivePlatform}
+        setActiveGenre={setActiveGenre}
+        setQuery={setQuery}
+        setSort={setSort}
+        totalGames={totalGames}
+        filteredTotal={filteredTotal}
+        gamesLoading={gamesLoading}
+        catalogLoading={catalogLoading}
+        gamesError={gamesError}
+        retryCatalog={retryCatalog}
+        games={paginatedGames}
+        handleOpenDetails={handleOpenDetails}
+        activeGame={activeGame}
+        currentPage={visiblePage}
+        setCurrentPage={setCurrentPage}
+        totalPages={totalPages}
+        pageSize={pageSize}
+      />
 
       <footer className="footer"><a className="brand footer-brand" href="#inicio" aria-label="GameStation, inicio"><img className="footer-logo" src="/images/logo-gamestation.png" alt="GameStation" /></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
     </main>
