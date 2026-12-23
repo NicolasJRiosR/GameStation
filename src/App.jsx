@@ -229,8 +229,8 @@ function App() {
     <div className="ambient ambient-two" aria-hidden="true" />
     <header className="responsive-topbar">
       <a className="responsive-logo-slot" href="#inicio" aria-label="GameStation, inicio">
-        {/* Coloca tu logo en public/images/logo-gamestation.png y descomenta esta imagen. */}
-        <img src="/images/logo-gamestation.png" alt="GameStation" />
+        
+        <img src={`${import.meta.env.BASE_URL}images/logo-gamestation.png`} alt="GameStation" />
       </a>
       <nav className="responsive-nav" aria-label="Navegación móvil">
         <a href="#nosotros">Nosotros</a>
@@ -240,8 +240,8 @@ function App() {
     </header>
     <aside className="sidebar" aria-label="Navegación principal">
       <a className="sidebar-brand" href="#inicio" aria-label="GameStation, inicio">
-        {/* Coloca tu archivo en public/images/logo-gamestation.png y descomenta la imagen para mostrarlo. */}
-        <img className="sidebar-logo" src="/images/logo-gamestation.png" alt="GameStation" />
+        
+        <img className="sidebar-logo" src={`${import.meta.env.BASE_URL}images/logo-gamestation.png`} alt="GameStation" />
       </a>
       <nav className="sidebar-nav">
         <a className={`sidebar-link ${activeNav === "nosotros" ? "active" : ""}`} href="#nosotros"><span className="sidebar-icon" aria-hidden="true">⌂</span><span>Nosotros</span></a>
@@ -376,7 +376,7 @@ function App() {
             </>}      </section>
 
 
-      <footer className="footer"><a className="brand footer-brand" href="#inicio" aria-label="GameStation, inicio"><img className="footer-logo" src="/images/logo-gamestation.png" alt="GameStation" /></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
+      <footer className="footer"><a className="brand footer-brand" href="#inicio" aria-label="GameStation, inicio"><img className="footer-logo" src={`${import.meta.env.BASE_URL}images/logo-gamestation.png`} alt="GameStation" /></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
     </main>
 
     {detailsGame && <Suspense fallback={null}>
