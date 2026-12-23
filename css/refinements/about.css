@@ -1,0 +1,422 @@
+/* Experiencia independiente: Nosotros */
+.about-experience {
+  position: relative;
+  isolation: isolate;
+  margin: 0 -7.1%;
+  padding: 0 7.1% 54px;
+  overflow: hidden;
+  color: #f7f7f7;
+  background: #050505;
+}
+.about-experience::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 82% 35%, #ffffff12, transparent 34%),
+    linear-gradient(180deg, #05050500 0%, #050505 88%);
+}
+.about-experience .intro {
+  min-height: min(790px, calc(100svh - 24px));
+  display: flex;
+  align-items: center;
+  padding: 90px 0 110px;
+  border: 0;
+  background:
+    linear-gradient(90deg, #050505f2 0%, #050505d9 35%, #05050570 68%, #05050555 100%),
+    linear-gradient(0deg, #050505 0%, transparent 36%, #05050555 100%),
+    url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=2200&q=85") center 48% / cover no-repeat;
+}
+.about-experience .intro-copy {
+  width: min(720px, 72%);
+  max-width: 720px;
+  padding: 20px 0;
+  animation: rise-in .8s both;
+}
+.about-experience .eyebrow {
+  color: #dedede;
+  letter-spacing: .24em;
+}
+.about-experience .eyebrow-line {
+  background: #fff;
+  box-shadow: 0 0 12px #ffffff80;
+}
+.about-experience .intro h1 {
+  max-width: 760px;
+  margin: 25px 0;
+  color: #fff;
+  font-size: clamp(52px, 7.2vw, 100px);
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+.about-experience .intro h1 span {
+  color: #bdbdbd;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.about-experience .intro-copy > p {
+  max-width: 550px;
+  color: #d0d0d0;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.about-experience .intro-actions { gap: 30px; margin-top: 36px; }
+.about-experience .button-primary {
+  min-height: 51px;
+  padding: 0 23px;
+  border-radius: 2px;
+  background: #fff;
+  color: #080808;
+  box-shadow: none;
+}
+.about-experience .button-primary:hover:not(:disabled) {
+  background: #dcdcdc;
+  box-shadow: 0 12px 35px #0008;
+}
+.about-experience .text-link { color: #fff; }
+.about-experience .text-link span { color: #fff; }
+.about-experience .intro-visual { display: none; }
+.about-experience .intro-bottom {
+  bottom: 32px;
+  color: #d1d1d1;
+}
+.about-experience .scroll-cue i { background: linear-gradient(90deg, #fff, transparent); }
+.about-experience .community-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(22px, 4vw, 58px);
+  margin: 0;
+  padding: 65px 0 35px;
+  border-top: 1px solid #ffffff40;
+  border-bottom: 1px solid #ffffff40;
+  background: transparent;
+}
+.about-experience .brandmark.large {
+  width: 86px;
+  height: 86px;
+  border: 1px solid #ffffff80;
+  border-radius: 0;
+  background: #fff;
+  color: #050505;
+}
+.about-experience .brandmark.large > span { color: #050505; }
+.about-experience .community-copy .eyebrow { color: #bcbcbc; }
+.about-experience .community-copy h2 {
+  margin: 8px 0 10px;
+  color: #fff;
+  font-size: clamp(28px, 3.4vw, 43px);
+}
+.about-experience .community-copy h2 span { color: #bdbdbd; }
+.about-experience .community-copy p {
+  max-width: 560px;
+  color: #bdbdbd;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.about-experience .social-block { min-width: 210px; }
+.about-experience .social-title {
+  color: #bdbdbd;
+  letter-spacing: .17em;
+}
+.about-experience .social-links { gap: 9px; }
+.about-experience .social-links a {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff65;
+  border-radius: 0;
+  background: transparent;
+}
+.about-experience .social-links a:hover {
+  border-color: #fff;
+  background: #ffffff;
+}
+.about-experience .social-links a:hover img {
+  filter: invert(1);
+}
+.about-experience .social-links img { width: 17px; height: 17px; }
+@media (max-width: 900px) {
+  .about-experience { margin-right: -4.5%; margin-left: -4.5%; padding-right: 4.5%; padding-left: 4.5%; }
+  .about-experience .community-section { grid-template-columns: auto 1fr; }
+  .about-experience .social-block { grid-column: 2; }
+}
+@media (max-width: 650px) {
+  .about-experience { margin-right: -18px; margin-left: -18px; padding-right: 18px; padding-left: 18px; padding-bottom: 35px; }
+  .about-experience .intro {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    padding: 72px 0 88px;
+    background-position: 58% center;
+  }
+  .about-experience .intro-copy { width: 100%; }
+  .about-experience .intro h1 { font-size: clamp(46px, 13vw, 68px); }
+  .about-experience .intro-copy > p { font-size: 13px; }
+  .about-experience .intro-bottom { bottom: 20px; }
+  .about-experience .community-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 37px 0 28px;
+  }
+  .about-experience .brandmark.large { width: 58px; height: 58px; }
+  .about-experience .brandmark.large > span { font-size: 36px; }
+  .about-experience .social-block { grid-column: 1; }
+}
+
+
+/* Nosotros: paleta invertida + fotografía del espacio GameStation */
+.about-experience {
+  color: #080808;
+  background: #fff;
+}
+.about-experience::before {
+  background: linear-gradient(180deg, #ffffff00 0%, #fff 100%);
+}
+.about-experience .intro {
+  background:
+    linear-gradient(90deg, #fffffff2 0%, #ffffffe0 31%, #ffffff91 58%, #ffffff12 100%),
+    linear-gradient(0deg, #fff 0%, #ffffff00 27%, #ffffff18 100%),
+    url("/images/nosotros-gamestation.webp") center / cover no-repeat;
+  border: 0;
+}
+.about-experience .eyebrow,
+.about-experience .intro h1,
+.about-experience .intro-copy > p,
+.about-experience .text-link,
+.about-experience .intro-bottom {
+  color: #090909;
+}
+.about-experience .eyebrow-line,
+.about-experience .scroll-cue i {
+  background: #090909;
+  box-shadow: none;
+}
+.about-experience .intro h1 span {
+  color: #555;
+  -webkit-text-fill-color: currentColor;
+}
+.about-experience .button-primary {
+  background: #080808;
+  color: #fff;
+  border: 1px solid #080808;
+}
+.about-experience .button-primary:hover:not(:disabled) {
+  background: #333;
+  color: #fff;
+}
+.about-experience .text-link span { color: #090909; }
+.about-experience .community-section {
+  color: #080808;
+  border-top-color: #111;
+  border-bottom-color: #111;
+  background: #fff;
+}
+.about-experience .brandmark.large {
+  border: 1px solid #080808;
+  background: #080808;
+  color: #fff;
+}
+.about-experience .brandmark.large > span { color: #fff; }
+.about-experience .community-copy .eyebrow,
+.about-experience .community-copy h2,
+.about-experience .community-copy p,
+.about-experience .social-title { color: #111; }
+.about-experience .community-copy h2 span { color: #555; }
+.about-experience .social-links a {
+  border-color: #111;
+  background: #080808;
+}
+.about-experience .social-links img { filter: none; }
+.about-experience .social-links a:hover {
+  background: #fff;
+  border-color: #080808;
+}
+.about-experience .social-links a:hover img { filter: invert(1); }
+@media (max-width: 650px) {
+  .about-experience .intro {
+    background:
+      linear-gradient(90deg, #fffffff0 0%, #ffffffd9 58%, #ffffff70 100%),
+      linear-gradient(0deg, #fff 0%, transparent 35%),
+      url("/images/nosotros-gamestation.webp") 58% center / cover no-repeat;
+  }
+}
+
+
+/* Refinamiento visual del hero de Nosotros: foto nítida y degradado localizado */
+.about-experience .intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(860px, calc(100svh - 20px));
+  background: #fff;
+}
+.about-experience .intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/images/nosotros-gamestation.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 56%;
+  filter: contrast(1.13) saturate(1.12) brightness(.99);
+  transform: scale(1.005);
+}
+.about-experience .intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      #fffffff7 0%,
+      #ffffffe8 23%,
+      #ffffffae 43%,
+      #ffffff4a 59%,
+      #ffffff08 76%,
+      #ffffff00 100%),
+    linear-gradient(0deg, #fff 0%, #ffffff00 15%);
+}
+.about-experience .intro-copy {
+  width: min(940px, 82%);
+  max-width: 940px;
+}
+.about-experience .intro h1 {
+  max-width: 940px;
+  font-size: clamp(50px, 6.2vw, 88px);
+  line-height: 1.01;
+  letter-spacing: -.068em;
+}
+.about-experience .intro h1 span {
+  color: #242424;
+}
+.about-experience .intro-copy > p {
+  max-width: 580px;
+  color: #171717;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.about-experience .intro-bottom {
+  color: #171717;
+}
+@media (max-width: 900px) {
+  .about-experience .intro-copy {
+    width: min(760px, 88%);
+  }
+  .about-experience .intro h1 {
+    font-size: clamp(48px, 7.6vw, 76px);
+  }
+  .about-experience .intro::after {
+    background:
+      linear-gradient(90deg, #fffffff5 0%, #ffffffdf 34%, #ffffff9c 63%, #ffffff28 100%),
+      linear-gradient(0deg, #fff 0%, #ffffff00 13%);
+  }
+}
+@media (max-width: 650px) {
+  .about-experience .intro {
+    min-height: 720px;
+    background: #fff;
+  }
+  .about-experience .intro::before {
+    background-position: 61% center;
+    filter: contrast(1.1) saturate(1.08) brightness(.98);
+  }
+  .about-experience .intro::after {
+    background:
+      linear-gradient(90deg, #fffffff2 0%, #ffffffdf 40%, #ffffffa8 72%, #ffffff79 100%),
+      linear-gradient(0deg, #fff 0%, #ffffff00 21%);
+  }
+  .about-experience .intro-copy {
+    width: 100%;
+    max-width: 100%;
+  }
+  .about-experience .intro h1 {
+    font-size: clamp(44px, 11.5vw, 66px);
+  }
+}
+
+/* Fondo de Nosotros: cubrir también el padding derecho del contenedor principal */
+@media (min-width: 651px) {
+  .about-experience {
+    width: calc(100vw - 92px + 6.2%);
+    max-width: none;
+    margin-right: 0;
+  }
+}
+@media (max-width: 650px) {
+  .about-experience {
+    width: 100vw;
+    max-width: none;
+    margin-left: -18px;
+    margin-right: -18px;
+  }
+}
+
+
+/* Ajuste definitivo: hero de Nosotros a ancho completo y foto sin velo excesivo */
+@media (min-width: 651px) {
+  .about-experience {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+  }
+}
+.about-experience .intro::before {
+  background-image: url("/images/nosotros-gamestation.webp");
+  background-size: cover;
+  background-position: center 54%;
+  filter: contrast(1.08) saturate(1.08) brightness(1);
+}
+.about-experience .intro::after {
+  background:
+    linear-gradient(90deg,
+      #fffffff5 0%,
+      #ffffffe8 24%,
+      #ffffffb8 39%,
+      #ffffff62 52%,
+      #ffffff18 66%,
+      #ffffff00 78%),
+    linear-gradient(0deg, #fff 0%, #ffffff00 13%);
+}
+@media (max-width: 900px) and (min-width: 651px) {
+  .about-experience .intro::after {
+    background:
+      linear-gradient(90deg, #fffffff0 0%, #ffffffd9 35%, #ffffff78 58%, #ffffff12 82%, transparent 100%),
+      linear-gradient(0deg, #fff 0%, transparent 12%);
+  }
+}
+@media (max-width: 650px) {
+  .about-experience .intro::before {
+    background-position: 61% center;
+  }
+  .about-experience .intro::after {
+    background:
+      linear-gradient(90deg, #fffffff0 0%, #ffffffd8 40%, #ffffffa0 72%, #ffffff70 100%),
+      linear-gradient(0deg, #fff 0%, transparent 18%);
+  }
+}
+
+
+/* Corrección de alineación: Nosotros empieza justo después del sidebar */
+@media (min-width: 651px) {
+  .about-experience {
+    width: calc(100vw - 92px);
+    max-width: none;
+    margin-left: -7.1%;
+    margin-right: 0;
+  }
+}
+@media (max-width: 650px) {
+  .about-experience {
+    width: 100vw;
+    margin-left: -18px;
+    margin-right: -18px;
+  }
+}
+
+
