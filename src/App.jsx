@@ -3,7 +3,7 @@ import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 
 const GameDetailsDialog = lazy(() => import("./components/games/GameDetailsDialog.jsx"));
 import { GameCard, GamePosterThumbnail } from "./components/games/index.js";
 import { DEFAULT_POSTER_PALETTE, extractGamePalette } from "./lib/imagePalette.js";
-import { safeImage, youtubeEmbedUrl } from "./lib/media.js";
+import { safeImage } from "./lib/media.js";
 import { fetchCatalogData, fetchCatalogPage } from "./services/games.service.js";
 
 const ALL_PLATFORMS_LABEL = "Todas";
@@ -211,6 +211,7 @@ function App() {
   }, []);
 
   const handleOpenDetails = useCallback((game) => selectGame(game, true), [selectGame]);
+  const closeDetails = useCallback(() => setDetailsGame(null), []);
 
   const featuredImage = safeImage(activeGame?.backdrop || activeGame?.coverImage);
 
@@ -367,7 +368,7 @@ function App() {
     </main>
 
     {detailsGame && <Suspense fallback={null}>
-      <GameDetailsDialog game={detailsGame} onClose={() => setDetailsGame(null)} />
+      <GameDetailsDialog game={detailsGame} onClose={closeDetails} />
     </Suspense>}
   </>;
 }
