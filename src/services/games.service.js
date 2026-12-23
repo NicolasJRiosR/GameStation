@@ -1,9 +1,9 @@
+import { ALL_GENRES, ALL_PLATFORMS_LABEL, CATALOG_PAGE_SIZE } from "../config/catalog.js";
 import { supabase } from "../lib/supabase.js";
 import { getPlatformPriority, normalizeGameRecord } from "../features/games/gameData.js";
 
 const GAME_FIELDS = "id, title, display_title, studio, platform, genre, status, tag, description, cover_image, backdrop, gallery, video_url, is_recommended";
 const GAME_SELECT = `${GAME_FIELDS}, game_platforms(platforms(id, name, slug))`;
-const PAGE_SIZE_DEFAULT = 18;
 const CATALOG_CACHE_TTL = 30_000;
 const CATALOG_CACHE_LIMIT = 40;
 const catalogCache = new Map();
@@ -38,11 +38,11 @@ function getCachedCatalogResult(key, loader) {
 }
 
 function applyCatalogFilters(query, { activePlatform, activeGenre, query: searchQuery }) {
-  if (activePlatform && activePlatform !== "Todas") {
+  if (activePlatform && activePlatform !== ALL_PLATFORMS_LABEL) {
     query = query.eq("game_platforms.platforms.name", activePlatform);
   }
 
-  if (activeGenre && activeGenre !== "Todas") {
+  if (activeGenre && activeGenre !== ALL_PLATFORMS_LABEL) {
     query = query.eq("genre", activeGenre);
   }
 
@@ -69,7 +69,7 @@ function applyCatalogFilters(query, { activePlatform, activeGenre, query: search
 }
 
 function catalogSelect(activePlatform, fields = GAME_SELECT) {
-  if (!activePlatform || activePlatform === "Todas") return fields;
+  if (!activePlatform || activePlatform === ALL_PLATFORMS_LABEL) return fields;
   return fields.replace(
     "game_platforms(platforms(",
     "game_platforms!inner(platforms!inner("
@@ -109,14 +109,14 @@ export function fetchCatalogData() {
 }
 
 async function loadCatalogPage({
-  activePlatform = "Todas",
-  activeGenre = "Todas",
+  activePlatform = ALL_PLATFORMS_LABEL,
+  activeGenre = ALL_GENRES[0],
   query: searchQuery = "",
   sort = "featured",
   page = 1,
-  pageSize = PAGE_SIZE_DEFAULT,
+  pageSize = CATALOG_PAGE_SIZE,
 } = {}) {
-  const safePageSize = Math.max(1, Math.min(100, Number.isInteger(pageSize) ? pageSize : PAGE_SIZE_DEFAULT));
+  const safePageSize = Math.max(1, Math.min(100, Number.isInteger(pageSize) ? pageSize : CATALOG_PAGE_SIZE));
   const safePage = Math.max(1, Number.isInteger(page) ? page : 1);
   const filteredSelect = catalogSelect(activePlatform);
   const metadataSelect = catalogSelect(activePlatform, "id, title, game_platforms(platforms(name))");
@@ -202,12 +202,12 @@ async function loadCatalogPage({
 
 export function fetchCatalogPage(options = {}) {
   const normalized = {
-    activePlatform: options.activePlatform || "Todas",
-    activeGenre: options.activeGenre || "Todas",
+    activePlatform: options.activePlatform || ALL_PLATFORMS_LABEL,
+    activeGenre: options.activeGenre || ALL_GENRES[0],
     query: String(options.query || "").trim(),
     sort: options.sort || "featured",
     page: Number.isInteger(options.page) ? options.page : 1,
-    pageSize: Number.isInteger(options.pageSize) ? options.pageSize : PAGE_SIZE_DEFAULT,
+    pageSize: Number.isInteger(options.pageSize) ? options.pageSize : CATALOG_PAGE_SIZE,
   };
   const key = `catalog:page:${JSON.stringify(normalized)}`;
   return getCachedCatalogResult(key, () => loadCatalogPage(normalized));
