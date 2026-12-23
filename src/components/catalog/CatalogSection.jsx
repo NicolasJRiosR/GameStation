@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import React, { Fragment } from "react";
 import { ALL_GENRES, ALL_PLATFORMS_LABEL, CATALOG_SORT_OPTIONS } from "../../config/catalog.js";
 import { getVisiblePages } from "../../features/games/catalogUtils.js";
 import { GameCard } from "../games/GameCard.jsx";
