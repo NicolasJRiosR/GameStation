@@ -31,6 +31,7 @@ function App() {
   const [filteredTotal, setFilteredTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [gamesLoading, setGamesLoading] = useState(true);
+  const [catalogReady, setCatalogReady] = useState(false);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [gamesError, setGamesError] = useState("");
   const [activeGame, setActiveGame] = useState(null);
@@ -51,6 +52,7 @@ function App() {
         setPlatforms(loadedPlatforms);
         setRecommendedGames(loadedRecommended);
         setTotalGames(loadedTotal);
+        setCatalogReady(true);
         setActiveGame(loadedRecommended[0] || null);
         if (platformError) console.warn("GameStation: no se pudieron cargar las plataformas.", platformError);
       } catch (error) {
@@ -78,7 +80,7 @@ function App() {
   const paginatedGames = games;
 
   useEffect(() => {
-    if (gamesLoading || gamesError) return undefined;
+    if (gamesLoading || !catalogReady) return undefined;
     let active = true;
     setCatalogLoading(true);
     setGamesError("");
@@ -100,7 +102,7 @@ function App() {
       });
 
     return () => { active = false; };
-  }, [gamesLoading, gamesError, activePlatform, activeGenre, debouncedQuery, sort, currentPage]);
+  }, [gamesLoading, catalogReady, activePlatform, activeGenre, debouncedQuery, sort, currentPage]);
 
   useEffect(() => {
     document.title = "GameStation — Tu universo gamer";
