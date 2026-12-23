@@ -1,5 +1,5 @@
 import { ALL_GENRES, ALL_PLATFORMS_LABEL, CATALOG_PAGE_SIZE } from "../config/catalog.js";
-import { supabase } from "../lib/supabase.js";
+import { isSupabaseConfigured, supabase } from "../lib/supabase.js";
 import { getPlatformPriority, normalizeGameRecord } from "../features/games/gameData.js";
 
 const GAME_FIELDS = "id, title, display_title, studio, platform, genre, status, tag, description, cover_image, backdrop, gallery, video_url, is_recommended";
@@ -77,6 +77,9 @@ function catalogSelect(activePlatform, fields = GAME_SELECT) {
 }
 
 async function loadCatalogData() {
+  if (!isSupabaseConfigured) {
+    throw new Error("Faltan VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY en la configuración del despliegue.");
+  }
   const [platformsResult, recommendedResult, countResult] = await Promise.allSettled([
     supabase.from("platforms").select("id, name, slug").order("name", { ascending: true }),
     supabase.from("games").select(GAME_SELECT).eq("is_recommended", true).order("title", { ascending: true }),
@@ -116,6 +119,9 @@ async function loadCatalogPage({
   page = 1,
   pageSize = CATALOG_PAGE_SIZE,
 } = {}) {
+  if (!isSupabaseConfigured) {
+    throw new Error("Faltan VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY en la configuración del despliegue.");
+  }
   const safePageSize = Math.max(1, Math.min(100, Number.isInteger(pageSize) ? pageSize : CATALOG_PAGE_SIZE));
   const safePage = Math.max(1, Number.isInteger(page) ? page : 1);
   const filteredSelect = catalogSelect(activePlatform);
