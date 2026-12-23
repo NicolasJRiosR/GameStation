@@ -36,13 +36,21 @@ src/
 └── services/               # acceso a datos
 scripts/                    # automatización de portadas
 tests/                      # pruebas unitarias
-css/styles.css              # estilos actuales conservados
+css/
+├── styles.css               # punto de entrada; conserva el orden de carga
+├── foundation.css            # variables, base, navegación y secciones principales
+├── refinements.css           # refinamientos visuales, sidebar y Nosotros
+├── catalog.css               # catálogo, filtros y estados
+├── responsive.css            # ajustes responsive y móvil
+└── games/
+    ├── cards.css             # estructura común de tarjetas
+    └── consoles/             # estilos aislados por consola (Wii U, Switch, Xbox, PS2 y PS5)
 \`\`\`
 
 ## Catálogo y datos
 Los videojuegos y consolas se consultan desde \`games\`, \`platforms\` y \`game_platforms\`. No se modifica el esquema ni los registros de Supabase desde esta reorganización.
 
-La búsqueda, filtros y paginación visual continúan ejecutándose en el cliente sobre los registros cargados. La paginación del servidor requiere validar primero las relaciones, índices y filtros del esquema real de Supabase; no se cambia ese contrato sin esa comprobación.
+La búsqueda, los filtros y la paginación del catálogo consultan Supabase. La interfaz recibe los registros de la página solicitada (18 por defecto); el orden destacado conserva la prioridad de consolas mediante metadatos ligeros. Los temas visuales por consola están aislados en hojas CSS independientes y se cargan en el orden definido por `css/styles.css`.
 
 ## Calidad
 GitHub Actions ejecuta \`npm ci\`, \`npm test\` y \`npm run build\` en cada push o pull request hacia \`main\`.
