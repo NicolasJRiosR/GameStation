@@ -1,6 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { GameCard, GamePosterThumbnail } from "./components/games/index.js";
-
 import { DEFAULT_POSTER_PALETTE, extractGamePalette } from "./lib/imagePalette.js";
 import { safeImage, youtubeEmbedUrl } from "./lib/media.js";
 import { fetchCatalogData, fetchCatalogPage } from "./services/games.service.js";
