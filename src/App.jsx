@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GameCard, GamePosterThumbnail } from "./components/games/index.js";
-import { filterGames } from "./features/games/gameData.js";
+import { filterGames, paginateItems } from "./features/games/gameData.js";
 import { DEFAULT_POSTER_PALETTE, extractGamePalette } from "./lib/imagePalette.js";
 import { safeImage, youtubeEmbedUrl } from "./lib/media.js";
 import { fetchCatalogData } from "./services/games.service.js";
@@ -62,11 +62,13 @@ function App() {
   useEffect(() => { setCurrentPage(1); }, [activePlatform, activeGenre, query, sort]);
 
   const pageSize = 18;
-  const totalPages = Math.max(1, Math.ceil(filteredGames.length / pageSize));
-  const paginatedGames = useMemo(() => {
-    const start = (currentPage - 1) * pageSize;
-    return filteredGames.slice(start, start + pageSize);
-  }, [filteredGames, currentPage]);
+  const pageData = useMemo(
+    () => paginateItems(filteredGames, currentPage, pageSize),
+    [filteredGames, currentPage]
+  );
+  const totalPages = pageData.totalPages;
+  const visiblePage = pageData.currentPage;
+  const paginatedGames = pageData.items;
 
   useEffect(() => {
     document.title = "GameStation — Tu universo gamer";
@@ -329,11 +331,11 @@ function App() {
             : <>
               <div className="grid">{paginatedGames.map((game) => <GameCard key={game.id} game={game} onSelect={handleOpenDetails} selected={activeGame?.id === game.id} />)}</div>
               {totalPages > 1 && <nav className="catalog-pagination" aria-label="Paginación del catálogo">
-                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1}>← <span>Anterior</span></button>
-                <div className="page-numbers">{Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => <button type="button" key={page} className={currentPage === page ? "current" : ""} onClick={() => setCurrentPage(page)} aria-current={currentPage === page ? "page" : undefined}>{page}</button>)}</div>
-                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages}><span>Siguiente</span> →</button>
+                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={visiblePage === 1}>← <span>Anterior</span></button>
+                <div className="page-numbers">{Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => <button type="button" key={page} className={visiblePage === page ? "current" : ""} onClick={() => setCurrentPage(page)} aria-current={visiblePage === page ? "page" : undefined}>{page}</button>)}</div>
+                <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={visiblePage === totalPages}><span>Siguiente</span> →</button>
               </nav>}
-              <div className="catalog-page-caption">Mostrando {Math.min((currentPage - 1) * pageSize + 1, filteredGames.length)}–{Math.min(currentPage * pageSize, filteredGames.length)} de {filteredGames.length} juegos</div>
+              <div className="catalog-page-caption">Mostrando {Math.min((visiblePage - 1) * pageSize + 1, filteredGames.length)}–{Math.min(visiblePage * pageSize, filteredGames.length)} de {filteredGames.length} juegos</div>
             </>}      </section>
 
 
