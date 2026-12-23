@@ -107,25 +107,38 @@ export async function fetchCatalogPage({
 
   // Featured order depends on the console priority, so fetch only lightweight IDs/titles
   // for matching rows, sort those, then retrieve the full records for the requested page.
-  let metadataRequest = supabase
-    .from("games")
-    .select(metadataSelect, { count: "exact" });
-  metadataRequest = applyCatalogFilters(metadataRequest, {
-    activePlatform,
-    activeGenre,
-    query: searchQuery,
-  });
-  const { data: metadata, error: metadataError, count } = await metadataRequest
-    .order("title", { ascending: true });
+  const metadata = [];
+  let totalCount = 0;
+  let offset = 0;
+  const metadataBatchSize = 1000;
 
-  if (metadataError) throw metadataError;
+  // Supabase caps each response; page through lightweight metadata so large libraries
+  // do not silently lose records when they exceed the project's API row limit.
+  while (true) {
+    let metadataRequest = supabase
+      .from("games")
+      .select(metadataSelect, { count: "exact" });
+    metadataRequest = applyCatalogFilters(metadataRequest, {
+      activePlatform,
+      activeGenre,
+      query: searchQuery,
+    });
+    const { data, error, count } = await metadataRequest
+      .order("title", { ascending: true })
+      .range(offset, offset + metadataBatchSize - 1);
 
-  const ordered = (metadata || []).map(normalizeGameRecord).sort((a, b) => {
+    if (error) throw error;
+    if (offset === 0) totalCount = count || 0;
+    metadata.push(...(data || []));
+    if (!data || data.length < metadataBatchSize || metadata.length >= totalCount) break;
+    offset += data.length;
+  }
+
+  const ordered = metadata.map(normalizeGameRecord).sort((a, b) => {
     const priorityDifference = getPlatformPriority(a) - getPlatformPriority(b);
     return priorityDifference || a.title.localeCompare(b.title, "es");
   });
 
-  const totalCount = count || 0;
   const totalPages = Math.max(1, Math.ceil(totalCount / safePageSize));
   const currentPage = Math.min(safePage, totalPages);
   const start = (currentPage - 1) * safePageSize;
