@@ -17,7 +17,7 @@ function applyCatalogFilters(query, { activePlatform, activeGenre, query: search
   // Remove PostgREST grammar and wildcard characters before building the OR expression.
   const term = String(searchQuery || "")
     .trim()
-    .replace(/[%,()\"\\_*]/g, " ")
+    .replace(/[%,()'"\\_*]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
