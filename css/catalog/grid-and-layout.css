@@ -1,0 +1,196 @@
+/* Catálogo ancho y adaptable: aprovechar el espacio real de la pantalla. */
+@media (min-width: 641px) {
+  main {
+    width: calc(100% - 92px);
+    max-width: none;
+    margin-left: 92px;
+    margin-right: 0;
+    padding-right: clamp(24px, 3.2vw, 64px);
+    padding-left: clamp(24px, 3.2vw, 64px);
+  }
+
+  .catalog-section {
+    width: 100%;
+    max-width: none;
+  }
+
+  .catalog-section .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(12px, 1.15vw, 20px);
+  }
+
+  .catalog-section .game-card {
+    min-width: 0;
+  }
+
+  .catalog-section .game-card-body {
+    padding: clamp(9px, .85vw, 14px);
+  }
+
+  .catalog-section .game-card h4 {
+    font-size: clamp(11px, .82vw, 14px);
+  }
+
+  .catalog-section .game-card p {
+    font-size: clamp(8px, .65vw, 10px);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1599px) {
+  .catalog-section .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1199px) {
+  .catalog-section .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) and (min-width: 641px) {
+  .catalog-section .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .catalog-section .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+}
+
+
+/* Vista compacta del catálogo: los 18 juegos visibles en dos filas. */
+@media (min-width: 1100px) {
+  .catalog-section {
+    padding-top: 30px;
+    padding-bottom: 24px;
+  }
+
+  .catalog-section .section-heading {
+    margin-bottom: 14px;
+  }
+
+  .catalog-section .section-heading h2 {
+    font-size: clamp(23px, 2vw, 30px);
+  }
+
+  .catalog-section .catalog-status {
+    margin-bottom: 12px;
+  }
+
+  .catalog-section .grid {
+    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .catalog-section .game-card {
+    border-radius: 7px;
+  }
+
+  .catalog-section .game-cover {
+    aspect-ratio: 16 / 9;
+  }
+
+  .catalog-section .game-card-body {
+    padding: 7px 8px;
+  }
+
+  .catalog-section .game-card h4 {
+    font-size: 10px;
+  }
+
+  .catalog-section .game-card p {
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  .catalog-section .game-card-meta {
+    gap: 4px;
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+
+  .catalog-section .game-card-meta span {
+    font-size: 7px;
+  }
+
+  .catalog-section .catalog-pagination {
+    margin-top: 12px;
+  }
+
+  .catalog-section .catalog-page-caption {
+    margin-top: 5px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1099px) {
+  .catalog-section .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .catalog-section .game-cover {
+    aspect-ratio: 16 / 9;
+  }
+
+  .catalog-section .game-card-body {
+    padding: 8px;
+  }
+}
+
+
+/* Catálogo: seis tarjetas grandes por fila, tres filas para 18 juegos. */
+@media (min-width: 1100px) {
+  .catalog-section .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.25vw, 22px);
+  }
+
+  .catalog-section .game-cover {
+    aspect-ratio: 3 / 4;
+  }
+
+  .catalog-section .game-card-body {
+    padding: clamp(10px, .9vw, 15px);
+  }
+
+  .catalog-section .game-card h4 {
+    font-size: clamp(12px, .95vw, 15px);
+  }
+
+  .catalog-section .game-card p {
+    margin-top: 4px;
+    font-size: clamp(9px, .72vw, 11px);
+  }
+
+  .catalog-section .game-card-meta {
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+
+  .catalog-section .game-card-meta span {
+    font-size: clamp(8px, .65vw, 10px);
+  }
+}
+
+/* Nosotros: extender el fondo hasta el borde derecho sin dejar una franja vacía. */
+@media (min-width: 641px) {
+  .about-experience {
+    margin-left: calc(-1 * clamp(24px, 3.2vw, 64px));
+    margin-right: calc(-1 * clamp(24px, 3.2vw, 64px));
+    padding-left: clamp(24px, 3.2vw, 64px);
+    padding-right: clamp(24px, 3.2vw, 64px);
+  }
+}
+
