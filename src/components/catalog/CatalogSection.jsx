@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ALL_GENRES, ALL_PLATFORMS_LABEL, CATALOG_SORT_OPTIONS } from "../../config/catalog.js";
 import { getVisiblePages } from "../../features/games/catalogUtils.js";
 import { GameCard } from "../games/GameCard.jsx";
@@ -121,10 +122,10 @@ export default function CatalogSection({
               <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.max(1, page - 1))} disabled={currentPage === 1 || catalogLoading} aria-label="Página anterior">← <span>Anterior</span></button>
               <div className="page-numbers" aria-label={"Página " + currentPage + " de " + totalPages}>
                 {getVisiblePages(totalPages, currentPage).map((page, index, pages) => (
-                  <span className="page-number-item" key={page}>
+                  <Fragment key={page}>
                     {index > 0 && page - pages[index - 1] > 1 && <span className="page-ellipsis" aria-hidden="true">…</span>}
                     <button type="button" className={currentPage === page ? "current" : ""} onClick={() => setCurrentPage(page)} disabled={catalogLoading} aria-label={"Ir a la página " + page} aria-current={currentPage === page ? "page" : undefined}>{page}</button>
-                  </span>
+                  </Fragment>
                 ))}
               </div>
               <button type="button" className="page-arrow" onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))} disabled={currentPage === totalPages || catalogLoading} aria-label="Página siguiente"><span>Siguiente</span> →</button>
