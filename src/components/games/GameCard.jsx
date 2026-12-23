@@ -18,7 +18,7 @@ export const GameCard=memo(function GameCard({game,onSelect,selected=false}){
   names.includes("Xbox One")&&"game-card-xboxone",
   selected&&"is-selected"
  ].filter(Boolean).join(" ");
- return <button className={"game-card "+flags} type="button" onClick={()=>onSelect(game)} aria-label={\`Seleccionar \${game.title}\`}>
+ return <button className={"game-card "+flags} type="button" onClick={()=>onSelect(game)} aria-label={"Seleccionar "+game.title}>
   <GameCover game={game}/><div className="game-card-body"><h4>{game.title}</h4><p>{game.studio||"GameStation"}</p><div className="game-card-meta"><span>{game.platform||"SIN CONSOLA ASIGNADA"}</span><span className="game-genre">{game.genre||"Videojuego"}</span></div></div>
  </button>;
 });
