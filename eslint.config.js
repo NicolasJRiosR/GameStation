@@ -29,7 +29,7 @@ export default [
     ignores: ["dist/**", "node_modules/**", "coverage/**"],
   },
   {
-    files: ["src/**/*.{js,jsx}", "scripts/**/*.mjs", "tests/**/*.js", "vite.config.js"],
+    files: ["src/**/*.{js,jsx}", "scripts/**/*.mjs", "tests/**/*.js", "vite.config.js", "eslint.config.js", "stylelint.config.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
