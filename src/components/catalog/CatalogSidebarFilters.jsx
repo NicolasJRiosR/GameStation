@@ -1,3 +1,4 @@
+import React from "react";
 import { ALL_GENRES, ALL_PLATFORMS_LABEL, CATALOG_SORT_OPTIONS } from "../../config/catalog.js";
 
 export default function CatalogSidebarFilters({
