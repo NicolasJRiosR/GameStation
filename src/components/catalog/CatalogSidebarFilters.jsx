@@ -14,7 +14,7 @@ export default function CatalogSidebarFilters({
 }) {
   const resetFilters = () => {
     setActivePlatform(ALL_PLATFORMS_LABEL);
-    setActiveGenre(ALL_PLATFORMS_LABEL);
+    setActiveGenre(ALL_GENRES[0]);
     setQuery("");
     setSort("featured");
   };
