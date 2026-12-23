@@ -1,4 +1,4 @@
-import React,{memo,useState} from "react";
+import {memo,useState} from "react";
 import {safeImage} from "../../lib/media.js";
 const GameCover=memo(function GameCover({game}){
  const [failed,setFailed]=useState(false), source=safeImage(game.coverImage||game.backdrop);
