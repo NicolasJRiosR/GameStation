@@ -214,8 +214,6 @@ function App() {
     else setPageRetryCount((count) => count + 1);
   }, [catalogReady]);
 
-  const featuredImage = activeGame?.backdrop || activeGame?.coverImage || "";
-
   return <>
     <div className="ambient ambient-one" aria-hidden="true" />
     <div className="ambient ambient-two" aria-hidden="true" />
@@ -238,7 +236,6 @@ function App() {
 
       <FeaturedShowcase
         activeGame={activeGame}
-        featuredImage={featuredImage}
         posterPalette={posterPalette}
         recommendedGames={recommendedGames}
         selectGame={selectGame}
