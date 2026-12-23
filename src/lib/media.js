@@ -15,6 +15,8 @@ export function youtubeEmbedUrl(value) {
       if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
       else if (url.pathname.startsWith("/embed/") || url.pathname.startsWith("/shorts/")) id = url.pathname.split("/")[2] || "";
     }
-    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? \`https://www.youtube-nocookie.com/embed/\${id}\` : "";
+    return /^[a-zA-Z0-9_-]{11}$/.test(id)
+      ? "https://www.youtube-nocookie.com/embed/" + id
+      : "";
   } catch { return ""; }
 }
