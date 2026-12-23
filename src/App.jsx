@@ -1,221 +1,16 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { supabase } from "./lib/supabase.js";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { GameCard, GamePosterThumbnail } from "./components/games/index.js";
+import { filterGames } from "./features/games/gameData.js";
+import { DEFAULT_POSTER_PALETTE, extractGamePalette } from "./lib/imagePalette.js";
+import { safeImage, youtubeEmbedUrl } from "./lib/media.js";
+import { fetchCatalogData } from "./services/games.service.js";
 
 const ALL_PLATFORMS_LABEL = "Todas";
 const GENRES = ["Todas", "Acción", "Aventura", "Deportes", "RPG", "Familia", "Carreras", "Disparos", "Lucha", "Estrategia"];
-const SOCIALS = [
-  ["Instagram", "instagram", "https://www.instagram.com/"],
-  ["TikTok", "tiktok", "https://www.tiktok.com/"],
-  ["YouTube", "youtube", "https://www.youtube.com/"],
-  ["Discord", "discord", "https://discord.com/"],
-];
-
-function safeImage(value) {
-  if (typeof value !== "string" || !value.trim()) return "";
-  const url = value.trim();
-  return /^(https?:\/\/|\/|\.\/)/i.test(url) ? url : "";
-}
-
-const DEFAULT_POSTER_PALETTE = {
-  accent: "#777777",
-  secondary: "#454545",
-  base: "#242424",
-  ink: "#ffffff",
-};
-
-const imagePaletteCache = new Map();
-
-function rgbToHsl(r, g, b) {
-  r /= 255; g /= 255; b /= 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  const delta = max - min;
-  let h = 0;
-  let saturation = 0;
-  const lightness = (max + min) / 2;
-  if (delta !== 0) {
-    saturation = delta / (1 - Math.abs(2 * lightness - 1));
-    if (max === r) h = 60 * (((g - b) / delta) % 6);
-    else if (max === g) h = 60 * ((b - r) / delta + 2);
-    else h = 60 * ((r - g) / delta + 4);
-  }
-  return [(h + 360) % 360, saturation, lightness];
-}
-
-function toHex(color) {
-  return "#" + [color.r, color.g, color.b].map((value) =>
-    Math.round(Math.max(0, Math.min(255, value))).toString(16).padStart(2, "0")
-  ).join("");
-}
-
-function mixRgb(a, b, amount) {
-  return {
-    r: a.r * (1 - amount) + b.r * amount,
-    g: a.g * (1 - amount) + b.g * amount,
-    b: a.b * (1 - amount) + b.b * amount,
-  };
-}
-
-function extractImagePalette(source) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.crossOrigin = "anonymous";
-    image.decoding = "async";
-    image.onload = () => {
-      try {
-        const size = 56;
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const context = canvas.getContext("2d", { willReadFrequently: true });
-        if (!context) throw new Error("Canvas no disponible");
-        context.drawImage(image, 0, 0, size, size);
-        const pixels = context.getImageData(0, 0, size, size).data;
-        const buckets = new Map();
-        let rightR = 0, rightG = 0, rightB = 0, rightCount = 0;
-
-        for (let y = 0; y < size; y += 2) {
-          for (let x = 0; x < size; x += 2) {
-            const index = (y * size + x) * 4;
-            if (pixels[index + 3] < 180) continue;
-            const r = pixels[index], g = pixels[index + 1], b = pixels[index + 2];
-            if (x >= size * 0.52) {
-              rightR += r; rightG += g; rightB += b; rightCount += 1;
-            }
-            const [h, saturation, lightness] = rgbToHsl(r, g, b);
-            if (saturation < 0.16 || lightness < 0.12 || lightness > 0.9) continue;
-            const id = Math.floor(h / 18);
-            const weight = 0.35 + saturation * 1.4;
-            const bucket = buckets.get(id) || { r: 0, g: 0, b: 0, weight: 0, score: 0 };
-            bucket.r += r * weight;
-            bucket.g += g * weight;
-            bucket.b += b * weight;
-            bucket.weight += weight;
-            bucket.score += weight * (0.6 + saturation);
-            buckets.set(id, bucket);
-          }
-        }
-
-        const ranked = [...buckets.values()].sort((a, b) => b.score - a.score);
-        const rightAverage = rightCount
-          ? { r: rightR / rightCount, g: rightG / rightCount, b: rightB / rightCount }
-          : { r: 36, g: 36, b: 36 };
-        const dominant = ranked[0];
-        const second = ranked[1];
-        const accent = dominant
-          ? { r: dominant.r / dominant.weight, g: dominant.g / dominant.weight, b: dominant.b / dominant.weight }
-          : rightAverage;
-        const secondary = second
-          ? { r: second.r / second.weight, g: second.g / second.weight, b: second.b / second.weight }
-          : mixRgb(accent, { r: 255, g: 255, b: 255 }, 0.24);
-        const luminance = (0.2126 * rightAverage.r + 0.7152 * rightAverage.g + 0.0722 * rightAverage.b) / 255;
-        const base = mixRgb(rightAverage, accent, 0.16);
-        resolve({
-          accent: toHex(accent),
-          secondary: toHex(secondary),
-          base: toHex(base),
-          ink: luminance > 0.58 ? "#111111" : "#ffffff",
-        });
-      } catch (error) {
-        reject(error);
-      }
-    };
-    image.onerror = () => {
-      reject(new Error("No se pudo cargar la imagen local para analizar sus colores"));
-    };
-    image.src = source;
-  });
-}
-
-async function extractGamePalette(game) {
-  const sources = [...new Set([safeImage(game?.coverImage), safeImage(game?.backdrop)].filter(Boolean))];
-  for (const source of sources) {
-    try {
-      let request = imagePaletteCache.get(source);
-      if (!request) {
-        request = extractImagePalette(source);
-        imagePaletteCache.set(source, request);
-      }
-      return await request;
-    } catch (error) {
-      imagePaletteCache.delete(source);
-      // Si la portada no permite lectura CORS, prueba el fondo.
-    }
-  }
-  throw new Error("No se encontró una imagen local válida para analizar sus colores.");
-}
-
-function youtubeEmbedUrl(value) {
-  if (typeof value !== "string" || !value.trim()) return "";
-  try {
-    const url = new URL(value.trim());
-    let id = "";
-    if (url.hostname === "youtu.be") id = url.pathname.slice(1);
-    else if (url.hostname.endsWith("youtube.com")) {
-      if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
-      else if (url.pathname.startsWith("/embed/") || url.pathname.startsWith("/shorts/")) id = url.pathname.split("/")[2] || "";
-    }
-    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : "";
-  } catch {
-    return "";
-  }
-}
 
 function platformLabel(platform) {
   return platform || "SIN CONSOLA ASIGNADA";
 }
-
-function Brand({ large = false }) {
-  return <span className={large ? "brandmark large" : "brandmark"} aria-hidden="true"><span>G</span><i /></span>;
-}
-
-const GameCover = memo(function GameCover({ game, className = "" }) {
-  const [failed, setFailed] = useState(false);
-  const isWiiU = (game.platforms || []).some((platform) => platform.name.toLowerCase().includes("wii u"));
-  const source = safeImage(game.coverImage || game.backdrop);
-  return <div className={className || "game-cover"}>
-    {source && !failed
-      ? <img src={source} alt={game.title} loading="lazy" decoding="async" fetchPriority="low" onError={() => setFailed(true)} />
-      : <span className="cover-placeholder" aria-hidden="true">GS</span>}
-    {game.tag && <span className="tag">{game.tag}</span>}
-  </div>;
-});
-
-const GamePosterThumbnail = memo(function GamePosterThumbnail({ game, selected, onSelect }) {
-  const source = safeImage(game.coverImage || game.backdrop);
-  return <button
-    className={"game-poster-thumb" + (selected ? " selected" : "")}
-    type="button"
-    onClick={() => onSelect(game)}
-    onMouseEnter={() => onSelect(game)}
-    onFocus={() => onSelect(game)}
-    aria-label={"Mostrar " + game.title}
-    aria-pressed={selected}
-  >
-    {source ? <img src={source} alt="" loading="lazy" decoding="async" fetchPriority="low" /> : <span aria-hidden="true" />}
-  </button>;
-});
-
-const GameCard = memo(function GameCard({ game, onSelect, selected = false }) {
-  const platformNames = (game.platforms || []).map((platform) => platform.name);
-  const isRetroVertical = platformNames.some((name) => ["Nintendo 64", "Nintendo GameCube", "Super Nintendo"].includes(name));
-  const isWiiU = platformNames.some((name) => name.toLowerCase().includes("wii u"));
-  const isPS2 = platformNames.some((name) => name.toLowerCase().includes("playstation 2") || name.toLowerCase() === "ps2");
-  const isPS5 = platformNames.some((name) => name.toLowerCase().includes("playstation 5") || name.toLowerCase() === "ps5");
-  const isSwitch = platformNames.some((name) => name === "Nintendo Switch" || name === "Nintendo Switch 2");
-  const isXbox360 = platformNames.some((name) => name === "Xbox 360");
-  const isXboxOne = platformNames.some((name) => name === "Xbox One");
-  const isDonkeyKongCountrySNES = game.title === "Donkey Kong Country" && platformNames.includes("Super Nintendo");
-  return <button className={`game-card ${isRetroVertical ? "game-card-vertical" : "game-card-horizontal"} ${isDonkeyKongCountrySNES ? "game-card-dkc-snes" : ""} ${isWiiU ? "game-card-wiiu" : ""} ${isPS2 ? "game-card-ps2" : ""} ${isPS5 ? "game-card-ps5" : ""} ${isSwitch ? "game-card-switch" : ""} ${isXbox360 ? "game-card-xbox360" : ""} ${isXboxOne ? "game-card-xboxone" : ""} ${selected ? "is-selected" : ""}`} type="button"
-    onClick={() => onSelect(game)} aria-label={`Seleccionar ${game.title}`}>
-    <GameCover game={game} />
-    <div className="game-card-body">
-      <h4>{game.title}</h4>
-      <p>{game.studio || "GameStation"}</p>
-      <div className="game-card-meta"><span>{platformLabel(game.platform)}</span><span className="game-genre">{game.genre || "Videojuego"}</span></div>
-    </div>
-  </button>;
-});
 
 function App() {
   const [activePlatform, setActivePlatform] = useState(ALL_PLATFORMS_LABEL);
@@ -238,79 +33,31 @@ function App() {
 
   useEffect(() => {
     let active = true;
-
     async function loadGames() {
-      const [gamesResult, platformsResult] = await Promise.all([
-        supabase
-          .from("games")
-          .select("id, title, display_title, studio, platform, genre, status, tag, description, cover_image, backdrop, gallery, video_url, is_recommended, game_platforms(platforms(id, name, slug))")
-          .order("title", { ascending: true }),
-        supabase.from("platforms").select("id, name, slug").order("name", { ascending: true }),
-      ]);
-
-      if (!active) return;
-      if (gamesResult.error || platformsResult.error) {
-        setGamesError(gamesResult.error?.message || platformsResult.error?.message || "No se pudieron cargar los datos.");
-      } else {
-        const data = gamesResult.data;
-        setPlatforms(platformsResult.data || []);
-        const loadedGames = (data || []).map((game) => {
-          const assignedPlatforms = (game.game_platforms || [])
-            .map((relation) => relation.platforms)
-            .filter(Boolean);
-          return {
-            ...game,
-            platforms: assignedPlatforms,
-            platform: assignedPlatforms.map((platform) => platform.name).join(", "),
-            displayTitle: game.display_title || game.title,
-            coverImage: game.cover_image || "",
-            backdrop: game.backdrop || game.cover_image || "",
-            gallery: game.gallery || [],
-          };
-        });
+      try {
+        const { games: loadedGames, platforms: loadedPlatforms, platformError } = await fetchCatalogData();
+        if (!active) return;
         setGames(loadedGames);
+        setPlatforms(loadedPlatforms);
         setActiveGame(loadedGames.find((game) => game.is_recommended) || null);
+        if (platformError) console.warn("GameStation: no se pudieron cargar las plataformas.", platformError);
+      } catch (error) {
+        console.error("GameStation: error cargando el catálogo.", error);
+        if (active) setGamesError("No se pudo cargar la biblioteca. Comprueba tu conexión e inténtalo de nuevo.");
+      } finally {
+        if (active) setGamesLoading(false);
       }
-      setGamesLoading(false);
     }
-
     loadGames();
     return () => { active = false; };
   }, []);
 
   const recommendedGames = useMemo(() => games.filter((game) => game.is_recommended), [games]);
 
-  const filteredGames = useMemo(() => {
-    // Sin búsqueda ni filtros activos, mostrar toda la biblioteca desde la primera carga.
-    const normalized = query.trim().toLocaleLowerCase("es");
-    const noPlatformFilter = !activePlatform || activePlatform === "Todas";
-    const noGenreFilter = !activeGenre || activeGenre === "Todas";
-    const noSearch = normalized.length === 0;
-
-    let result = noPlatformFilter && noGenreFilter && noSearch
-      ? [...games]
-      : games.filter((game) => {
-          const platformMatch = noPlatformFilter || (game.platforms || []).some((platform) => platform.name === activePlatform);
-          const genreMatch = noGenreFilter || game.genre === activeGenre;
-          const searchable = [game.title, game.studio, game.genre, game.platform, game.description]
-            .filter(Boolean).join(" ").toLocaleLowerCase("es");
-          const searchMatch = noSearch || searchable.includes(normalized);
-          return platformMatch && genreMatch && searchMatch;
-        });
-
-    if (sort === "az") result = [...result].sort((a, b) => a.title.localeCompare(b.title, "es"));
-
-    // Prioridad visual del catálogo: Switch, Wii U, otras consolas y retro.
-    // La clasificación usa las plataformas asignadas, nunca el título del juego.
-    const platformPriority = (game) => {
-      const names = (game.platforms || []).map((platform) => platform.name);
-      if (names.some((name) => name === "Nintendo Switch" || name === "Nintendo Switch 2")) return 0;
-      if (names.some((name) => name.toLowerCase().includes("wii u"))) return 1;
-      if (names.some((name) => ["Nintendo 64", "Nintendo GameCube", "Super Nintendo"].includes(name))) return 3;
-      return 2;
-    };
-    return [...result].sort((a, b) => platformPriority(a) - platformPriority(b));
-  }, [games, activePlatform, activeGenre, query, sort]);
+  const filteredGames = useMemo(
+    () => filterGames(games, { activePlatform, activeGenre, query, sort }),
+    [games, activePlatform, activeGenre, query, sort]
+  );
 
   useEffect(() => { setCurrentPage(1); }, [activePlatform, activeGenre, query, sort]);
 
@@ -323,7 +70,8 @@ function App() {
 
   useEffect(() => {
     document.title = "GameStation — Tu universo gamer";
-    document.querySelector("#year").textContent = new Date().getFullYear();
+    const yearElement = document.querySelector("#year");
+    if (yearElement) yearElement.textContent = new Date().getFullYear();
   }, []);
 
   useEffect(() => {
@@ -383,6 +131,7 @@ function App() {
   }, [showcaseVisible, activeGame?.id, activeGame?.coverImage, activeGame?.backdrop]);
 
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) return undefined;
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) setActiveNav(visible.target.id);

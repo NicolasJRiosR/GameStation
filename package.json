@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "upload:games": "node scripts/upload-games.mjs",
     "upload:ps2": "node scripts/upload-games.mjs --ps2",
-    "upload:ps5": "node scripts/upload-games.mjs --ps5"
+    "upload:ps5": "node scripts/upload-games.mjs --ps5",
+    "test": "node --test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",

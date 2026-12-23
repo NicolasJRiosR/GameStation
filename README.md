@@ -1,62 +1,51 @@
-# GameStation — React + Vite
+# GameStation
 
-Biblioteca gamer construida con React y Vite. Conserva la identidad visual oscura con acentos violetas y azules y separa los datos del catálogo de los componentes de interfaz.
+Catálogo de videojuegos construido con React 18, Vite y Supabase.
 
-## Requisitos
-- Node.js 18 o superior
-- npm
-
-## Desarrollo local
-```bash
-npm install
+## Requisitos y desarrollo
+Se recomienda Node.js 20 LTS.
+\`\`\`bash
+npm ci
 npm run dev
-```
+\`\`\`
 
-## Compilar para producción
-```bash
+Configura \`.env.local\` con las variables públicas:
+\`\`\`dotenv
+VITE_SUPABASE_URL=https://TU-PROYECTO.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=TU_CLAVE_PUBLICA
+\`\`\`
+Nunca expongas claves \`service_role\`, secret keys ni credenciales privadas en variables \`VITE_*\`.
+
+## Comandos
+\`\`\`bash
+npm test
 npm run build
 npm run preview
-```
-
-El resultado de producción se genera en `dist/`.
+npm run upload:games
+npm run upload:ps2
+npm run upload:ps5
+\`\`\`
 
 ## Estructura
-```text
-gamestation/
-├── index.html
-├── package.json
-├── css/
-│   └── styles.css
-└── src/
-    ├── App.jsx
-    ├── main.jsx
-    └── data/
-        └── games.js
-```
+\`\`\`text
+src/
+├── App.jsx
+├── components/games/       # tarjetas y miniaturas
+├── features/games/         # normalización, filtros, orden y paginación pura
+├── lib/                    # Supabase, medios y paleta de imágenes
+└── services/               # acceso a datos
+scripts/                    # automatización de portadas
+tests/                      # pruebas unitarias
+css/styles.css              # estilos actuales conservados
+\`\`\`
 
-## Agregar videojuegos
-Edita `src/data/games.js`. Cada juego debe seguir este esquema:
+## Catálogo y datos
+Los videojuegos y consolas se consultan desde \`games\`, \`platforms\` y \`game_platforms\`. No se modifica el esquema ni los registros de Supabase desde esta reorganización.
 
-```js
-{
-  id: "elden-ring",
-  title: "Elden Ring",
-  studio: "FromSoftware",
-  platform: "PlayStation 5",
-  genre: "RPG",
-  status: "Disponible",
-  tag: "DESTACADO",
-  description: "Descripción del videojuego.",
-  coverImage: "/assets/juegos/elden-ring-cover.jpg",
-  backdrop: "/assets/juegos/elden-ring-backdrop.jpg",
-  gallery: ["/assets/juegos/elden-ring-01.jpg"]
-}
-```
+La búsqueda, filtros y paginación visual continúan ejecutándose en el cliente sobre los registros cargados. La paginación del servidor requiere validar primero las relaciones, índices y filtros del esquema real de Supabase; no se cambia ese contrato sin esa comprobación.
 
-Plataformas admitidas por los filtros: `PlayStation 5`, `Xbox Series X|S` y `Nintendo Switch`. Las imágenes pueden guardarse en `public/assets/juegos/` o servirse desde una URL pública autorizada.
+## Calidad
+GitHub Actions ejecuta \`npm ci\`, \`npm test\` y \`npm run build\` en cada push o pull request hacia \`main\`.
 
-## Supabase
-La interfaz consume un módulo de datos independiente (`src/data/games.js`). La futura integración puede reemplazar esa fuente por un servicio asíncrono de Supabase y URLs de Storage sin rehacer los componentes. No se han añadido credenciales ni una conexión ficticia.
-
-## Logos y redes
-Los iconos de plataformas y redes usan Simple Icons CDN. Cambia los enlaces provisionales de redes en `src/App.jsx` por las cuentas oficiales de GameStation.
+## Imágenes
+El cargador de portadas convierte a WebP. Las credenciales privadas deben permanecer en el entorno local y nunca subirse al repositorio.
