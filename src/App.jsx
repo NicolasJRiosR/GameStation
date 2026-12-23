@@ -55,7 +55,9 @@ function App() {
       } catch (error) {
         console.error("GameStation: error cargando los datos del catálogo.", error);
         if (active) {
-          setGamesError("No se pudo cargar la biblioteca. Comprueba tu conexión e inténtalo de nuevo.");
+          setGamesError(error?.message?.includes("Faltan VITE_SUPABASE_URL")
+            ? "La página está publicada, pero faltan las variables de conexión de Supabase en la configuración del despliegue."
+            : "No se pudo cargar la biblioteca. Comprueba tu conexión e inténtalo de nuevo.");
           setCatalogLoading(false);
         }
       } finally {
