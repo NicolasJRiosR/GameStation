@@ -42,7 +42,7 @@ function applyCatalogFilters(query, { activePlatform, activeGenre, query: search
     query = query.eq("game_platforms.platforms.name", activePlatform);
   }
 
-  if (activeGenre && activeGenre !== ALL_PLATFORMS_LABEL) {
+  if (activeGenre && activeGenre !== ALL_GENRES[0]) {
     query = query.eq("genre", activeGenre);
   }
 
