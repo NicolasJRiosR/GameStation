@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { safeImage, youtubeEmbedUrl } from "../../lib/media.js";
 
 export default function GameDetailsDialog({ game, onClose }) {
