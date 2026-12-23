@@ -10,7 +10,10 @@
     "upload:games": "node scripts/upload-games.mjs",
     "upload:ps2": "node scripts/upload-games.mjs --ps2",
     "upload:ps5": "node scripts/upload-games.mjs --ps5",
-    "test": "node --test"
+    "test": "node --test",
+    "lint:js": "npx --yes eslint@9.39.1 src scripts tests vite.config.js",
+    "lint:css": "npx --yes stylelint@16.25.0 \"css/**/*.css\"",
+    "lint": "npm run lint:js && npm run lint:css"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.89.0",
