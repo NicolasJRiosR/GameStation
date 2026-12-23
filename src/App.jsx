@@ -1,4 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+
+const GameDetailsDialog = lazy(() => import("./components/games/GameDetailsDialog.jsx"));
 import { GameCard, GamePosterThumbnail } from "./components/games/index.js";
 import { DEFAULT_POSTER_PALETTE, extractGamePalette } from "./lib/imagePalette.js";
 import { safeImage, youtubeEmbedUrl } from "./lib/media.js";
@@ -39,7 +41,6 @@ function App() {
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [posterPalette, setPosterPalette] = useState(DEFAULT_POSTER_PALETTE);
   const [showcaseVisible, setShowcaseVisible] = useState(false);
-  const dialogRef = useRef(null);
   const lastManualSelectionRef = useRef(0);
 
   useEffect(() => {
@@ -110,19 +111,6 @@ function App() {
     document.title = "GameStation — Tu universo gamer";
     const yearElement = document.querySelector("#year");
     if (yearElement) yearElement.textContent = new Date().getFullYear();
-  }, []);
-
-  useEffect(() => {
-    if (detailsGame && dialogRef.current && !dialogRef.current.open) dialogRef.current.showModal();
-    if (!detailsGame && dialogRef.current?.open) dialogRef.current.close();
-  }, [detailsGame]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return undefined;
-    const handleClose = () => setDetailsGame(null);
-    dialog.addEventListener("close", handleClose);
-    return () => dialog.removeEventListener("close", handleClose);
   }, []);
 
   useEffect(() => {
@@ -378,13 +366,9 @@ function App() {
       <footer className="footer"><a className="brand footer-brand" href="#inicio" aria-label="GameStation, inicio"><img className="footer-logo" src="/images/logo-gamestation.png" alt="GameStation" /></a><span>© <span id="year" /> GAMESTATION · TODOS LOS DERECHOS RESERVADOS</span><a href="#inicio" className="back-top">VOLVER ARRIBA ↑</a></footer>
     </main>
 
-    <dialog className="game-dialog" ref={dialogRef} onClick={(event) => { if (event.target === dialogRef.current) setDetailsGame(null); }}>
-      <button className="dialog-close" type="button" aria-label="Cerrar detalles" onClick={() => setDetailsGame(null)}>×</button>
-      {detailsGame && <>
-        <div className="dialog-art">{safeImage(detailsGame.backdrop || detailsGame.coverImage) && <img src={detailsGame.backdrop || detailsGame.coverImage} alt={detailsGame.title} />}<div className="dialog-art-shade" /></div>
-        <div className="dialog-content"><span className="eyebrow">DETALLES DEL JUEGO</span><h2>{detailsGame.title}</h2><p className="dialog-description">{detailsGame.description || "No hay una descripción disponible para este videojuego todavía."}</p><div className="dialog-facts">{[detailsGame.studio, detailsGame.platform, detailsGame.genre, detailsGame.status].filter(Boolean).map((fact) => <span className="meta-pill" key={fact}>{fact}</span>)}</div>{youtubeEmbedUrl(detailsGame.video_url) && <div className="dialog-video"><iframe src={youtubeEmbedUrl(detailsGame.video_url)} title={`Gameplay de ${detailsGame.title}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>}<div className="dialog-gallery">{(Array.isArray(detailsGame.gallery) ? detailsGame.gallery : []).filter(safeImage).slice(0, 8).map((src) => <img key={src} src={src} alt={`Gameplay de ${detailsGame.title}`} loading="lazy" />)}</div></div>
-      </>}
-    </dialog>
+    {detailsGame && <Suspense fallback={null}>
+      <GameDetailsDialog game={detailsGame} onClose={() => setDetailsGame(null)} />
+    </Suspense>}
   </>;
 }
 
