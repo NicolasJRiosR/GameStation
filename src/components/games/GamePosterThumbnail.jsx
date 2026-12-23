@@ -1,4 +1,4 @@
-import React,{memo} from "react";
+import {memo} from "react";
 import {safeImage} from "../../lib/media.js";
 export const GamePosterThumbnail=memo(function GamePosterThumbnail({game,selected,onSelect}){
  const source=safeImage(game.coverImage||game.backdrop);
