@@ -1,3 +1,4 @@
+import React from "react";
 import CatalogSidebarFilters from "../catalog/CatalogSidebarFilters.jsx";
 
 export default function AppNavigation({
