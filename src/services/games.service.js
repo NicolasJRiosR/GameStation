@@ -77,8 +77,9 @@ function catalogSelect(activePlatform, fields = GAME_SELECT) {
 }
 
 async function loadCatalogData() {
-  const [platformsResult, recommendedResult, countResult] = await Promise.allSettled([
-    supabase.from("platforms").select("id, name, slug").order("name", { ascending: true }),
+  const [platformsResult, genresResult, recommendedResult, countResult] = await Promise.allSettled([
+    supabase.from("game_platforms").select("platforms(id, name, slug)"),
+    supabase.from("games").select("genre").not("genre", "is", null),
     supabase.from("games").select(GAME_SELECT).eq("is_recommended", true).order("title", { ascending: true }),
     supabase.from("games").select("id", { count: "exact", head: true }),
   ]);
@@ -86,6 +87,9 @@ async function loadCatalogData() {
   const platformError = platformsResult.status === "rejected"
     ? platformsResult.reason
     : platformsResult.value.error;
+  const genresError = genresResult.status === "rejected"
+    ? genresResult.reason
+    : genresResult.value.error;
   const recommendedError = recommendedResult.status === "rejected"
     ? recommendedResult.reason
     : recommendedResult.value.error;
@@ -95,9 +99,24 @@ async function loadCatalogData() {
 
   if (recommendedError) throw recommendedError;
   if (countError) throw countError;
+  if (genresError) throw genresError;
+
+  const platforms = platformError ? [] : [...new Map(
+    (platformsResult.value.data || [])
+      .map((relation) => relation.platforms)
+      .filter(Boolean)
+      .map((platform) => [platform.id, platform])
+  ).values()].sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+  const genres = [...new Set(
+    (genresResult.value.data || [])
+      .map((game) => String(game.genre || "").trim())
+      .filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b, "es"));
 
   return {
-    platforms: platformError ? [] : (platformsResult.value.data || []),
+    platforms,
+    genres,
     recommendedGames: (recommendedResult.value.data || []).map(normalizeGameRecord),
     totalGames: countResult.value.count || 0,
     platformError: platformError || null,
