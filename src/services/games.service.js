@@ -43,7 +43,9 @@ function applyCatalogFilters(query, { activePlatform, activeGenre, query: search
   }
 
   if (activeGenre && activeGenre !== "Todas") {
-    query = query.eq("genre", activeGenre);
+    query = activeGenre === "Sin género"
+      ? query.is("genre", null)
+      : query.eq("genre", activeGenre);
   }
 
   // Remove PostgREST grammar and wildcard characters before building the OR expression.
@@ -79,7 +81,7 @@ function catalogSelect(activePlatform, fields = GAME_SELECT) {
 async function loadCatalogData() {
   const [platformsResult, genresResult, recommendedResult, countResult] = await Promise.allSettled([
     supabase.from("game_platforms").select("platforms(id, name, slug)"),
-    supabase.from("games").select("genre").not("genre", "is", null),
+    supabase.from("games").select("genre"),
     supabase.from("games").select(GAME_SELECT).eq("is_recommended", true).order("title", { ascending: true }),
     supabase.from("games").select("id", { count: "exact", head: true }),
   ]);
@@ -108,11 +110,15 @@ async function loadCatalogData() {
       .map((platform) => [platform.id, platform])
   ).values()].sort((a, b) => a.name.localeCompare(b.name, "es"));
 
+  const genreRows = genresResult.value.data || [];
   const genres = [...new Set(
-    (genresResult.value.data || [])
+    genreRows
       .map((game) => String(game.genre || "").trim())
       .filter(Boolean)
   )].sort((a, b) => a.localeCompare(b, "es"));
+  if (genreRows.some((game) => !game.genre || !String(game.genre).trim())) {
+    genres.push("Sin género");
+  }
 
   return {
     platforms,
