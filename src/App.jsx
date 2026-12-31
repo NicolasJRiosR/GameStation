@@ -275,7 +275,7 @@ function App() {
           <p>En GameStation reunimos videojuegos para cada estilo de jugador. Explora nuestra biblioteca, descubre nuevas aventuras y encuentra tu próxima partida.</p>
           <div className="intro-actions">
             <a className="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="#comunidad">Agenda tu cita <span aria-hidden="true">↓</span></a>
+            <a className="text-link" href="https://wa.me/573124622250?text=Hola%2C%20estoy%20interesado%20en%20agendar%20una%20cita%20con%20GameStation.%20%C2%BFMe%20podr%C3%ADan%20brindar%20informaci%C3%B3n%3F" target="_blank" rel="noreferrer">Agenda tu cita <span aria-hidden="true">↓</span></a>
           </div>
           <div className="mobile-intro-social" aria-label="Conócenos más en redes sociales">
             <span>Conócenos más</span>
