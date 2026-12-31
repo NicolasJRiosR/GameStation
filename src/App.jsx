@@ -7,7 +7,6 @@ import { safeImage } from "./lib/media.js";
 import { fetchCatalogData, fetchCatalogPage } from "./services/games.service.js";
 
 const ALL_PLATFORMS_LABEL = "Todas";
-const GENRES = ["Todas", "Acción", "Aventura", "Deportes", "RPG", "Familia", "Carreras", "Disparos", "Lucha", "Estrategia"];
 
 function platformLabel(platform) {
   return platform || "SIN CONSOLA ASIGNADA";
@@ -21,6 +20,7 @@ function getVisiblePages(totalPages, currentPage) {
 function App() {
   const [activePlatform, setActivePlatform] = useState(ALL_PLATFORMS_LABEL);
   const [platforms, setPlatforms] = useState([]);
+  const [genres, setGenres] = useState([]);
   const [activeGenre, setActiveGenre] = useState("Todas");
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -52,9 +52,10 @@ function App() {
       setCatalogLoading(true);
       setGamesError("");
       try {
-        const { platforms: loadedPlatforms, recommendedGames: loadedRecommended, totalGames: loadedTotal, platformError } = await fetchCatalogData();
+        const { platforms: loadedPlatforms, genres: loadedGenres, recommendedGames: loadedRecommended, totalGames: loadedTotal, platformError } = await fetchCatalogData();
         if (!active) return;
         setPlatforms(loadedPlatforms);
+        setGenres(loadedGenres);
         setRecommendedGames(loadedRecommended);
         setTotalGames(loadedTotal);
         setCatalogReady(true);
@@ -252,7 +253,7 @@ function App() {
         <div className="sidebar-filter-heading"><span>EXPLORAR</span><strong>Filtros</strong></div>
         <label className="sidebar-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
         <label className="sidebar-filter-label">PLATAFORMA<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{[{ name: ALL_PLATFORMS_LABEL, slug: "todas" }, ...platforms].map((platform) => <option key={platform.slug} value={platform.name}>{platform.name}</option>)}</select></label>
-        <label className="sidebar-filter-label">GÉNERO<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
+        <label className="sidebar-filter-label">GÉNERO<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{["Todas", ...genres].map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
         <label className="sidebar-filter-label">ORDENAR<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
         <button className="sidebar-clear-filters" type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
       </div>}
@@ -349,7 +350,7 @@ function App() {
         <div className="mobile-catalog-filters" aria-label="Filtros del catálogo">
           <label className="mobile-catalog-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar videojuegos…" aria-label="Buscar videojuegos" /></label>
           <label>Plataforma<select value={activePlatform} onChange={(event) => setActivePlatform(event.target.value)}>{[{ name: ALL_PLATFORMS_LABEL, slug: "todas" }, ...platforms].map((platform) => <option key={platform.slug} value={platform.name}>{platform.name}</option>)}</select></label>
-          <label>Género<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{GENRES.map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
+          <label>Género<select value={activeGenre} onChange={(event) => setActiveGenre(event.target.value)}>{["Todas", ...genres].map((genre) => <option key={genre} value={genre}>{genre === "Todas" ? "Todos los géneros" : genre}</option>)}</select></label>
           <label>Ordenar<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Destacados</option><option value="az">Nombre: A–Z</option></select></label>
           <button type="button" onClick={() => { setActivePlatform("Todas"); setActiveGenre("Todas"); setQuery(""); setSort("featured"); }}>Limpiar filtros</button>
         </div>
